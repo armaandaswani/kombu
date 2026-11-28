@@ -2030,6 +2030,205 @@
           "source": "claude-propostas/stories"
         }
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "frames": [
+        {
+          "id": "lista-1130",
+          "type": "art",
+          "formato": "lista",
+          "title": "Quando a gente abre uma de Pêra & Alecrim na segunda",
+          "body": "No meio da manhã, bem gelada. No almoço, com bastante gelo. No fim da tarde, quando o calor aperta.",
+          "flavor": "pera-alecrim",
+          "cena": "25-nutricionistas-3",
+          "imageSource": "assets/stories-art/2026-11-30-lista-1130.jpg",
+          "image": "stories/2026-11-30/lista-1130.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "fato-1130",
+          "type": "art",
+          "formato": "fato",
+          "title": "Sabia que a de Imunidade leva gengibre e cúrcuma?",
+          "body": "Tem limão também. Se você gosta de gengibre, vale provar.",
+          "flavor": "imunidade",
+          "cena": "11-imunidade-1",
+          "imageSource": "assets/stories-art/2026-11-30-fato-1130.jpg",
+          "image": "stories/2026-11-30/fato-1130.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "cena-1130",
+          "type": "art",
+          "formato": "cena",
+          "title": "Segunda começou quente em Manaus?",
+          "body": "A gente começa a semana com uma de Frutas Vermelhas bem gelada.",
+          "flavor": "frutas-vermelhas",
+          "cena": "05-frutas-vermelhas-1",
+          "imageSource": "assets/stories-art/2026-11-30-cena-1130.jpg",
+          "image": "stories/2026-11-30/cena-1130.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "enquete-1130",
+          "type": "art",
+          "formato": "enquete",
+          "title": "Flor Fada Azul & Blueberry ou Lavanda & Limão: qual você abriria primeiro?",
+          "body": "",
+          "cta": "Vota mandando o nome dela pra gente.",
+          "flavor": "flor-fada-blueberry",
+          "flavor2": "lavanda-limao",
+          "cena2": "14-lavanda-limao-1",
+          "cena": "07-flor-fada-azul-1",
+          "imageSource": "assets/stories-art/2026-11-30-enquete-1130.jpg",
+          "image": "stories/2026-11-30/enquete-1130.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "revista-1130",
+          "type": "art",
+          "formato": "revista",
+          "title": "Já provou a de Manga & Jasmim?",
+          "body": "A manga aparece primeiro e o jasmim fica no final.",
+          "flavor": "manga-jasmim",
+          "cena": "06-la-dolce-vita-2",
+          "imageSource": "assets/stories-art/2026-11-30-revista-1130.jpg",
+          "image": "stories/2026-11-30/revista-1130.jpg",
+          "source": "claude-propostas/stories"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "frames": [
+        {
+          "id": "detalhe-1201",
+          "type": "art",
+          "formato": "detalhe",
+          "title": "Já reparou na cor da de Goiaba no copo?",
+          "body": "Fica bonita assim, bem gelada e com gelo.",
+          "flavor": "goiaba",
+          "cena": "19-como-servir-2",
+          "imageSource": "assets/stories-art/2026-12-01-detalhe-1201.jpg",
+          "image": "stories/2026-12-01/detalhe-1201.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "cena-1201",
+          "type": "art",
+          "formato": "cena",
+          "title": "Dezembro começou com uma de Hibisco & Anis Estrelado?",
+          "body": "A gente abriu a nossa bem gelada.",
+          "flavor": "hibisco-anis",
+          "cena": "16-de-verdade-1",
+          "imageSource": "assets/stories-art/2026-12-01-cena-1201.jpg",
+          "image": "stories/2026-12-01/cena-1201.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "parceiro-1201",
+          "type": "art",
+          "formato": "parceiro",
+          "title": "Já passou na Gelateria Dolce Vita?",
+          "body": "Depois do gelato, pede uma Kombú gelada pra acompanhar.",
+          "flavor": "maracuja",
+          "partner": "@ladolcevitagelataria",
+          "cena": "12-como-comprar-1",
+          "imageSource": "assets/stories-art/2026-12-01-parceiro-1201.jpg",
+          "image": "stories/2026-12-01/parceiro-1201.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "pergunta-1201",
+          "type": "art",
+          "formato": "pergunta",
+          "title": "Com o que você tomaria uma de Rosas & Cardamomo?",
+          "body": "Manda a sua combinação pra gente. Com um doce Com o almoço Sozinha mesmo",
+          "flavor": "rosas-cardamomo",
+          "cena": "23-cardapio-2",
+          "imageSource": "assets/stories-art/2026-12-01-pergunta-1201.jpg",
+          "image": "stories/2026-12-01/pergunta-1201.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "lista-1201",
+          "type": "art",
+          "formato": "lista",
+          "title": "Onde a gente toma a de Maçã & Canela",
+          "body": "Com um pedaço de bolo à tarde. Num café com os amigos. Bem gelada, numa terça de calor.",
+          "flavor": "maca-canela",
+          "cena": "15-maca-canela-1",
+          "imageSource": "assets/stories-art/2026-12-01-lista-1201.jpg",
+          "image": "stories/2026-12-01/lista-1201.jpg",
+          "source": "claude-propostas/stories"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "frames": [
+        {
+          "id": "revista-1202",
+          "type": "art",
+          "formato": "revista",
+          "title": "Quarta-feira pede uma Flor Fada Azul & Blueberry?",
+          "body": "Ela é floral e frutada, e fica linda no copo.",
+          "flavor": "flor-fada-blueberry",
+          "cena": "07-flor-fada-azul-2",
+          "imageSource": "assets/stories-art/2026-12-02-revista-1202.jpg",
+          "image": "stories/2026-12-02/revista-1202.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "detalhe-1202",
+          "type": "art",
+          "formato": "detalhe",
+          "title": "Já reparou como a de Lavanda & Limão começa cítrica?",
+          "body": "O floral da lavanda aparece só no final.",
+          "flavor": "lavanda-limao",
+          "cena": "14-lavanda-limao-1",
+          "imageSource": "assets/stories-art/2026-12-02-detalhe-1202.jpg",
+          "image": "stories/2026-12-02/detalhe-1202.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "cena-1202",
+          "type": "art",
+          "formato": "cena",
+          "title": "Meio da semana e o calor não dá trégua?",
+          "body": "A gente vai de Manga & Jasmim bem gelada.",
+          "flavor": "manga-jasmim",
+          "cena": "06-la-dolce-vita-1",
+          "imageSource": "assets/stories-art/2026-12-02-cena-1202.jpg",
+          "image": "stories/2026-12-02/cena-1202.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "fato-1202",
+          "type": "art",
+          "formato": "fato",
+          "title": "Sabia que a Kombú é feita aqui em Manaus desde 2017?",
+          "body": "Hoje são doze sabores, e a de Pêra & Alecrim é um deles.",
+          "flavor": "pera-alecrim",
+          "cena": "24-profissionais-3",
+          "imageSource": "assets/stories-art/2026-12-02-fato-1202.jpg",
+          "image": "stories/2026-12-02/fato-1202.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "pergunta-1202",
+          "type": "art",
+          "formato": "pergunta",
+          "title": "Pra quem você mandaria uma de Imunidade hoje?",
+          "body": "Marca essa pessoa e manda esse Story pra ela.",
+          "flavor": "imunidade",
+          "cena": "11-imunidade-2",
+          "imageSource": "assets/stories-art/2026-12-02-pergunta-1202.jpg",
+          "image": "stories/2026-12-02/pergunta-1202.jpg",
+          "source": "claude-propostas/stories"
+        }
+      ]
     }
   ]
 }

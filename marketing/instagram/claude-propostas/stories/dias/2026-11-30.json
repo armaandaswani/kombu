@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-30",
+  "frames": [
+    {
+      "id": "lista-1130",
+      "formato": "lista",
+      "cena": "25-nutricionistas-3",
+      "flavor": "pera-alecrim",
+      "title": "Quando a gente abre uma de Pêra & Alecrim na segunda",
+      "body": "",
+      "itens": [
+        "No meio da manhã, bem gelada.",
+        "No almoço, com bastante gelo.",
+        "No fim da tarde, quando o calor aperta."
+      ]
+    },
+    {
+      "id": "fato-1130",
+      "formato": "fato",
+      "cena": "11-imunidade-1",
+      "flavor": "imunidade",
+      "title": "Sabia que a de Imunidade leva gengibre e cúrcuma?",
+      "body": "Tem limão também. Se você gosta de gengibre, vale provar."
+    },
+    {
+      "id": "cena-1130",
+      "formato": "cena",
+      "cena": "05-frutas-vermelhas-1",
+      "flavor": "frutas-vermelhas",
+      "title": "Segunda começou quente em Manaus?",
+      "body": "A gente começa a semana com uma de Frutas Vermelhas bem gelada."
+    },
+    {
+      "id": "enquete-1130",
+      "formato": "enquete",
+      "cena": "07-flor-fada-azul-1",
+      "flavor": "flor-fada-blueberry",
+      "cena2": "14-lavanda-limao-1",
+      "flavor2": "lavanda-limao",
+      "title": "Flor Fada Azul & Blueberry ou Lavanda & Limão: qual você abriria primeiro?",
+      "body": "",
+      "cta": "Vota mandando o nome dela pra gente."
+    },
+    {
+      "id": "revista-1130",
+      "formato": "revista",
+      "cena": "06-la-dolce-vita-2",
+      "flavor": "manga-jasmim",
+      "title": "Já provou a de Manga & Jasmim?",
+      "body": "A manga aparece primeiro e o jasmim fica no final."
+    }
+  ]
+}

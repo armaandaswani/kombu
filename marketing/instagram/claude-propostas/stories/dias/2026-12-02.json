@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-02",
+  "frames": [
+    {
+      "id": "revista-1202",
+      "formato": "revista",
+      "cena": "07-flor-fada-azul-2",
+      "flavor": "flor-fada-blueberry",
+      "title": "Quarta-feira pede uma Flor Fada Azul & Blueberry?",
+      "body": "Ela é floral e frutada, e fica linda no copo."
+    },
+    {
+      "id": "detalhe-1202",
+      "formato": "detalhe",
+      "cena": "14-lavanda-limao-1",
+      "flavor": "lavanda-limao",
+      "title": "Já reparou como a de Lavanda & Limão começa cítrica?",
+      "body": "O floral da lavanda aparece só no final.",
+      "zoom": 1.0
+    },
+    {
+      "id": "cena-1202",
+      "formato": "cena",
+      "cena": "06-la-dolce-vita-1",
+      "flavor": "manga-jasmim",
+      "title": "Meio da semana e o calor não dá trégua?",
+      "body": "A gente vai de Manga & Jasmim bem gelada."
+    },
+    {
+      "id": "fato-1202",
+      "formato": "fato",
+      "cena": "24-profissionais-3",
+      "flavor": "pera-alecrim",
+      "title": "Sabia que a Kombú é feita aqui em Manaus desde 2017?",
+      "body": "Hoje são doze sabores, e a de Pêra & Alecrim é um deles."
+    },
+    {
+      "id": "pergunta-1202",
+      "formato": "pergunta",
+      "cena": "11-imunidade-2",
+      "flavor": "imunidade",
+      "title": "Pra quem você mandaria uma de Imunidade hoje?",
+      "body": "Marca essa pessoa e manda esse Story pra ela."
+    }
+  ]
+}
