@@ -18,7 +18,7 @@
     "Água com gás"
    ],
    "menuNew": "Kombú Rosas & Cardamomo",
-   "caption": "Uma linha nova no seu cardápio.",
+   "caption": "A Kombú pode entrar no seu cardápio.",
    "captionInk": "#F3EDE4",
    "bottles": [
     {
@@ -46,8 +46,8 @@
    "scene": "23-2.png",
    "ink": "#F3EDE4",
    "text": "right",
-   "title": "São doze sabores pra sua clientela escolher.",
-   "body": "Tem frutado, floral, especiado, herbal e cítrico. A gente te ajuda a montar a seleção do seu espaço.",
+   "title": "São doze sabores para a sua clientela escolher.",
+   "body": "Há sabores frutados, florais, especiados, herbais e cítricos, e ajudamos a montar a seleção do seu espaço.",
    "bottles": [
     {
      "slug": "rosas-cardamomo",

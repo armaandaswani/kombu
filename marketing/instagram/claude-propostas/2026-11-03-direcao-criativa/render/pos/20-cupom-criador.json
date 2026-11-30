@@ -3,7 +3,7 @@
   {
    "layout": "E",
    "scene": "20-1.png",
-   "title": "Como funciona o cupom de afiliado da Kombú.",
+   "title": "Veja como funciona o cupom de afiliado da Kombú.",
    "bottles": [
     {
      "slug": "maracuja",
@@ -28,7 +28,7 @@
    "layout": "G",
    "color": "#4D76C3",
    "ink": "#FFF7ED",
-   "body": "Depois da aprovação, você recebe um código para compartilhar. Quem acompanha você usa o cupom no site, e as condições são combinadas com a gente na conversa."
+   "body": "Depois da aprovação, você recebe um cupom para compartilhar. Quem acompanha você usa esse cupom no site, e as condições são combinadas com você antes da ativação do cupom."
   }
  ]
 }

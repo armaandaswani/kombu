@@ -512,7 +512,7 @@
       "Água com gás"
      ],
      "menuNew": "Kombú Rosas & Cardamomo",
-     "caption": "Uma linha nova no seu cardápio.",
+     "caption": "A Kombú pode entrar no seu cardápio.",
      "captionInk": "#F3EDE4"
     },
     {
@@ -520,8 +520,8 @@
      "scene": "23-2.png",
      "ink": "#F3EDE4",
      "text": "right",
-     "title": "Doze sabores, cinco perfis.",
-     "body": "Frutados, florais, especiados, herbais e cítricos. A gente ajuda a escolher os que combinam com o seu público.",
+     "title": "São doze sabores para a sua clientela escolher.",
+     "body": "Há sabores frutados, florais, especiados, herbais e cítricos, e ajudamos a montar a seleção do seu espaço.",
      "bottles": [
       {
        "slug": "rosas-cardamomo",
@@ -559,7 +559,7 @@
       "size": 0.27
      },
      "title": "Você é influenciador em Manaus?",
-     "small": "Conheça nosso programa de afiliados.",
+     "small": "Conheça o programa de afiliados da Kombú.",
      "bottles": [
       {
        "slug": "flor-fada-azul-blueberry",
@@ -585,7 +585,7 @@
       "ink": "#FFF7ED",
       "size": 0.27
      },
-     "title": "Maçã e canela em pau, numa Kombú gelada.",
+     "title": "A Kombú de Maçã & Canela junta a fruta e a especiaria.",
      "seal": {
       "slug": "maca-canela",
       "x": 80,
@@ -608,8 +608,8 @@
       "color": "#1B2F18",
       "ink": "#FFF7ED"
      },
-     "title": "Guarde sua Kombú na geladeira.",
-     "small": "Sempre gelada, entre 0 e 5 °C.",
+     "title": "Guarde a sua Kombú na geladeira.",
+     "small": "Mantenha entre 0 e 5 °C.",
      "bottles": [
       {
        "slug": "goiaba",
@@ -626,7 +626,7 @@
      "corner": "tr",
      "ink": "#191C1C",
      "logo": "bl",
-     "title": "Na hora de servir, é só abrir e provar, na garrafa ou num copo."
+     "title": "Beba direto da garrafa ou sirva num copo com gelo."
     }
    ],
    "hero": "goiaba"
@@ -643,14 +643,14 @@
       "y": 50,
       "w": 44
      },
-     "small": "Para nutricionistas, nutrólogos e personal trainers de Manaus",
+     "small": "Para professores de yoga, pilates e meditação em Manaus",
      "title": "Antes de qualquer proposta, queremos conhecer o seu trabalho."
     },
     {
      "layout": "G",
      "color": "#FFF7ED",
      "ink": "#1B2F18",
-     "body": "Conte como você atende e quem acompanha você. A conversa começa pelo seu trabalho, e o formato de uma parceria só é combinado depois, respeitando as regras da sua profissão."
+     "body": "Conte como são as suas aulas e quem acompanha você. A conversa começa pelo seu trabalho, e o formato de uma parceria só é combinado depois."
     },
     {
      "layout": "F",
@@ -658,7 +658,7 @@
      "ink": "#1B2F18",
      "text": "right",
      "title": "Conheça a Kombú.",
-     "body": "Kombucha artesanal feita em Manaus, suave e com sabor intenso. Para conversar, acesse Parcerias, no site.",
+     "body": "Ela é uma kombucha artesanal feita em Manaus, suave e com sabor intenso. Para conversar, acesse a página Parcerias, no site.",
      "bottles": [
       {
        "slug": "pera-alecrim",
@@ -678,13 +678,13 @@
     {
      "layout": "E",
      "scene": "20-1.png",
-     "title": "Como funciona o cupom de afiliado da Kombú."
+     "title": "Veja como funciona o cupom de afiliado da Kombú."
     },
     {
      "layout": "G",
      "color": "#4D76C3",
      "ink": "#FFF7ED",
-     "body": "Depois da aprovação, você recebe um código para compartilhar. Quem acompanha você usa o cupom no site, e as condições são combinadas com a gente na conversa."
+     "body": "Depois da aprovação, você recebe um cupom para compartilhar. Quem acompanha você usa esse cupom no site, e as condições são combinadas com você antes da ativação do cupom."
     }
    ],
    "hero": "maracuja"
@@ -698,8 +698,8 @@
      "corner": "tl",
      "ink": "#FFF7ED",
      "logo": "tr",
-     "title": "Uma marca *manauara* de\nKombucha Artesanal Premium",
-     "small": "Em pequenos lotes, com fermentação natural.",
+     "title": "A Kombú é feita em *Manaus* desde 2017.",
+     "small": "Cada lote é pequeno, com fermentação natural.",
      "bottles": [
       {
        "slug": "hibisco-anis-estrelado",

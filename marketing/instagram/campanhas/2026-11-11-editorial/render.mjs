@@ -23,20 +23,20 @@ ${foot('A Arte do Natural　 ·　 @kombukombucha.am')}`,`
 .field{position:absolute;width:1070px;height:1030px;left:232px;top:182px;background:radial-gradient(ellipse at 75% 40%,#304a27,#1b2f18 70%);border-radius:58% 0 0 48%;transform:rotate(-9deg)}.copy{position:absolute;left:445px;right:55px;top:448px;color:#fff7ed}.copy .eyebrow{color:#d9f99d}.copy h1{font-size:64px;margin:25px 0 35px}.copy p{color:#d9f99d;font-size:37px;font-weight:650}.bottle{left:68px;top:262px;width:329px;height:876px;filter:drop-shadow(14px 18px 22px #101e1760)}.contact{left:99px;top:1115px;width:275px;height:35px}`],
 ['27-manga-jasmim-manauara',2,`
 ${logo()}<div class="eyebrow tag">O sabor da Kombú</div><h2>A manga madura<br>encontra o jasmim.</h2>
-<div class="notes"><p><span>NO GOLE</span>Suave ao beber,<br>com sabor intenso.</p><p><span>NO COPO</span>O gás vem da própria<br>fermentação.</p></div>
+<div class="notes"><p><span>SABOR</span>É suave<br>e intenso.</p><p><span>GÁS</span>Vem da própria<br>fermentação.</p></div>
 <div class="contact"></div>${bottle('manga-jasmim')}${foot()}`,`
 body{background:#d9f99d}.tag{position:absolute;left:72px;top:247px}h2{position:absolute;left:72px;top:302px;font-size:73px}.notes{position:absolute;left:72px;top:610px;width:420px}.notes p{border-top:1px solid #1b2f18;padding:24px 0 28px;font-size:35px}.notes span{display:block;font-size:19px;letter-spacing:3px;margin-bottom:10px;font-weight:700}.bottle{left:565px;top:483px;width:342px;height:712px;filter:drop-shadow(8px 18px 16px #1b2f183d)}.contact{left:616px;top:1171px;width:247px;height:30px}`],
 ['28-uva-bem-gelada',1,`
 <div class="ring"></div><div class="ring inner"></div>${logo('creme')}<div class="eyebrow tag">Kombucha de Manaus</div>
-<div class="type"><h1>Uva</h1><p>Bem gelada.</p></div><div class="contact"></div>${bottle('uva')}${foot()}`,`
-body{background:radial-gradient(ellipse at 65% 60%,#633268,#371a44 76%);color:#fff7ed}.tag{position:absolute;right:72px;top:103px;color:#f1d8ee}.ring{position:absolute;width:940px;height:940px;border-radius:50%;border:1px solid #dfacdf68;left:308px;top:259px}.inner{width:840px;height:840px;left:358px;top:309px}.type{position:absolute;left:66px;top:465px}.type h1{font-size:215px;letter-spacing:-12px}.type p{font-size:41px;margin-left:16px;color:#f1d8ee}.bottle{top:257px;left:540px;width:315px;height:900px;filter:drop-shadow(23px 28px 22px #1c0b28a0)}.contact{left:540px;top:1123px;width:319px;height:45px;background:#20102ac0}`],
+<div class="type"><h1>Uva</h1><p>A Kombú de Uva<br>é feita com a fruta.</p></div><div class="contact"></div>${bottle('uva')}${foot()}`,`
+body{background:radial-gradient(ellipse at 65% 60%,#633268,#371a44 76%);color:#fff7ed}.tag{position:absolute;right:72px;top:103px;color:#f1d8ee}.ring{position:absolute;width:940px;height:940px;border-radius:50%;border:1px solid #dfacdf68;left:470px;top:259px}.inner{width:840px;height:840px;left:520px;top:309px}.type{position:absolute;left:66px;top:465px}.type h1{font-size:215px;letter-spacing:-12px}.type p{font-size:41px;margin-left:16px;color:#f1d8ee}.bottle{top:257px;left:540px;width:315px;height:900px;filter:drop-shadow(23px 28px 22px #1c0b28a0)}.contact{left:540px;top:1123px;width:319px;height:45px;background:#20102ac0}`],
 ['29-ritual-do-maracuja',1,`
 <div class="photo">${scene(2)}</div>${logo()}<div class="eyebrow tag">À mesa</div>
-<h1>Maracujá<br>no almoço?</h1><p class="blurb">Vai bem gelada com um sanduíche.</p>${foot()}`,`
+<h1>A Kombú de<br>Maracujá<br>acompanha<br>o almoço.</h1><p class="blurb">Sirva gelada, ao lado de um sanduíche.</p>${foot()}`,`
 .photo{position:absolute;left:382px;right:60px;top:208px;bottom:190px;overflow:hidden;border-radius:240px 240px 3px 3px}.photo .scene{object-position:0% center}.tag{position:absolute;top:326px;left:72px}.blurb{position:absolute;left:73px;top:731px;width:260px;font-size:27px}h1{position:absolute;left:67px;top:443px;width:310px;font-size:52px}`],
 ['29-ritual-do-maracuja',2,`
 <div class="halo"></div>${logo('creme')}<div class="contact"></div>${bottle('maracuja')}
-<div class="text"><div class="eyebrow">Kombú de Maracujá</div><h2>Feita com fruta<br>de verdade.</h2><p>O gás vem da própria fermentação.</p></div>${foot()}`,`
+<div class="text"><div class="eyebrow">Kombú de Maracujá</div><h2>Ela é feita com<br>fruta de verdade.</h2><p>O gás vem da própria fermentação.</p></div>${foot()}`,`
 body{background:#1b2f18;color:#fff7ed}.halo{position:absolute;left:546px;top:250px;width:450px;height:880px;border-radius:48%;background:radial-gradient(ellipse at 52% 45%,#617638,#304726 57%,#1b2f18 73%)}.bottle{left:625px;top:275px;width:299px;height:836px;filter:drop-shadow(13px 16px 19px #101e17)}.contact{left:647px;top:1083px;width:252px;height:36px;background:#0b170c}.text{position:absolute;left:72px;top:486px;width:502px}.text .eyebrow{color:#d9f99d;margin-bottom:24px}.text h2{font-size:74px}.text p{margin-top:33px;width:370px;font-size:31px}`],
 ];
 const temp=path.join(here,'layout.html');

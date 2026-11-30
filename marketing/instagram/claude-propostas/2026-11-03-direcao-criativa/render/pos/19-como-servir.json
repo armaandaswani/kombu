@@ -8,8 +8,8 @@
     "color": "#1B2F18",
     "ink": "#FFF7ED"
    },
-   "title": "Guarde sua Kombú na geladeira.",
-   "small": "Sempre gelada, entre 0 e 5 °C.",
+   "title": "Guarde a sua Kombú na geladeira.",
+   "small": "Mantenha entre 0 e 5 °C.",
    "bottles": [
     {
      "slug": "goiaba",
@@ -37,7 +37,7 @@
    "corner": "tr",
    "ink": "#191C1C",
    "logo": "bl",
-   "title": "Na hora de servir, é só abrir e provar, na garrafa ou num copo.",
+   "title": "Beba direto da garrafa ou sirva num copo com gelo.",
    "bottles": [
     {
      "slug": "goiaba",
