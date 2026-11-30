@@ -169,11 +169,16 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
     try {
       mediaId = await publish(post, user, token, tags, collab);
     } catch (e) {
+      // A failure after the container was accepted (processing or media_publish) may still come from
+      // the collab invite. The retry below goes without it, so a refused collab can never block the queue.
+      const triedCollab = collabOk;
+      if (collabOk) await collab.onRefused(e);
       // A renamed or private partner account makes Instagram reject the whole tag list ("Invalid
       // user id"), which on 24/10 cost post 01 all four tags over one handle. Nothing was published
       // (publish is the last call), so check each handle on an unpublished container, drop only
       // the ones Instagram refuses, and post with the rest.
-      if (!tags.length) throw e;
+      if (!tags.length) { if (!triedCollab) throw e; mediaId = await publish(post, user, token, tags, []); }
+      else {
       const ok = [];
       for (const t of tags) {
         try {
@@ -184,7 +189,8 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
       const dropped = tags.filter(t => !ok.includes(t)).map(t => '@' + t.username);
       await log(env, `marcação recusada em ${post.id} para ${dropped.join(' ') || '?'} (${e.message}); publicando com as demais`);
       tags.splice(0, tags.length, ...ok);
-      mediaId = await publish(post, user, token, tags, collabOk ? collab : []);
+      mediaId = await publish(post, user, token, tags, []);
+      }
     }
     const at = new Date().toISOString();
     await env.STATE.put('published:' + post.id, JSON.stringify({mediaId, at}));

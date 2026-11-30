@@ -22,7 +22,7 @@ const slides=[
 ${foot('A Arte do Natural　 ·　 @kombukombucha.am')}`,`
 .field{position:absolute;width:1070px;height:1030px;left:232px;top:182px;background:radial-gradient(ellipse at 75% 40%,#304a27,#1b2f18 70%);border-radius:58% 0 0 48%;transform:rotate(-9deg)}.copy{position:absolute;left:445px;right:55px;top:448px;color:#fff7ed}.copy .eyebrow{color:#d9f99d}.copy h1{font-size:64px;margin:25px 0 35px}.copy p{color:#d9f99d;font-size:37px;font-weight:650}.bottle{left:68px;top:262px;width:329px;height:876px;filter:drop-shadow(14px 18px 22px #101e1760)}.contact{left:99px;top:1115px;width:275px;height:35px}`],
 ['27-manga-jasmim-manauara',2,`
-${logo()}<div class="eyebrow tag">O sabor da Kombú</div><h2>Manga madura,<br>perfume de jasmim.</h2>
+${logo()}<div class="eyebrow tag">O sabor da Kombú</div><h2>A manga madura<br>encontra o jasmim.</h2>
 <div class="notes"><p><span>NO GOLE</span>Suave ao beber,<br>com sabor intenso.</p><p><span>NO COPO</span>O gás vem da própria<br>fermentação.</p></div>
 <div class="contact"></div>${bottle('manga-jasmim')}${foot()}`,`
 body{background:#d9f99d}.tag{position:absolute;left:72px;top:247px}h2{position:absolute;left:72px;top:302px;font-size:73px}.notes{position:absolute;left:72px;top:610px;width:420px}.notes p{border-top:1px solid #1b2f18;padding:24px 0 28px;font-size:35px}.notes span{display:block;font-size:19px;letter-spacing:3px;margin-bottom:10px;font-weight:700}.bottle{left:565px;top:483px;width:342px;height:712px;filter:drop-shadow(8px 18px 16px #1b2f183d)}.contact{left:616px;top:1171px;width:247px;height:30px}`],

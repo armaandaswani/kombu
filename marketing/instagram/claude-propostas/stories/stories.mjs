@@ -94,6 +94,8 @@ async function planejar(inicio, dias = 1) {
     if (precisaParceiro) escolha.push('parceiro');
     for (const f of candidatos) if (escolha.length < POR_DIA && !escolha.includes(f)) escolha.push(f);
     if (!escolha.some(f => INTERACAO.has(f))) escolha[escolha.length - 1] = [...INTERACAO].find(f => !escolha.includes(f));
+    // VOICE PROFILE (30/11/2026): no máximo uma pergunta por dia, então só um formato de interação.
+    while (escolha.filter(f => INTERACAO.has(f)).length > 1) { const i = escolha.findLastIndex(f => INTERACAO.has(f)); escolha[i] = embaralha([...FOTO].filter(f => !escolha.includes(f) && f !== 'feed' && f !== 'parceiro' && f !== 'enquete'), r)[0]; }
     if (!escolha.some(f => FOTO.has(f))) { const i = escolha.findIndex(f => !FOTO.has(f) && !INTERACAO.has(f) && f !== 'parceiro'); if (i >= 0) escolha[i] = embaralha([...FOTO].filter(f => !escolha.includes(f) && f !== 'feed'), r)[0]; }
     // Nenhum formato no mesmo horário de ontem.
     let ordem = embaralha(escolha, r);

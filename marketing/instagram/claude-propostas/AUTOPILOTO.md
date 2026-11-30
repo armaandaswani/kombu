@@ -136,12 +136,20 @@ Pedido do dono: "um posicionamento que seja mais premium, e mais elegante, só q
 
 **Fórmulas banidas como abertura** (de Story, título ou legenda): "Já provou...", "Já reparou...", "Sabia que...", "[dia da semana] pede...", "Vai passar...". Nenhuma estrutura de frase se repete em dois Stories do mesmo dia nem em dias seguidos.
 
-**Escreva assim** (01 a 03/12/2026):
-- "Dezembro começa com uma Kombú de Hibisco & Anis Estrelado." / "É um sabor aromático, com final levemente adocicado."
-- "A Kombú também está na Gelateria Dolce Vita." / "Peça uma gelada para acompanhar o seu gelato."
+**Escreva assim** (aprovados pelo leitor sem contexto, 01 a 03/12/2026 e posts 30 a 33):
+- "A Kombú de Hibisco & Anis Estrelado tem um sabor aromático." / "O final é levemente adocicado, e ela fica melhor bem gelada."
+- "A Kombú também está na Gelateria Dolce Vita." / "Na próxima visita, peça uma Kombú para acompanhar o seu sorvete."
 - "A Kombú é feita em Manaus, em pequenos lotes, desde 2017."
-- "Na Divina Terra, você compra a Kombú por unidade." / "Pergunte quais sabores estão gelados hoje."
+- "Você encontra a Kombú na Divina Terra." / "Pergunte no balcão quais sabores estão disponíveis."
 - "Você prefere a sua Kombú com gelo ou sem gelo?"
+
+**Recusados pelo leitor sem contexto em 30/11** (não repetir):
+- "Dezembro começa com uma Kombú de..." (fórmula de calendário, sem sentido literal);
+- "Peça uma gelada..." ("uma gelada" é cerveja);
+- "Na Divina Terra, você compra a Kombú por unidade." (soa como regra de atacado);
+- "Pergunte quais sabores estão gelados hoje." repetido em todo post (virou fórmula; varie ou use "disponíveis");
+- opções de enquete que não respondem à pergunta;
+- "Depois do treino" com cena de academia (alegação de saúde implícita).
 
 **Amostras antigas do dono** que valem como tom (legendas antes do piloto): "Uma pausa bem gelada no calor de Manaus."; "Na próxima visita à @ladolcevitagelataria, vale deixar espaço para conhecer a Kombú também."; "Se você está procurando uma bebida diferente para acompanhar seu gelato, peça uma Kombú gelada". Delas não se copiam as alegações de saúde, os emojis nem "a única".
 

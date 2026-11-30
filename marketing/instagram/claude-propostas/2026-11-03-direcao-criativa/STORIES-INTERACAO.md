@@ -1,5 +1,7 @@
 # Stories que fazem o cliente interagir
 
+> 30/11/2026: os exemplos abaixo são da voz antiga. Mantenha o formato, mas escreva no VOICE PROFILE do `AUTOPILOTO.md` ("para", nunca "pra"; sem "Manda", "Fala com a gente" e fórmulas).
+
 03/11/2026. O dono pediu Stories que levem a pessoa a interagir, sem repetir "Responda este Story" em todos.
 
 **Limite técnico:** o Worker publica pela API da Meta, que não coloca figurinhas de enquete, pergunta, quiz ou link. Por isso a interação vem do texto e da sequência, e a resposta chega por mensagem (resposta a Story já fica aberta). Figurinha só em Story postado à mão.
