@@ -1,1 +1,31 @@
-[]
+[
+  {
+    "id": "extra-uva-1",
+    "file": "cenas-extra/uva-1.jpg",
+    "sabor": "uva",
+    "x": 21,
+    "y": 54.9,
+    "nota": "copo baixo à direita; terço de cima limpo"
+  },
+  {
+    "id": "extra-frutas-vermelhas-1",
+    "file": "cenas-extra/frutas-vermelhas-1.jpg",
+    "sabor": "frutas-vermelhas",
+    "x": 71.3,
+    "y": 59.6,
+    "nota": "o copo entra uns 90 px no terço de cima: no formato cena, use texto embaixo; não use no formato detalhe (o texto cobre o rótulo)",
+    "texto": "baixo",
+    "evitar": [
+      "detalhe"
+    ]
+  },
+  {
+    "id": "extra-rosas-cardamomo-1",
+    "file": "cenas-extra/rosas-cardamomo-1.jpg",
+    "sabor": "rosas-cardamomo",
+    "x": 28.3,
+    "y": 52.7,
+    "texto": "baixo",
+    "nota": "a tampa entra no terço de cima: no formato cena, texto embaixo"
+  }
+]

@@ -33,7 +33,7 @@ const LEGADO = {bottle: 'garrafa', flavor: 'garrafa', botanical: 'garrafa', part
 
 async function biblioteca() {
   const pos = path.join(motor, 'render/pos');
-  const parceiros = {'06-la-dolce-vita': '@ladolcevitagelataria', '10-casa-agridoce': '@casaagridoceam', '13-cafeteria-garden': '@cafeteriagarden_'};
+  const parceiros = {'06-la-dolce-vita': '@ladolcevitagelataria', '10-casa-agridoce': '@casaagridoceam', '13-cafeteria-garden': '@cafeteriagarden_', '30-salgados-veganos': '@salgadosveganosmanaus', '31-mesa-verde': '@mesa_verde_restaurante_vegano', '32-anntipastti': '@anntipastti'};
   const cenas = [];
   for (const f of (await fs.readdir(pos)).filter(f => f.endsWith('.json')).sort()) {
     const post = f.replace('.json', '');
@@ -42,7 +42,9 @@ async function biblioteca() {
       const file = path.join(motor, 'saida', post, `${i + 1}-luz.png`);
       // Layout D põe o texto num objeto da cena (cardápio, cartão): sem o texto, o objeto fica em branco.
       // As cenas de criadores (17, 20) têm um celular como protagonista, não a garrafa.
-      if (!s.bottles?.length || s.bottles.some(b => b.rotate) || s.layout === 'D' || /^(17|20)-/.test(post)) continue;
+      // As de nutricionistas e personal trainers (25, 26) sugerem benefício de saúde fora do post delas
+      // (leitor sem contexto, 30/11/2026).
+      if (!s.bottles?.length || s.bottles.some(b => b.rotate) || s.layout === 'D' || /^(17|20|25|26)-/.test(post)) continue;
       try { await fs.access(file); } catch { continue; }
       const b = s.bottles[0];
       // Foco do recorte vertical: centro da garrafa (o rótulo fica por volta do meio da altura).
@@ -121,8 +123,9 @@ async function planejar(inicio, dias = 1) {
         const c = propria ? (cenasHoje.add(propria.id), saboresHoje.add(propria.sabor), propria) : pegaCena(c => !c.parceiro);
         Object.assign(f, {cena: c.id, flavor: c.sabor});
       } else {
-        const c = pegaCena(c => !c.parceiro);
-        Object.assign(f, {cena: c.id, flavor: c.sabor});
+        // cenas-extra.json pode dizer em que formato a cena não serve (evitar) e onde vai o texto (texto).
+        const c = pegaCena(c => !c.parceiro && !(c.evitar || []).includes(formato));
+        Object.assign(f, {cena: c.id, flavor: c.sabor}, formato === 'cena' && c.texto ? {texto: c.texto} : {});
       }
       if (formato === 'enquete') { const c2 = pegaCena(c => !c.parceiro); Object.assign(f, {cena2: c2.id, flavor2: c2.sabor}); }
       Object.assign(f, {title: '', body: ''});

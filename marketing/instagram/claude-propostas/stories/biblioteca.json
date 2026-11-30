@@ -210,43 +210,81 @@
   "manaus": false
  },
  {
-  "id": "25-nutricionistas-1",
-  "file": "../2026-11-03-direcao-criativa/saida/25-nutricionistas/1-luz.png",
-  "sabor": "pera-alecrim",
-  "x": 63,
-  "y": 64.4,
-  "garrafas": 1,
-  "parceiro": null,
-  "manaus": false
- },
- {
-  "id": "25-nutricionistas-3",
-  "file": "../2026-11-03-direcao-criativa/saida/25-nutricionistas/3-luz.png",
-  "sabor": "pera-alecrim",
-  "x": 12.1,
-  "y": 66.6,
-  "garrafas": 1,
-  "parceiro": null,
-  "manaus": false
- },
- {
-  "id": "26-personal-trainers-1",
-  "file": "../2026-11-03-direcao-criativa/saida/26-personal-trainers/1-luz.png",
+  "id": "30-salgados-veganos-1",
+  "file": "../2026-11-03-direcao-criativa/saida/30-salgados-veganos/1-luz.png",
   "sabor": "goiaba",
-  "x": 49,
-  "y": 65.5,
+  "x": 23,
+  "y": 39.5,
+  "garrafas": 1,
+  "parceiro": "@salgadosveganosmanaus",
+  "manaus": false
+ },
+ {
+  "id": "31-mesa-verde-1",
+  "file": "../2026-11-03-direcao-criativa/saida/31-mesa-verde/1-luz.png",
+  "sabor": "pera-alecrim",
+  "x": 82,
+  "y": 34.1,
+  "garrafas": 1,
+  "parceiro": "@mesa_verde_restaurante_vegano",
+  "manaus": false
+ },
+ {
+  "id": "32-anntipastti-1",
+  "file": "../2026-11-03-direcao-criativa/saida/32-anntipastti/1-luz.png",
+  "sabor": "lavanda-limao",
+  "x": 23.7,
+  "y": 47.3,
+  "garrafas": 1,
+  "parceiro": "@anntipastti",
+  "manaus": false
+ },
+ {
+  "id": "33-onde-encontrar-1",
+  "file": "../2026-11-03-direcao-criativa/saida/33-onde-encontrar/1-luz.png",
+  "sabor": "hibisco-anis",
+  "x": 39,
+  "y": 42.6,
   "garrafas": 1,
   "parceiro": null,
   "manaus": false
  },
  {
-  "id": "26-personal-trainers-3",
-  "file": "../2026-11-03-direcao-criativa/saida/26-personal-trainers/3-luz.png",
-  "sabor": "goiaba",
-  "x": 13.9,
-  "y": 58.1,
   "garrafas": 1,
   "parceiro": null,
-  "manaus": false
+  "manaus": false,
+  "id": "extra-uva-1",
+  "file": "cenas-extra/uva-1.jpg",
+  "sabor": "uva",
+  "x": 21,
+  "y": 54.9,
+  "nota": "copo baixo à direita; terço de cima limpo"
+ },
+ {
+  "garrafas": 1,
+  "parceiro": null,
+  "manaus": false,
+  "id": "extra-frutas-vermelhas-1",
+  "file": "cenas-extra/frutas-vermelhas-1.jpg",
+  "sabor": "frutas-vermelhas",
+  "x": 71.3,
+  "y": 59.6,
+  "nota": "o copo entra uns 90 px no terço de cima: no formato cena, use texto embaixo; não use no formato detalhe (o texto cobre o rótulo)",
+  "texto": "baixo",
+  "evitar": [
+   "detalhe"
+  ]
+ },
+ {
+  "garrafas": 1,
+  "parceiro": null,
+  "manaus": false,
+  "id": "extra-rosas-cardamomo-1",
+  "file": "cenas-extra/rosas-cardamomo-1.jpg",
+  "sabor": "rosas-cardamomo",
+  "x": 28.3,
+  "y": 52.7,
+  "texto": "baixo",
+  "nota": "a tampa entra no terço de cima: no formato cena, texto embaixo"
  }
 ]

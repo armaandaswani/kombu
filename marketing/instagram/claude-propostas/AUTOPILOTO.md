@@ -210,6 +210,11 @@ Mantenha sempre **5 dias de Stories prontos**. Em 06/11 uma rodada falhou e quas
 6. Em `marketing/instagram`: `node render-stories.mjs --date=<data>`, `node prepare-publish.mjs` e o deploy do Pages.
 
 **Cenas novas.** Uma vez por semana, gere 3 cenas novas em 9:16 (Canva `aspectRatio: "PORTRAIT_9_16"`), com a garrafa integrada pelo mesmo processo do feed, e registre cada uma em `stories/cenas-extra.json` (`id`, `file`, `sabor`, `x` e `y` do centro da garrafa em %). Assim os Stories não ficam presos às cenas do feed.
+- O rótulo é restaurado com `stories/luz-916.mjs` (cópia do `luz.mjs` para 1080 × 1920): `node luz-916.mjs <slug> <x%> <base%> <h px> <entrada.png> <saida.png> ['{"dir":"esquerda",...,"rotulo":[0.28,0.83]}'] ['[occluders]']`. Use a faixa de rótulo [0.28, 0.83] para restaurar também a linha de baixo.
+- Garrafa de 500 ml mais alta que o copo (1,2 a 1,4 vez) e rótulo legível sem zoom; o copo com a cor real da bebida (vault, `03 Produto/Sabores.md`).
+- Campos opcionais que o planejador respeita: `"texto": "baixo"` (no formato cena, o texto vai embaixo) e `"evitar": ["detalhe"]` (formatos em que a cena não serve).
+- Primeiras cenas (30/11/2026): `extra-uva-1`, `extra-frutas-vermelhas-1` e `extra-rosas-cardamomo-1`.
+- Cenas de parceiro do feed (06, 10, 13, 30, 31, 32) só saem com o próprio parceiro. As de 17, 20, 25 e 26 ficam fora da biblioteca.
 
 Um dia já existente só pode ser trocado se ainda não começou, com `--substituir`. Nunca altere um Story publicado.
 
