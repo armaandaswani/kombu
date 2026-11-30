@@ -1,0 +1,36 @@
+{
+ "slides": [
+  {
+   "layout": "B",
+   "scene": "31-1.png",
+   "band": {
+    "side": "bottom",
+    "color": "#4E6526",
+    "ink": "#FFF7ED",
+    "size": 0.28
+   },
+   "title": "A Kombú também acompanha o almoço no Restaurante Mesa Verde.",
+   "small": "Av. Mário Ypiranga, 54, Adrianópolis · @mesa_verde_restaurante_vegano",
+   "bottles": [
+    {
+     "slug": "pera-alecrim",
+     "x": 82,
+     "base": 54.5,
+     "h": 550,
+     "tom": "quente",
+     "sombra": 0.4,
+     "luz": {
+      "dir": "esquerda",
+      "sombra": 0.32,
+      "borda": 0.25,
+      "brilho": 0.2,
+      "posBrilho": 0.7,
+      "quente": 0.08,
+      "contraste": 1.07
+     }
+    }
+   ],
+   "light": "esquerda"
+  }
+ ]
+}

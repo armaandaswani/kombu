@@ -1,0 +1,52 @@
+{
+ "slides": [
+  {
+   "layout": "B",
+   "scene": "33-1.png",
+   "band": {
+    "side": "bottom",
+    "color": "#980549",
+    "ink": "#FFF7ED",
+    "size": 0.25
+   },
+   "title": "Você encontra a Kombú em oito lugares de Manaus.",
+   "bottles": [
+    {
+     "slug": "hibisco-anis",
+     "x": 39,
+     "base": 70,
+     "h": 740,
+     "tom": "quente",
+     "sombra": 0.3,
+     "luz": {
+      "dir": "esquerda",
+      "sombra": 0.35,
+      "borda": 0.25,
+      "brilho": 0.18,
+      "posBrilho": 0.7,
+      "quente": 0.1,
+      "contraste": 1.08
+     }
+    }
+   ],
+   "light": "esquerda"
+  },
+  {
+   "layout": "G",
+   "color": "#980549",
+   "ink": "#FFF7ED",
+   "title": "Onde encontrar a Kombú",
+   "list": [
+    "Divina Terra",
+    "Casa Agridoce",
+    "Gelateria Dolce Vita",
+    "Cafeteria Garden",
+    "Salgados Veganos Manaus",
+    "Restaurante Mesa Verde",
+    "Anntipastti",
+    "Solar Café Regional"
+   ],
+   "body": "Pergunte em cada lugar quais sabores estão disponíveis no dia."
+  }
+ ]
+}

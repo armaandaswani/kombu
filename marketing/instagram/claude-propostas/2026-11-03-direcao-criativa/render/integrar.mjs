@@ -64,7 +64,9 @@ for (const item of fila) {
   // Regras de palavras, inclusive as que só valem para conteúdo novo (FORBIDDEN_NEW).
   const texto = [legendas[item.id], ...arte.flatMap(a => [a.title, a.body])].filter(Boolean).join('\n');
   for (const i of lintWords(texto)) problemas.push(`${item.id}: ${i.why} (“${i.match}”)`);
-  novos.push({ id: item.id, family: familia[hero] || 'creme', format: slides.length > 1 ? 'carrossel' : 'imagem', heroFlavor: hero, slides: arte, caption: legendas[item.id], source: 'claude-propostas/2026-11-03-direcao-criativa' });
+  // collaborators (dono, 30/11/2026): até 3 @ de parceiro, convidados pelo Worker como coautores do post.
+  if ((item.collaborators || []).length > 3) problemas.push(`${item.id}: collaborators aceita no máximo 3 @`);
+  novos.push({ id: item.id, family: familia[hero] || 'creme', format: slides.length > 1 ? 'carrossel' : 'imagem', heroFlavor: hero, slides: arte, caption: legendas[item.id], ...(item.collaborators?.length ? { collaborators: item.collaborators } : {}), source: 'claude-propostas/2026-11-03-direcao-criativa', ...(item.frente ? { frente: true } : {}) });
 }
 
 const filaIds = new Set(fila.map(p => p.id));
@@ -79,7 +81,19 @@ const backup = path.join(here, `../calendar-antes-${new Date().toISOString().sli
 await fs.writeFile(backup, original);
 for (const p of novos) for (let n = 1; n <= p.slides.length; n++)
   await fs.copyFile(path.join(here, '../saida', p.id, n + '.jpg'), path.join(ig, 'assets/partners', p.slides[n - 1].image));
-cal.posts = [...ficam, ...novos];
+// `frente: true` na fila (ex.: posts de collab de 30/11/2026) passa o post o mais cedo possível na frente
+// dos outros ainda não publicados, sem quebrar a regra de sabor (nenhum sabor principal repetido em 6 posts
+// seguidos, contando os já publicados). A cada vaga entra o primeiro da prioridade que cabe; se nenhum cabe, o primeiro.
+const publicadosCal = ficam.filter(jaFoi);
+const prioridade = [...novos.filter(p => p.frente), ...ficam.filter(p => !jaFoi(p)), ...novos.filter(p => !p.frente)];
+for (const p of novos) delete p.frente;
+const sequencia = [];
+while (prioridade.length) {
+  const janela = [...publicadosCal, ...sequencia].slice(-5).map(p => p.heroFlavor);
+  const i = Math.max(0, prioridade.findIndex(p => !p.heroFlavor || !janela.includes(p.heroFlavor)));
+  sequencia.push(...prioridade.splice(i, 1));
+}
+cal.posts = [...publicadosCal, ...sequencia];
 await fs.writeFile(calFile, JSON.stringify(cal, null, 2) + '\n');
 try {
   console.log(execFileSync('node', ['render.mjs', '--check'], { cwd: ig, encoding: 'utf8' }).trim());

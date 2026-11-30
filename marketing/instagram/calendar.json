@@ -500,6 +500,91 @@
       "source": "campanhas/2026-11-11-editorial"
     },
     {
+      "id": "30-salgados-veganos",
+      "family": "rosa",
+      "format": "imagem",
+      "heroFlavor": "goiaba",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-30-salgados-veganos-1.jpg",
+          "bg": "30-1-1",
+          "title": "R. Pedro Álvares Cabral, 5, Dom Pedro · @salgadosveganosmanaus\nA Kombú agora também está na Salgados Veganos Manaus."
+        }
+      ],
+      "caption": "A Kombú agora também está na Salgados Veganos Manaus.\n\nNa @salgadosveganosmanaus, peça uma Kombú para acompanhar os salgados e pergunte no balcão quais sabores estão disponíveis.\n\nR. Pedro Álvares Cabral, 5, Dom Pedro.\n\n#kombucha #manaus #dompedro #kombuchaartesanal",
+      "collaborators": [
+        "@salgadosveganosmanaus"
+      ],
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "32-anntipastti",
+      "family": "lilas",
+      "format": "imagem",
+      "heroFlavor": "lavanda-limao",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-32-anntipastti-1.jpg",
+          "bg": "32-1-1",
+          "title": "@anntipastti\nNa Anntipastti, a Kombú acompanha os antepastos."
+        }
+      ],
+      "caption": "Na Anntipastti, a Kombú acompanha os antepastos.\n\nA @anntipastti prepara antepastos artesanais em Manaus. Ao fazer o seu pedido, pergunte quais sabores da Kombú a casa tem.\n\n#kombucha #manaus #antepastos #kombuchaartesanal",
+      "collaborators": [
+        "@anntipastti"
+      ],
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "31-mesa-verde",
+      "family": "verde",
+      "format": "imagem",
+      "heroFlavor": "pera-alecrim",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-31-mesa-verde-1.jpg",
+          "bg": "31-1-1",
+          "title": "Av. Mário Ypiranga, 54, Adrianópolis · @mesa_verde_restaurante_vegano\nA Kombú também acompanha o almoço no Restaurante Mesa Verde."
+        }
+      ],
+      "caption": "A Kombú também acompanha o almoço no Restaurante Mesa Verde.\n\nQuem almoça no @mesa_verde_restaurante_vegano já pode pedir uma Kombú junto com o prato.\n\nAv. Mário Ypiranga, 54, Adrianópolis.\n\n#kombucha #manaus #adrianopolis #almoco",
+      "collaborators": [
+        "@mesa_verde_restaurante_vegano"
+      ],
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "33-onde-encontrar",
+      "family": "magenta",
+      "format": "carrossel",
+      "heroFlavor": "hibisco-anis",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-33-onde-encontrar-1.jpg",
+          "bg": "33-1-1",
+          "title": "Você encontra a Kombú em oito lugares de Manaus."
+        },
+        {
+          "type": "art",
+          "image": "feed-33-onde-encontrar-2.jpg",
+          "bg": "#980549-2",
+          "title": "Onde encontrar a Kombú",
+          "body": "Pergunte em cada lugar quais sabores estão disponíveis no dia."
+        }
+      ],
+      "caption": "Você encontra a Kombú em oito lugares de Manaus.\n\n@divinaterramanaus\n@casaagridoceam\n@ladolcevitagelataria\n@cafeteriagarden_\n@salgadosveganosmanaus\n@mesa_verde_restaurante_vegano\n@anntipastti\n@solarcaferegional\n\nPergunte em cada lugar quais sabores estão disponíveis no dia.\n\n#kombucha #manaus #kombuchaartesanal",
+      "collaborators": [
+        "@divinaterramanaus",
+        "@casaagridoceam",
+        "@ladolcevitagelataria"
+      ],
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
       "id": "28-uva-bem-gelada",
       "family": "roxo",
       "heroFlavor": "uva",

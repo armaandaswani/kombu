@@ -21,7 +21,8 @@ Exemplos aprovados pelo dono:
    Pode ficar parcialmente atrás do copo se for natural (veja `occluders`).
 4. **A garrafa fica sempre em pé. Nunca deitada** (o dono, 03/11: "eu não quero ela deitada nunca"). Nada de `rotate`. Por isso, nada de cena vista de cima (flat lay): toda cena com garrafa é de frente ou em três quartos, com câmera entre a altura da mesa e um pouco acima, e uma superfície onde a garrafa fica de pé.
 5. **Rótulo intocável.** O `luz.mjs` restaura o rótulo oficial. Confira as letras do resultado contra o arquivo oficial. Se o encaixe falhar, ajuste e refaça.
-6. **Nada é publicado.** Não mexa em `calendar.json`, `fila.json`, `render.mjs`, `luz.mjs`, nem em posts fora do seu grupo.
+6. **O copo mostra a mesma bebida da garrafa** (dono, 30/11/2026, com foto real). Lavanda & Limão é dourada (nunca lilás), Pêra & Alecrim é amarelo-clara (nunca verde), Flor Fada Azul & Blueberry é roxo-escura (nunca azul), Goiaba é salmão, Rosas & Cardamomo é pêssego, Manga & Jasmim é laranja-amarelada, Hibisco & Anis é vermelho-magenta. Lista completa no vault, `03 Produto/Sabores.md`, seção Cor da bebida.
+7. **Nada é publicado.** Não mexa em `calendar.json`, `fila.json`, `render.mjs`, `luz.mjs`, nem em posts fora do seu grupo.
 
 ## Onde ficam suas posições
 Para cada post do seu grupo:
