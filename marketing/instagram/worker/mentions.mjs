@@ -81,7 +81,15 @@ export async function processMention(env, m, origin, {currentToken, account, log
   await env.STATE.put(key, JSON.stringify({status: 'received', at: new Date().toISOString()}), {expirationTtl: 7 * 86400});
   const token = await currentToken(env);
   const user = await account(env, token);
-  if (m.recipient && String(user.id) !== m.recipient) return log(env, 'menção ignorada: destinatário não é a Kombú');
+  // The account has two ids (professional account id from user_id, app-scoped id from /me id) and
+  // webhooks may carry either. Two mentions were dropped on 25 and 27/11 comparing only one of them.
+  if (m.recipient && String(user.id) !== m.recipient) {
+    const ids = await graph('GET', '/me', token, {params: {fields: 'id,user_id'}}).catch(() => ({}));
+    if (![ids.id, ids.user_id].map(String).includes(m.recipient)) {
+      await notifyOwner(env, 'Kombu: confira uma marcacao', `Chegou uma marcação em Story para a conta ${m.recipient}, que não reconheci como a Kombú. Se alguém marcou a Kombú agora, reposte pelo Direct.`);
+      return log(env, `menção ignorada: destinatário ${m.recipient}, Kombú ${user.id}/${ids.id || '?'}`);
+    }
+  }
 
   let who = null;
   try { who = (await graph('GET', `/${m.sender}`, token, {params: {fields: 'username,name'}})).username || null; } catch { /* perfil privado */ }

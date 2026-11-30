@@ -97,6 +97,23 @@ if (cmd === 'listar') {
   const file = path.join(dir, new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10) + '.json');
   await fs.writeFile(file, JSON.stringify(linhas, null, 1) + '\n');
   console.log(JSON.stringify(linhas, null, 1));
+} else if (cmd === 'legendas') {
+  // Legendas completas dos posts publicados (amostras de voz para a skill brand-voice).
+  const media = await api('GET', '/me/media', {fields: 'timestamp,caption,like_count,permalink', limit: '50'});
+  console.log(JSON.stringify((media.data || []).map(m => ({quando: m.timestamp.slice(0, 10), curtidas: m.like_count, legenda: m.caption})), null, 1));
+} else if (cmd === 'conta') {
+  // Seguidores hoje e o histórico diário da conta (alcance, novos seguidores, visitas ao perfil).
+  const me = await api('GET', '/me', {fields: 'username,followers_count,follows_count,media_count'});
+  const out = {conta: me};
+  const until = Math.floor(Date.now() / 1000), since = until - 28 * 86400;
+  for (const metric of ['reach', 'follower_count', 'profile_views', 'accounts_engaged', 'website_clicks']) {
+    try {
+      const r = await api('GET', '/me/insights', {metric, period: 'day', since: String(since), until: String(until), ...(metric === 'reach' || metric === 'follower_count' ? {} : {metric_type: 'total_value'})});
+      const d = r.data?.[0];
+      out[metric] = d?.values?.map(v => [v.end_time?.slice(5, 10), v.value]) ?? d?.total_value?.value;
+    } catch (e) { out[metric] = 'indisponível: ' + e.message.slice(0, 80); }
+  }
+  console.log(JSON.stringify(out, null, 1));
 } else {
-  console.log('Comandos: listar | responder <id> <texto> | marcar <id> <motivo> | insights');
+  console.log('Comandos: listar | responder <id> <texto> | marcar <id> <motivo> | insights | conta');
 }
