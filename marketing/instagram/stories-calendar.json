@@ -2229,6 +2229,75 @@
           "source": "claude-propostas/stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "frames": [
+        {
+          "id": "fato-1203",
+          "type": "art",
+          "formato": "fato",
+          "title": "Sabia que a gente faz a de Goiaba com a fruta?",
+          "body": "Depois do treino, ela desce bem gelada.",
+          "flavor": "goiaba",
+          "cena": "26-personal-trainers-1",
+          "imageSource": "assets/stories-art/2026-12-03-fato-1203.jpg",
+          "image": "stories/2026-12-03/fato-1203.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "parceiro-1203",
+          "type": "art",
+          "formato": "parceiro",
+          "title": "Vai passar na Divina Terra essa semana?",
+          "body": "Aproveita e leva uma Kombú gelada pra casa.",
+          "flavor": "hibisco-anis",
+          "partner": "@divinaterramanaus",
+          "cena": "09-hibisco-2",
+          "imageSource": "assets/stories-art/2026-12-03-parceiro-1203.jpg",
+          "image": "stories/2026-12-03/parceiro-1203.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "revista-1203",
+          "type": "art",
+          "formato": "revista",
+          "title": "Já provou a de Maracujá bem gelada?",
+          "body": "Ela é azedinha do jeito que a gente gosta.",
+          "flavor": "maracuja",
+          "cena": "12-como-comprar-2",
+          "imageSource": "assets/stories-art/2026-12-03-revista-1203.jpg",
+          "image": "stories/2026-12-03/revista-1203.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "lista-1203",
+          "type": "art",
+          "formato": "lista",
+          "title": "Quando você abre uma de Maçã & Canela?",
+          "body": "Com tapioca no café da manhã. Depois do almoço, pra fechar. Num fim de tarde com os amigos.",
+          "flavor": "maca-canela",
+          "cena": "15-maca-canela-1",
+          "imageSource": "assets/stories-art/2026-12-03-lista-1203.jpg",
+          "image": "stories/2026-12-03/lista-1203.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "enquete-1203",
+          "type": "art",
+          "formato": "enquete",
+          "title": "Frutas Vermelhas ou Rosas & Cardamomo: qual você abre hoje?",
+          "body": "",
+          "cta": "Manda o nome do seu sabor pra gente.",
+          "flavor": "frutas-vermelhas",
+          "flavor2": "rosas-cardamomo",
+          "cena2": "23-cardapio-2",
+          "cena": "05-frutas-vermelhas-1",
+          "imageSource": "assets/stories-art/2026-12-03-enquete-1203.jpg",
+          "image": "stories/2026-12-03/enquete-1203.jpg",
+          "source": "claude-propostas/stories"
+        }
+      ]
     }
   ]
 }
