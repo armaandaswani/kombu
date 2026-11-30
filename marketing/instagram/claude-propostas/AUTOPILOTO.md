@@ -4,7 +4,7 @@ Pedido do dono, 03/11/2026: "Tudo isso tem que ser automatizado. Eu não consigo
 
 Claude cria os posts, confere e coloca na fila. O Worker `kombu-instagram` publica sozinho:
 - feed e Reels às 09:00 de Manaus, a cada dois dias;
-- cinco Stories das 07:00 às 07:20.
+- três Stories por dia, às 07:00, 07:05 e 07:10 (dono, 30/11/2026; antes eram cinco).
 
 O dono não aprova post a post. A garantia de qualidade são as regras abaixo e a revisão independente do passo 4. Post que não passa não entra.
 
@@ -91,7 +91,7 @@ Variedade:
 - presença humana alternada (mão, pessoa de lado, ninguém).
 
 Engajamento:
-- em mais ou menos metade das legendas, uma pergunta fácil ou um "marque alguém";
+- em cerca de um terço das legendas, uma pergunta real ou um convite para marcar alguém, no tom do VOICE PROFILE;
 - nunca "Responda este Story" em todos.
 
 ### 4. Produção e conferência
@@ -113,15 +113,39 @@ Regras do dono que não negociam:
   - nunca o tipo de chá;
   - sem superlativo;
   - nada inventado sobre a marca.
-  - Imunidade é só nome de sabor, mas nunca escreva "Imunidade é nome de sabor". O dono, em 07/11: "que pessoa normal fala isso?". Pergunte como gente: "Já provou a Kombú de Imunidade?".
-  - **Nunca "polpa".** A Kombú usa a fruta: "a gente usa a fruta de verdade".
-  - **Escreva como uma pessoa de Manaus falaria no Instagram.** Antes de renderizar, passe todos os textos (títulos, legendas, Stories, respostas) pela skill `humanizer`. O dono pediu isso e recusou, em 07/11, textos com cara de IA. Recusados:
+  - Imunidade é só nome de sabor, mas nunca escreva "Imunidade é nome de sabor". O dono, em 07/11: "que pessoa normal fala isso?".
+  - **Nunca "polpa".** A Kombú usa a fruta: "feita com a fruta de verdade".
+  - **Siga o VOICE PROFILE abaixo.** Antes de renderizar, passe todos os textos (títulos, legendas, Stories, respostas) pela skill `humanizer`. O dono considera falha grave pular essa etapa. Recusados por ele em 07/11:
     - frase-rótulo sem verbo: "Maracujá com semente e tudo.", "Goiaba, de pertinho.", "Doze sabores, cinco perfis.";
     - fragmento de efeito: "Nenhum corante.";
     - "X ou Y?" seco: "Herbal ou frutado?".
-
-    Prefira pergunta direta ("Já provou a de Goiaba?"), "a gente" e frases inteiras.
   - Frases que se completam, sem soar robótico.
+
+### VOICE PROFILE (dono, 30/11/2026)
+Pedido do dono: "um posicionamento que seja mais premium, e mais elegante, só que faça sentido". Ele chamou de "toddler" os Stories de 20/11 a 03/12, que repetiam três fórmulas. A regra antiga "prefira pergunta direta" virou fórmula e saiu.
+
+**Tom:** calmo, seguro e adulto, como a Kombucha Artesanal Premium de Manaus. Fala de sabor, ingrediente, lugar, momento e de como servir. Trata por "você"; "a Kombú" como sujeito; "a gente" só de vez em quando.
+
+**Faz sentido:** cada frase é verdadeira, literal e entendida na primeira leitura. Nada de metáfora vaga ("um pedaço de quem você é", "força natural") nem de detalhe sensorial que o dono não confirmou. Se não há fato, a frase fica simples.
+
+**Como escrever:**
+- frases inteiras, com verbo, de 6 a 16 palavras; no máximo um adjetivo por frase;
+- afirmar mais do que perguntar: no máximo uma pergunta por dia de Stories, e só pergunta real que alguém responderia;
+- "para", nunca "pra"; sem diminutivo ("azedinha", "sementinhas"), sem gíria ("desce bem", "não dá trégua"), sem "linda";
+- interação com elegância: "Mande a sua combinação por mensagem.", "Conte por mensagem como você serve a sua.".
+
+**Fórmulas banidas como abertura** (de Story, título ou legenda): "Já provou...", "Já reparou...", "Sabia que...", "[dia da semana] pede...", "Vai passar...". Nenhuma estrutura de frase se repete em dois Stories do mesmo dia nem em dias seguidos.
+
+**Escreva assim** (01 a 03/12/2026):
+- "Dezembro começa com uma Kombú de Hibisco & Anis Estrelado." / "É um sabor aromático, com final levemente adocicado."
+- "A Kombú também está na Gelateria Dolce Vita." / "Peça uma gelada para acompanhar o seu gelato."
+- "A Kombú é feita em Manaus, em pequenos lotes, desde 2017."
+- "Na Divina Terra, você compra a Kombú por unidade." / "Pergunte quais sabores estão gelados hoje."
+- "Você prefere a sua Kombú com gelo ou sem gelo?"
+
+**Amostras antigas do dono** que valem como tom (legendas antes do piloto): "Uma pausa bem gelada no calor de Manaus."; "Na próxima visita à @ladolcevitagelataria, vale deixar espaço para conhecer a Kombú também."; "Se você está procurando uma bebida diferente para acompanhar seu gelato, peça uma Kombú gelada". Delas não se copiam as alegações de saúde, os emojis nem "a única".
+
+**Leitor sem contexto:** todo texto novo (feed e Stories) passa por um agente revisor sem contexto desta conversa antes de entrar na fila. Ele recebe as artes e esta seção e recusa o que soar infantil, vago ou fora de sentido.
   - **O título de cada slide faz sentido sozinho**, lido por quem não viu a legenda. O dono recusou em 03/11 "No almoço, a Kombú de Maracujá vai com a polpa e as sementes da fruta". Nada de negação dupla ("não leva: nenhum...").
   - O revisor lê cada título em voz alta e pergunta: um cliente entende o que isso quer dizer na primeira leitura?
 - **Hashtags:** até 5, sempre com #manaus, e abertura da legenda com no máximo 125 caracteres.
@@ -145,7 +169,9 @@ Os comandos rodam em `marketing/instagram`. Wrangler com `CI=1` e `CLOUDFLARE_AC
 5. `npx --yes wrangler@4.156.0 pages deploy .render/publish --project-name kombu-social --branch main`.
 6. `cd worker && npx --yes wrangler@4.156.0 deploy`. O calendário vai embutido no Worker.
 7. Confira por leitura que `https://kombu-social.pages.dev/<post>/1.jpg` responde 200 para os novos.
-8. Commit só de `calendar.json`, `assets/partners/feed-*` e `claude-propostas/`. Depois `git push origin HEAD:main`, só fast-forward.
+8. Commit só de `calendar.json`, `assets/partners/feed-*` e `claude-propostas/`, direto sobre `origin/main` por índice temporário (`GIT_INDEX_FILE` num arquivo temporário, `git read-tree origin/main`, `git update-index --cacheinfo` para cada arquivo, `git write-tree`, `git commit-tree -p origin/main`), sem trocar o branch do checkout, que pode ser de outra sessão. Depois `git push origin <commit>:refs/heads/main`, só fast-forward. No zsh, escreva `"${C}:refs/heads/main"` com chaves: `$C:r` vira modificador.
+
+**Post de collab com parceiro** (dono, 30/11/2026): no `calendar.json`, o campo `collaborators` (lista de até 3 @) faz o Worker convidar o parceiro como coautor do post de feed ou carrossel (não vale para Stories). Se a Meta recusar, o Worker publica sem collab, mantém a marcação e avisa o dono pelo ntfy. Todo post de parceiro do lote leva o @ dele em `collaborators`.
 
 ### 6. Stories
 Pedido do dono (04/11): "não pode ficar repetindo a mesma coisa todo santo dia. Tem que dar uma variada."
@@ -153,24 +179,25 @@ Pedido do dono (04/11): "não pode ficar repetindo a mesma coisa todo santo dia.
 Os Stories são feitos pelo motor `claude-propostas/stories/stories.mjs`. Nunca use os modelos antigos de garrafa sobre fundo liso.
 
 **Formatos:** cena, revista, enquete, fato, parceiro, detalhe, lista, pergunta e feed. O motor garante:
-- 5 formatos diferentes por dia;
+- 3 Stories por dia (dono, 30/11/2026), com 3 formatos diferentes: ao menos 1 de foto e 1 de interação;
 - nenhum formato no mesmo horário do dia anterior;
-- 5 sabores no dia, nenhum repetido do dia anterior;
+- um sabor por Story, nenhum repetido do dia anterior;
 - cenas menos usadas;
-- parceiro em dias alternados, em rodízio. O Solar Café Regional fica fora no primeiro mês.
+- parceiro em dias alternados, em rodízio, incluindo os novos (@salgadosveganosmanaus, @mesa_verde_restaurante_vegano, @anntipastti). O Solar Café Regional fica fora do destaque.
+- Ordem do dia: foto primeiro, parceiro no meio, interação por último.
+
+O Worker aceita de 3 a 5 artes por dia (versão b1fda2e8, 30/11/2026). Dias até 30/11 saíram com cinco.
 
 Mantenha sempre **5 dias de Stories prontos**. Em 06/11 uma rodada falhou e quase faltou Story. Se `stories-calendar.json` não tiver os próximos 5 dias:
 1. `cd claude-propostas/stories && node stories.mjs biblioteca`. Atualiza a lista de cenas: entra toda cena nova do feed.
 2. `node stories.mjs planejar <dia> <n>`. Salve cada dia em `dias/<data>.json`.
 3. Escreva os textos de cada arte (`title`, `body`, e também `kicker`, `cta`, `itens`, `opcoes` quando o formato usar).
-   - Passe os textos pela skill `humanizer` e pelas regras de texto do passo 4. Bons exemplos (08 a 10/11):
-     - "Já provou a nossa Kombú de Imunidade?"
-     - "Já reparou nas sementinhas da de Maracujá?"
-     - "Vai passar pela Djalma Batista hoje?"
-   - Varie as chamadas de interação: "manda por mensagem", "vota", "conta pra gente", "marca quem". Nunca "Responda este Story".
-   - Nos formatos parceiro e pergunta, siga `2026-11-03-direcao-criativa/STORIES-INTERACAO.md`.
-   - Em parceiro, nunca afirme que um sabor está disponível; endereço só se estiver no vault.
-4. `node stories.mjs render dias/<data>.json`. Olhe as 5 artes: rótulo visível, texto legível, nada cobrindo a garrafa.
+   - Escreva no VOICE PROFILE do passo 4 (os exemplos de 01 a 03/12 estão lá) e passe os textos pela skill `humanizer`. As fórmulas banidas valem aqui também.
+   - Varie as chamadas de interação ("Mande a sua escolha por mensagem.", "Conte por mensagem..."). Nunca "Responda este Story".
+   - Nos formatos parceiro e pergunta, siga `2026-11-03-direcao-criativa/STORIES-INTERACAO.md`, mas com a voz nova.
+   - Em parceiro, nunca afirme que um sabor está disponível; endereço só se estiver no vault. Nunca escreva "vegano" (vale só como parte do nome ou do @ do parceiro).
+4. `node stories.mjs render dias/<data>.json`. Olhe as 3 artes: rótulo visível, texto legível, nada cobrindo a garrafa. Título com mais de 3 linhas na enquete empurra a chamada para cima da foto: encurte.
+   Depois, o leitor sem contexto (VOICE PROFILE) revisa as artes. Recusado: refaça até 2 vezes.
 5. `node stories.mjs inserir dias/<data>.json`. O dia entra como `art`, com `partner`, e o Worker marca o parceiro sozinho.
 6. Em `marketing/instagram`: `node render-stories.mjs --date=<data>`, `node prepare-publish.mjs` e o deploy do Pages.
 
@@ -178,9 +205,12 @@ Mantenha sempre **5 dias de Stories prontos**. Em 06/11 uma rodada falhou e quas
 
 Um dia já existente só pode ser trocado se ainda não começou, com `--substituir`. Nunca altere um Story publicado.
 
-### 7. Diário
+### 7. Seguidores e diário
+Rode `node ../comentarios/comentarios.mjs conta` e acrescente uma linha à tabela de `~/Documents/Kombú Vault/07 Instagram e Conteúdo/Curva de seguidores.md`: data, seguidores, novos no dia, alcance do dia anterior e visitas ao perfil em 28 dias. Só registre; não prometa número ao dono.
+
 Escreva uma linha por rodada em `~/Documents/Kombú Vault/07 Instagram e Conteúdo/Diário do piloto automático.md`:
 - data;
+- seguidores;
 - dias de feed na fila;
 - o que entrou;
 - o que foi recusado e por quê;

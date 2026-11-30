@@ -3,8 +3,9 @@ export const localDate = (now = new Date()) => new Intl.DateTimeFormat('en-CA', 
 export function validateDay(manifest, date) {
   const day = manifest.days?.find(d => d.date === date);
   if (!day) return null;
-  if (!Array.isArray(day.frames) || day.frames.length !== 5) throw new Error('Stories: o dia precisa de cinco artes');
-  if (new Set(day.frames.map(f => f.id)).size !== 5) throw new Error('Stories: ids repetidos');
+  // Owner, 30/11/2026: three Stories a day. Days already published with five stay valid.
+  if (!Array.isArray(day.frames) || day.frames.length < 3 || day.frames.length > 5) throw new Error('Stories: o dia precisa de três a cinco artes');
+  if (new Set(day.frames.map(f => f.id)).size !== day.frames.length) throw new Error('Stories: ids repetidos');
   for (const f of day.frames) {
     if (!/^[a-z0-9-]+$/.test(f.id) || !/^stories\/[a-z0-9-]+\/[a-z0-9-]+\.jpg$/.test(f.image) || !f.image.startsWith('stories/' + date + '/')) throw new Error('Stories: caminho inválido');
   }
@@ -23,7 +24,7 @@ export function isFeedTime(now) {
 export function storySlot(now) {
   const minute = now.getUTCMinutes();
   if (minute % 5) return null;
-  // Normal sequence 07:00..07:20; remaining ticks only recover unfinished frames.
+  // Normal sequence 07:00..07:20 (07:00..07:10 on three-Story days); remaining ticks only recover unfinished frames.
   if (now.getUTCHours() === 11) return minute / 5;
   // Incident catch-up authorized by the owner's request to fix the missed sequence.
   if (localDate(now) === '2026-10-30' && ((now.getUTCHours() === 12 && minute >= 30) || now.getUTCHours() === 13)) return 5 + ((now.getUTCHours()-12)*60+minute-30)/5;
@@ -40,9 +41,9 @@ export async function runStories(env, {call, currentToken, account, waitFinished
   if(!res.ok)throw Error('Stories: manifesto indisponível ('+res.status+')');
   const day=validateDay(await res.json(),date);
   if(!day)throw Error('Stories: sem artes para '+date);
-  const frameIds=day.frames.map(f=>f.id);
+  const frameIds=day.frames.map(f=>f.id), total=frameIds.length;
   const done=JSON.parse(await env.STATE.get('stories:done:'+date)||'null');
-  if(done?.count===5){
+  if(done?.count===total){
     if(JSON.stringify(done.frameIds)===JSON.stringify(frameIds))return;
     const states=await Promise.all(day.frames.map(f=>env.STATE.get('story:'+date+':'+f.id)));
     if(states.every(s=>s&&JSON.parse(s).status==='published'))return;
@@ -53,14 +54,14 @@ export async function runStories(env, {call, currentToken, account, waitFinished
   const complete=async()=>{
     const states=await Promise.all(day.frames.map(f=>env.STATE.get('story:'+date+':'+f.id)));
     if(states.every(s=>s&&JSON.parse(s).status==='published')){
-      await env.STATE.put('stories:done:'+date,JSON.stringify({count:5,frameIds,at:new Date().toISOString()}));
-      await env.STATE.put('stories:health:'+date,JSON.stringify({status:'complete',count:5,at:new Date().toISOString()}));
-      await log(env,'Stories: cinco artes publicadas para '+date);
+      await env.STATE.put('stories:done:'+date,JSON.stringify({count:total,frameIds,at:new Date().toISOString()}));
+      await env.STATE.put('stories:health:'+date,JSON.stringify({status:'complete',count:total,at:new Date().toISOString()}));
+      await log(env,'Stories: '+total+' artes publicadas para '+date);
     }
   };
   // Reconcile pending containers before any POST. Reuse the same container; never
   // recreate it following an ambiguous response or an inaccessible status.
-  for(const frame of day.frames.slice(0,Math.min(slot+1,5))){
+  for(const frame of day.frames.slice(0,Math.min(slot+1,total))){
     const key='story:'+date+':'+frame.id;
     let state=JSON.parse(await env.STATE.get(key)||'null');
     if(state?.status==='published')continue;

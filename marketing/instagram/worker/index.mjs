@@ -13,7 +13,7 @@ import reels from '../reels-calendar.json';
 import {runReel,reelPreparationTime} from './reels.mjs';
 import {isMorningPublicationTime} from './publication-window.mjs';
 import {runStories, isFeedTime, localDate} from './stories.mjs';
-import {handleRequest, finishPending} from './mentions.mjs';
+import {handleRequest, finishPending, notifyOwner} from './mentions.mjs';
 
 const api = 'https://graph.instagram.com/v21.0';
 const imageBase = 'https://kombu-social.pages.dev';
@@ -94,11 +94,26 @@ function userTags(post, own) {
   return list.map((username, i) => ({username, x: +((i + 1) / (list.length + 1)).toFixed(2), y: 0.9}));
 }
 
-async function publish(post, user, token, tags) {
+// Collab post (owner, 30/11/2026): up to 3 partner handles in `collaborators` go on the post
+// container (the carousel parent, never the children); each partner gets an invite in the app.
+// Meta documents the field without saying whether Instagram Login tokens accept it, so a refusal
+// must not cost the slot: the container is created again without it (the partner stays tagged
+// from the caption) and the owner gets a ntfy.
+async function postContainer(params, post, user, token, collab) {
+  if (!collab?.length) return call('POST', `/${user.id}/media`, params, token);
+  try {
+    return await call('POST', `/${user.id}/media`, {...params, collaborators: JSON.stringify(collab)}, token);
+  } catch (e) {
+    await collab.onRefused?.(e);
+    return call('POST', `/${user.id}/media`, params, token);
+  }
+}
+
+async function publish(post, user, token, tags, collab) {
   // Tags go on the first image only: the same accounts on every slide reads as spam.
   const tagParam = tags.length ? {user_tags: JSON.stringify(tags)} : {};
   if (post.slides.length === 1) {
-    const c = await call('POST', `/${user.id}/media`, {image_url: `${imageBase}/${post.id}/1.jpg`, caption: post.caption, ...tagParam}, token);
+    const c = await postContainer({image_url: `${imageBase}/${post.id}/1.jpg`, caption: post.caption, ...tagParam}, post, user, token, collab);
     await waitFinished(c.id, token);
     return (await call('POST', `/${user.id}/media_publish`, {creation_id: c.id}, token)).id;
   }
@@ -108,7 +123,7 @@ async function publish(post, user, token, tags) {
     children.push(c.id);
   }
   for (const id of children) await waitFinished(id, token);
-  const container = await call('POST', `/${user.id}/media`, {media_type: 'CAROUSEL', children: children.join(','), caption: post.caption}, token);
+  const container = await postContainer({media_type: 'CAROUSEL', children: children.join(','), caption: post.caption}, post, user, token, collab);
   await waitFinished(container.id, token);
   return (await call('POST', `/${user.id}/media_publish`, {creation_id: container.id}, token)).id;
 }
@@ -142,10 +157,17 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
     catch(e){await log(env,'erro no Reel '+post.id+': '+e.message);throw e;}
   }
   const tags = userTags(post, user.username);
+  const collab = (post.collaborators || []).map(h => String(h).replace(/^@/, '').toLowerCase()).filter(h => h !== user.username.toLowerCase()).slice(0, 3);
+  let collabOk = collab.length > 0;
+  collab.onRefused = async e => {
+    collabOk = false;
+    await log(env, `collab recusado em ${post.id} (${collab.map(h => '@' + h).join(' ')}): ${e.message}; publicando sem collab, com marcação`);
+    await notifyOwner(env, 'Kombu: collab nao aceito pela API', `O post ${post.id} saiu sem convite de collab (a Meta recusou: ${String(e.message).slice(0, 120)}). Os parceiros foram marcados na foto.`);
+  };
   try {
     let mediaId;
     try {
-      mediaId = await publish(post, user, token, tags);
+      mediaId = await publish(post, user, token, tags, collab);
     } catch (e) {
       // A renamed or private partner account makes Instagram reject the whole tag list ("Invalid
       // user id"), which on 24/10 cost post 01 all four tags over one handle. Nothing was published
@@ -162,12 +184,12 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
       const dropped = tags.filter(t => !ok.includes(t)).map(t => '@' + t.username);
       await log(env, `marcação recusada em ${post.id} para ${dropped.join(' ') || '?'} (${e.message}); publicando com as demais`);
       tags.splice(0, tags.length, ...ok);
-      mediaId = await publish(post, user, token, tags);
+      mediaId = await publish(post, user, token, tags, collabOk ? collab : []);
     }
     const at = new Date().toISOString();
     await env.STATE.put('published:' + post.id, JSON.stringify({mediaId, at}));
     await env.STATE.put('last', JSON.stringify({id: post.id, at}));
-    await log(env, `publicado ${post.id} (media ${mediaId}) em @${user.username}${tags.length ? `, marcando ${tags.map(t => '@' + t.username).join(' ')}` : ''}`);
+    await log(env, `publicado ${post.id} (media ${mediaId}) em @${user.username}${tags.length ? `, marcando ${tags.map(t => '@' + t.username).join(' ')}` : ''}${collabOk ? `, collab com ${collab.map(h => '@' + h).join(' ')}` : ''}`);
   } catch (e) {
     await log(env, `erro ao publicar ${post.id}: ${e.message}`);
     throw e;

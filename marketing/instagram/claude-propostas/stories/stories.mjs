@@ -2,7 +2,7 @@
 //
 //   node stories.mjs biblioteca              lista as cenas com garrafa integrada (biblioteca.json)
 //   node stories.mjs planejar <data> [dias]  propõe formatos, sabores e cenas sem repetir (JSON para preencher)
-//   node stories.mjs render <dia.json>       desenha as 5 artes 1080×1920 em saida/<data>/
+//   node stories.mjs render <dia.json>       desenha as artes do dia (3) em 1080×1920 em saida/<data>/
 //   node stories.mjs inserir <dia.json>      copia para assets/stories-art/ e acrescenta o dia ao stories-calendar.json
 //
 // As artes entram no calendário como tipo `art`, com título e texto para a revisão de palavras e o @ do
@@ -65,6 +65,11 @@ const formatoDe = f => f.formato || LEGADO[f.type] || f.type;
 function sorteio(seed) { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
 const embaralha = (a, r) => a.map(v => [r(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 
+// Dono, 30/11/2026: três Stories por dia (antes eram cinco). O Worker aceita de 3 a 5.
+const POR_DIA = 3;
+// Parceiros novos (dono, 30/11/2026): entram no rodízio antes de aparecerem no histórico.
+const PARCEIROS_NOVOS = ['@salgadosveganosmanaus', '@mesa_verde_restaurante_vegano', '@anntipastti'];
+
 async function planejar(inicio, dias = 1) {
   const cal = await calendario();
   const cenas = JSON.parse(await fs.readFile(path.join(here, 'biblioteca.json'), 'utf8'));
@@ -72,7 +77,7 @@ async function planejar(inicio, dias = 1) {
   // @ errado usado em Stories antigos; o certo é @ladolcevitagelataria (dono, 03/11).
   // Solar Café Regional: parceiro ativo, mas sem destaque próprio no primeiro mês (vault, Onde encontrar).
   const errados = new Set(['@ladolcevitagelateria', '@solarcaferegional']);
-  const parceirosConhecidos = [...new Set(cal.days.flatMap(d => d.frames.map(f => f.partner)).filter(Boolean).concat(cenas.map(c => c.parceiro).filter(Boolean)))].filter(p => !errados.has(p.toLowerCase()));
+  const parceirosConhecidos = [...new Set(cal.days.flatMap(d => d.frames.map(f => f.partner)).filter(Boolean).concat(cenas.map(c => c.parceiro).filter(Boolean), PARCEIROS_NOVOS))].filter(p => !errados.has(p.toLowerCase()));
   const planos = [];
   let data = inicio;
   for (let n = 0; n < Number(dias); n++) {
@@ -81,19 +86,19 @@ async function planejar(inicio, dias = 1) {
     const ontem = historico.at(-1) || [];
     const usoRecente = f => ultimos2.filter(x => x.formato === f).length;
     const precisaParceiro = !ontem.some(x => x.parceiro);
-    // 1) formatos: 5 diferentes, nenhum usado 2 vezes nos últimos 2 dias, ao menos 2 de foto e 1 de interação.
+    // 1) formatos: POR_DIA diferentes, nenhum usado 2 vezes nos últimos 2 dias, ao menos 1 de foto e 1 de interação.
     // Parceiro só em dias alternados; 'feed' só quando o dia pede (preenchido à mão com o post).
     const base = FORMATOS.filter(f => f !== 'feed' && f !== 'parceiro');
     const candidatos = [...embaralha(base.filter(f => usoRecente(f) < 2), r), ...base.filter(f => usoRecente(f) >= 2).sort((a, b) => usoRecente(a) - usoRecente(b))];
     const escolha = [];
     if (precisaParceiro) escolha.push('parceiro');
-    for (const f of candidatos) if (escolha.length < 5 && !escolha.includes(f)) escolha.push(f);
+    for (const f of candidatos) if (escolha.length < POR_DIA && !escolha.includes(f)) escolha.push(f);
     if (!escolha.some(f => INTERACAO.has(f))) escolha[escolha.length - 1] = [...INTERACAO].find(f => !escolha.includes(f));
-    while (escolha.filter(f => FOTO.has(f)).length < 2) { const i = escolha.findIndex(f => !FOTO.has(f) && f !== 'parceiro'); escolha[i] = embaralha([...FOTO].filter(f => !escolha.includes(f) && f !== 'feed'), r)[0]; }
+    if (!escolha.some(f => FOTO.has(f))) { const i = escolha.findIndex(f => !FOTO.has(f) && !INTERACAO.has(f) && f !== 'parceiro'); if (i >= 0) escolha[i] = embaralha([...FOTO].filter(f => !escolha.includes(f) && f !== 'feed'), r)[0]; }
     // Nenhum formato no mesmo horário de ontem.
     let ordem = embaralha(escolha, r);
     for (let t = 0; t < 20 && ordem.some((f, i) => ontem[i]?.formato === f); t++) ordem = embaralha(escolha, r);
-    // 2) cenas e sabores: o sabor é o da garrafa que aparece na cena. Cinco sabores diferentes no dia,
+    // 2) cenas e sabores: o sabor é o da garrafa que aparece na cena. Um sabor diferente por Story,
     // nenhum de ontem, e as cenas menos usadas nos últimos 6 dias.
     const saboresOntem = new Set(ontem.flatMap(x => [x.sabor, x.sabor2]));
     const saboresHoje = new Set(), cenasHoje = new Set();
@@ -198,10 +203,10 @@ body{position:relative;font-family:'Plus Jakarta Sans',sans-serif;color:#1B2F18}
 async function render(diaFile) {
   const dia = JSON.parse(await fs.readFile(diaFile, 'utf8'));
   const cenas = JSON.parse(await fs.readFile(path.join(here, 'biblioteca.json'), 'utf8'));
-  // Revisão antes de desenhar: palavras proibidas, 5 formatos diferentes, nada vazio.
+  // Revisão antes de desenhar: palavras proibidas, POR_DIA formatos diferentes, nada vazio.
   const erros = [];
-  if (dia.frames.length !== 5) erros.push('o dia precisa de 5 artes');
-  if (new Set(dia.frames.map(f => f.formato)).size !== 5) erros.push('formatos repetidos no mesmo dia');
+  if (dia.frames.length !== POR_DIA) erros.push(`o dia precisa de ${POR_DIA} artes`);
+  if (new Set(dia.frames.map(f => f.formato)).size !== dia.frames.length) erros.push('formatos repetidos no mesmo dia');
   for (const f of dia.frames) {
     if (!f.title) erros.push(f.id + ': sem título');
     for (const i of lintWords([f.kicker, f.title, f.body, f.cta, ...(f.itens || []), ...(f.opcoes || [])].filter(Boolean).join('\n'))) erros.push(`${f.id}: ${i.why} (“${i.match}”)`);
@@ -249,7 +254,7 @@ async function inserir(diaFile) {
   cal.days.push({date: dia.date, frames});
   cal.days.sort((a, b) => a.date.localeCompare(b.date));
   await fs.writeFile(calFile, JSON.stringify(cal, null, 2) + '\n');
-  console.log(`${dia.date}: 5 Stories no calendário. Agora: node render-stories.mjs --date=${dia.date}, prepare-publish e deploy do Pages.`);
+  console.log(`${dia.date}: ${frames.length} Stories no calendário. Agora: node render-stories.mjs --date=${dia.date}, prepare-publish e deploy do Pages.`);
 }
 
 if (cmd === 'biblioteca') await biblioteca();

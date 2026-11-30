@@ -58,7 +58,7 @@ export function storyMentions(body) {
   return out;
 }
 
-async function notifyOwner(env, title, text, click) {
+export async function notifyOwner(env, title, text, click) {
   if (!env.NTFY_TOPIC) return;
   await fetch('https://ntfy.sh/' + env.NTFY_TOPIC, {method: 'POST', body: text, headers: {Title: title, Tags: 'camera', ...(click ? {Click: click} : {})}}).catch(() => {});
 }

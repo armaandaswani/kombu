@@ -161,3 +161,12 @@ O motor monta cada dia com cinco formatos diferentes e cinco sabores, sem repeti
 A rotina das 06:30 deve só **revisar** esses dias. Não deve trocá-los pelos modelos antigos de garrafa sobre fundo liso.
 
 O Worker agora marca no Story o @ do parceiro (`partner`, ou um @ escrito na arte), com `user_tags`, aceito pela Meta em Stories desde 07/2025. Se a Meta recusar o @, o Story sai sem marcação e o log registra "marcação recusada" (`worker/stories-tags.test.mjs`).
+
+## Três Stories por dia e post de collab (30/11/2026)
+
+Pedido do dono em 30/11/2026: três Stories por dia, às 07:00, 07:05 e 07:10. Os dias até 30/11 ficam com cinco.
+
+- O Worker (versão b1fda2e8) aceita dias com 3 a 5 artes. As chaves `stories:done` e `stories:health` gravam `count` com o tamanho real do dia (3 a partir de 01/12). Testes: `worker/stories.test.mjs`.
+- A rotina das 06:30 e as conferências das 07:30 e 09:30 devem esperar **3** Stories a partir de 01/12. Um dia com 3 está completo, não incompleto.
+- Os textos seguem a voz premium do `claude-propostas/AUTOPILOTO.md` (seção VOICE PROFILE).
+- **Post de collab:** um post de feed ou carrossel com `collaborators` (lista de até 3 @) no `calendar.json` vai com convite de coautoria para o parceiro. Se a Meta recusar o campo, o Worker publica sem ele, mantém a marcação e avisa o dono pelo ntfy (log "collab recusado").

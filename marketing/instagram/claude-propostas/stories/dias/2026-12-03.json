@@ -4,40 +4,19 @@
     {
       "id": "fato-1203",
       "formato": "fato",
-      "cena": "26-personal-trainers-1",
+      "cena": "19-como-servir-2",
       "flavor": "goiaba",
-      "title": "Sabia que a gente faz a de Goiaba com a fruta?",
-      "body": "Depois do treino, ela desce bem gelada."
+      "title": "A Kombú de Goiaba é feita com fruta de verdade.",
+      "body": "Ela fica melhor servida bem gelada, com gelo."
     },
     {
       "id": "parceiro-1203",
       "formato": "parceiro",
       "partner": "@divinaterramanaus",
-      "cena": "09-hibisco-2",
+      "cena": "16-de-verdade-1",
       "flavor": "hibisco-anis",
-      "title": "Vai passar na Divina Terra essa semana?",
-      "body": "Aproveita e leva uma Kombú gelada pra casa."
-    },
-    {
-      "id": "revista-1203",
-      "formato": "revista",
-      "cena": "12-como-comprar-2",
-      "flavor": "maracuja",
-      "title": "Já provou a de Maracujá bem gelada?",
-      "body": "Ela é azedinha do jeito que a gente gosta."
-    },
-    {
-      "id": "lista-1203",
-      "formato": "lista",
-      "cena": "15-maca-canela-1",
-      "flavor": "maca-canela",
-      "title": "Quando você abre uma de Maçã & Canela?",
-      "body": "",
-      "itens": [
-        "Com tapioca no café da manhã.",
-        "Depois do almoço, pra fechar.",
-        "Num fim de tarde com os amigos."
-      ]
+      "title": "Você encontra a Kombú na Divina Terra.",
+      "body": "Pergunte quais sabores estão gelados hoje."
     },
     {
       "id": "enquete-1203",
@@ -46,9 +25,9 @@
       "flavor": "frutas-vermelhas",
       "cena2": "23-cardapio-2",
       "flavor2": "rosas-cardamomo",
-      "title": "Frutas Vermelhas ou Rosas & Cardamomo: qual você abre hoje?",
+      "title": "Qual destas você abre nesta quinta?",
       "body": "",
-      "cta": "Manda o nome do seu sabor pra gente."
+      "cta": "Mande a sua escolha por mensagem."
     }
   ]
 }

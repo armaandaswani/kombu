@@ -2,56 +2,30 @@
   "date": "2026-12-01",
   "frames": [
     {
-      "id": "detalhe-1201",
-      "formato": "detalhe",
-      "cena": "19-como-servir-2",
-      "flavor": "goiaba",
-      "title": "Já reparou na cor da de Goiaba no copo?",
-      "body": "Fica bonita assim, bem gelada e com gelo.",
-      "zoom": 1.0
-    },
-    {
       "id": "cena-1201",
       "formato": "cena",
-      "cena": "16-de-verdade-1",
+      "cena": "09-hibisco-1",
       "flavor": "hibisco-anis",
-      "title": "Dezembro começou com uma de Hibisco & Anis Estrelado?",
-      "body": "A gente abriu a nossa bem gelada."
+      "title": "A Kombú de Hibisco & Anis Estrelado tem um sabor aromático.",
+      "body": "O final é levemente adocicado, e ela fica melhor bem gelada.",
+      "texto": "baixo"
     },
     {
       "id": "parceiro-1201",
       "formato": "parceiro",
       "partner": "@ladolcevitagelataria",
-      "cena": "12-como-comprar-1",
-      "flavor": "maracuja",
-      "title": "Já passou na Gelateria Dolce Vita?",
-      "body": "Depois do gelato, pede uma Kombú gelada pra acompanhar."
+      "cena": "06-la-dolce-vita-1",
+      "flavor": "manga-jasmim",
+      "title": "A Kombú também está na Gelateria Dolce Vita.",
+      "body": "Na próxima visita, peça uma Kombú para acompanhar o seu sorvete."
     },
     {
       "id": "pergunta-1201",
       "formato": "pergunta",
       "cena": "23-cardapio-2",
       "flavor": "rosas-cardamomo",
-      "title": "Com o que você tomaria uma de Rosas & Cardamomo?",
-      "body": "Manda a sua combinação pra gente.",
-      "opcoes": [
-        "Com um doce",
-        "Com o almoço",
-        "Sozinha mesmo"
-      ]
-    },
-    {
-      "id": "lista-1201",
-      "formato": "lista",
-      "cena": "15-maca-canela-1",
-      "flavor": "maca-canela",
-      "title": "Onde a gente toma a de Maçã & Canela",
-      "body": "",
-      "itens": [
-        "Com um pedaço de bolo à tarde.",
-        "Num café com os amigos.",
-        "Bem gelada, numa terça de calor."
-      ]
+      "title": "Com o que você serviria a Kombú de Rosas & Cardamomo?",
+      "body": "Mande a sua sugestão por mensagem."
     }
   ]
 }

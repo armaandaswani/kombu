@@ -12,7 +12,7 @@ function setup({type='BUSINESS',failImage=false}={}){
  return {env,deps,map,calls,logs};
 }
 test('Manaus date remains local across UTC midnight',()=>{assert.equal(localDate(new Date('2026-10-28T02:00:00Z')),date)});
-test('requires five unique frames and safe image paths',()=>{assert.throws(()=>validateDay({days:[{date,frames:frames.slice(1)}]},date));assert.throws(()=>validateDay({days:[{date,frames:frames.map(f=>({...f,id:'same'}))}]},date));assert.throws(()=>validateDay({days:[{date,frames:frames.map(f=>({...f,image:'../token'}))}]},date))});
+test('requires three to five unique frames and safe image paths',()=>{assert.throws(()=>validateDay({days:[{date,frames:frames.slice(3)}]},date));assert.throws(()=>validateDay({days:[{date,frames:[...frames,{id:'frame-5',image:'stories/2026-10-27/frame-5.jpg'}]}]},date));assert.equal(validateDay({days:[{date,frames:frames.slice(2)}]},date).frames.length,3);assert.throws(()=>validateDay({days:[{date,frames:frames.map(f=>({...f,id:'same'}))}]},date));assert.throws(()=>validateDay({days:[{date,frames:frames.map(f=>({...f,image:'../token'}))}]},date))});
 test('publishes exactly one Story per five-minute slot and does not repeat',async()=>{
  const s=setup();
  for(let i=0;i<5;i++){
@@ -122,4 +122,14 @@ test('owner-approved replacements ignore obsolete done marker and preserve retai
  assert.equal(s.calls.filter(c=>c.url.endsWith('/media_publish')).length,3);
  assert.deepEqual(JSON.parse(s.map.get('stories:done:'+date)).frameIds,frames.map(f=>f.id));
  assert.equal(JSON.parse(s.map.get('story:'+date+':old-0')).status,'published');
+});
+test('a three-Story day publishes three, one per slot, and then stops',async()=>{
+ const all=manifest.days[0].frames;manifest.days[0].frames=all.slice(0,3);
+ try{
+  const s=setup();
+  for(const minute of [0,5,10,15,20,25])await runStories(s.env,s.deps,new Date(date+'T11:'+String(minute).padStart(2,'0')+':00Z'));
+  assert.equal(s.calls.filter(c=>c.url.endsWith('/media_publish')).length,3);
+  assert.equal(JSON.parse(s.map.get('stories:done:'+date)).count,3);
+  assert.equal(JSON.parse(s.map.get('stories:health:'+date)).status,'complete');
+ }finally{manifest.days[0].frames=all}
 });
