@@ -32,21 +32,94 @@
    "light": "esquerda"
   },
   {
-   "layout": "G",
-   "color": "#980549",
-   "ink": "#FFF7ED",
-   "title": "Onde encontrar a Kombú",
-   "list": [
-    "Divina Terra",
-    "Casa Agridoce",
-    "Gelateria Dolce Vita",
-    "Cafeteria Garden",
-    "Salgados Veganos Manaus",
-    "Restaurante Mesa Verde",
-    "Anntipastti",
-    "Solar Café Regional"
-   ],
-   "body": "Pergunte em cada lugar quais sabores estão disponíveis no dia."
+   "layout": "arte-pronta",
+   "fonte": "claude-propostas/2026-12-01-carrossel-parceiros",
+   "small": "Casa Agridoce",
+   "title": "Na Casa Agridoce, a Kombú leva o rótulo da casa.",
+   "body": "@casaagridoceam\nR. Selma Acioly, 296, Adrianópolis",
+   "bottles": [
+    {
+     "slug": "maracuja"
+    }
+   ]
+  },
+  {
+   "layout": "arte-pronta",
+   "fonte": "claude-propostas/2026-12-01-carrossel-parceiros",
+   "small": "Gelateria Dolce Vita",
+   "title": "Na Gelateria Dolce Vita, a Kombú acompanha o gelato.",
+   "body": "@ladolcevitagelataria\nAlameda Luís Mendes, 16, Nossa Senhora das Graças",
+   "bottles": [
+    {
+     "slug": "rosas-cardamomo"
+    }
+   ]
+  },
+  {
+   "layout": "arte-pronta",
+   "fonte": "claude-propostas/2026-12-01-carrossel-parceiros",
+   "small": "Divina Terra",
+   "title": "No mercado da Divina Terra, você leva a Kombú para casa.",
+   "body": "@divinaterramanaus\nAv. Djalma Batista, 935, São Geraldo",
+   "bottles": [
+    {
+     "slug": "frutas-vermelhas"
+    }
+   ]
+  },
+  {
+   "layout": "arte-pronta",
+   "fonte": "claude-propostas/2026-12-01-carrossel-parceiros",
+   "small": "Cafeteria Garden",
+   "title": "Na Cafeteria Garden, a Kombú está no cardápio ao lado dos lanches da casa.",
+   "body": "@cafeteriagarden_\nRua Kagoshima, 125, Parque 10",
+   "bottles": [
+    {
+     "slug": "uva"
+    }
+   ]
+  },
+  {
+   "layout": "arte-pronta",
+   "fonte": "claude-propostas/2026-12-01-carrossel-parceiros",
+   "small": "Restaurante Mesa Verde",
+   "title": "No almoço do Restaurante Mesa Verde, peça uma Kombú junto com o prato.",
+   "body": "@mesa_verde_restaurante_vegano\nAv. Mário Ypiranga, 54, Adrianópolis",
+   "bottles": [
+    {
+     "slug": "lavanda-limao"
+    }
+   ]
+  },
+  {
+   "layout": "arte-pronta",
+   "fonte": "claude-propostas/2026-12-01-carrossel-parceiros",
+   "small": "Salgados Veganos Manaus",
+   "title": "Na Salgados Veganos Manaus, peça a Kombú com os salgados e as pizzas da casa.",
+   "body": "@salgadosveganosmanaus\nR. Pedro Álvares Cabral, 5, Dom Pedro",
+   "bottles": [
+    {
+     "slug": "flor-fada-blueberry"
+    }
+   ]
+  },
+  {
+   "layout": "arte-pronta",
+   "fonte": "claude-propostas/2026-12-01-carrossel-parceiros",
+   "small": "Anntipastti",
+   "title": "Na Anntipastti, a Kombú combina com os antepastos feitos na casa.",
+   "body": "@anntipastti\nAv. Coronel Teixeira, 4981, Ponta Negra",
+   "bottles": [
+    {
+     "slug": "pera-alecrim"
+    }
+   ]
+  },
+  {
+   "layout": "arte-pronta",
+   "fonte": "claude-propostas/2026-12-01-carrossel-parceiros",
+   "title": "A Kombú é feita em Manaus, em pequenos lotes, e por isso está em poucos lugares.",
+   "body": "A Kombú também está no Solar Café Regional, no Tarumã (@solarcaferegional).\nPergunte em cada lugar quais sabores estão disponíveis no dia."
   }
  ]
 }

@@ -245,6 +245,10 @@ for (const p of posts) {
     // Etapa de luz: se existir saida/<post>/<n>-luz.png (cena + garrafa já integradas pela IA
     // e conferidas), ela vira o fundo e a garrafa não é colada de novo.
     let s = raw;
+    // Arte pronta, feita por outro gerador (layout "arte-pronta" ou "cardapio"): o JPG em saida/ já é a arte
+    // final. Não renderiza por cima, senão o slide sai em branco.
+    const pronta = path.join(outDir, p.id, `${i + 1}.jpg`);
+    if (['arte-pronta', 'cardapio'].includes(s.layout) && (await exists(pronta))) { files.push(pronta); continue; }
     const luz = path.join(outDir, p.id, `${i + 1}-luz.png`);
     if (!process.env.SO_GARRAFA && (await exists(luz))) {
       s = { ...raw, scene: luz, bottles: [], seal: null };
