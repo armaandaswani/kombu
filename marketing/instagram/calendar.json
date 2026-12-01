@@ -772,6 +772,109 @@
         "@salgadosveganosmanaus"
       ],
       "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "50-uma-lata-um-litro",
+      "family": "amarelo",
+      "format": "imagem",
+      "heroFlavor": "maracuja",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-50-uma-lata-um-litro-1.jpg",
+          "bg": "arte-1",
+          "title": "Uma lata de refrigerante de cola tem as calorias de 1 litro de Kombú.",
+          "body": "149 kcal: 1 lata de cola, 350 ml. 140 a 150 kcal: 2 garrafas de Kombú, 1 litro."
+        }
+      ],
+      "caption": "Uma lata de refrigerante de cola ou um litro de Kombú: as calorias são quase as mesmas 🥤\n\n#kombucha #manaus #kombuchaartesanal",
+      "source": "claude-propostas/2026-12-02-lote"
+    },
+    {
+      "id": "40-cardapio-mesa-verde",
+      "family": "cardapio",
+      "format": "imagem",
+      "heroFlavor": "cardapio-mesa-verde",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-40-cardapio-mesa-verde-1.jpg",
+          "bg": "arte-1",
+          "title": "Restaurante Mesa Verde apresenta Kombú. Doze sabores, em garrafas de 500 ml."
+        }
+      ],
+      "caption": "No almoço do Mesa Verde, a Kombú pode ficar no lugar do refrigerante. O gás dela ninguém adiciona: nasce na fermentação 🥗\n\n@mesa_verde_restaurante_vegano · Av. Mário Ypiranga, 54, Adrianópolis\nDomingo a sexta, das 11h às 14h30.\n\n#kombucha #manaus #kombuchaartesanal #adrianopolis",
+      "collaborators": [
+        "@mesa_verde_restaurante_vegano"
+      ],
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "51-o-gas-nasce-sozinho",
+      "family": "verde",
+      "format": "carrossel",
+      "heroFlavor": "kombucha",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-51-o-gas-nasce-sozinho-1.jpg",
+          "bg": "arte-1",
+          "title": "Ninguém põe gás na Kombú.",
+          "body": ""
+        },
+        {
+          "type": "art",
+          "image": "feed-51-o-gas-nasce-sozinho-2.jpg",
+          "bg": "arte-2",
+          "title": "Ele nasce sozinho, na fermentação.",
+          "body": "Uma cultura viva transforma o chá e, no caminho, produz o gás natural da bebida."
+        },
+        {
+          "type": "art",
+          "image": "feed-51-o-gas-nasce-sozinho-3.jpg",
+          "bg": "arte-3",
+          "title": "A mesma fermentação deixa a kombucha probiótica e levemente ácida.",
+          "body": "Chá fermentado, feito em Manaus desde 2017."
+        }
+      ],
+      "caption": "Ninguém coloca gás na Kombú: ele aparece sozinho, durante a fermentação 🫧\n\n#kombucha #manaus #fermentacaonatural",
+      "source": "claude-propostas/2026-12-02-lote"
+    },
+    {
+      "id": "41-cardapio-anntipastti",
+      "family": "cardapio",
+      "format": "imagem",
+      "heroFlavor": "cardapio-anntipastti",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-41-cardapio-anntipastti-1.jpg",
+          "bg": "arte-1",
+          "title": "Anntipastti apresenta Kombú. Doze sabores, em garrafas de 500 ml."
+        }
+      ],
+      "caption": "Depois da caminhada na Ponta Negra, a pausa na Anntipastti pode ser com uma kombucha probiótica e gelada 🌅\n\n@anntipastti · Av. Coronel Teixeira, 4981, Quiosque A\nSegunda a quarta, das 10h30 às 23h. Quinta a sábado, das 10h30 à meia-noite.\n\n#kombucha #manaus #kombuchaartesanal #pontanegra",
+      "collaborators": [
+        "@anntipastti"
+      ],
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "52-depois-da-aula",
+      "family": "azul",
+      "format": "imagem",
+      "heroFlavor": "flor-fada-blueberry",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-52-depois-da-aula-1.jpg",
+          "bg": "arte-1",
+          "title": "Depois da aula",
+          "body": ""
+        }
+      ],
+      "caption": "Depois da aula, uma kombucha probiótica e gelada para fechar o dia 🧘‍♀️\n\n#kombucha #manaus #yogamanaus",
+      "source": "claude-propostas/2026-12-02-lote"
     }
   ]
 }

@@ -3,6 +3,7 @@
 // - sabores: a página de sabores do verso, como post próprio.
 // A Casa Agridoce tem garrafas de 300 ml com rótulo próprio; os outros parceiros, as garrafas oficiais de 500 ml.
 // Uso: node gerar.mjs            → saida/capa-<parceiro>.jpg e saida/sabores.jpg (1080 × 1350)
+//      POST=1 node gerar.mjs     → versão de post: sem "Pergunte quais sabores..." (frase recusada pelo dono em 01/12)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -49,7 +50,8 @@ export const PARCEIROS = [
   { id: 'cafeteria-garden', avatar: 'logo-cafeteria-garden.jpg', nome: 'Cafeteria Garden', handle: '@cafeteriagarden_' },
   { id: 'salgados-veganos', avatar: 'logo-salgados-veganos.jpg', nome: 'Salgados Veganos Manaus', handle: '@salgadosveganosmanaus' },
   { id: 'mesa-verde', avatar: 'logo-mesa-verde.jpg', nome: 'Restaurante Mesa Verde', handle: '@mesa_verde_restaurante_vegano' },
-  { id: 'anntipastti', avatar: 'logo-anntipastti.jpg', nome: 'Anntipastti', handle: '@anntipastti' },
+  // Anntipastti: só a Manga & Jasmim (dono, 01/12/2026: "não trabalha com a de peras, faz o deles a de manga e jasmim").
+  { id: 'anntipastti', avatar: 'logo-anntipastti.jpg', nome: 'Anntipastti', handle: '@anntipastti', so: ['manga-jasmim'] },
 ];
 
 // Frase da capa: a do folheto, escolhida pelo dono para a gráfica e igual à bio do Instagram.
@@ -77,6 +79,7 @@ body{color:var(--tinta);background:#EADED8 url(${img('papel.jpg')}) center/cover
 .capa .prateleira{position:absolute;left:60px;right:60px;bottom:235px;height:240px;display:flex;justify-content:space-between;align-items:flex-end}
 .capa .prateleira img{height:220px;filter:drop-shadow(0 5px 4px rgba(60,40,30,.28))}
 .capa .prateleira.of img{height:225px}
+.capa .prateleira.uma{justify-content:center;left:390px;right:390px;height:300px}.capa .prateleira.uma img{height:290px}
 .capa .prateleira::after{content:'';position:absolute;left:-12px;right:-12px;bottom:-1px;height:2px;background:var(--ouro)}
 .capa .sob{position:absolute;left:0;right:0;bottom:112px;text-align:center}
 .capa .sob h2{font-family:'Playfair Display',serif;font-weight:700;font-size:38px}
@@ -107,8 +110,8 @@ const capa = (p) => {
     : `<h1 class="nome">${p.nome}</h1>`;
   return `<section class="capa">${topo}<p class="apresenta">apresenta</p><img class="kombu" src="${img('k-assinatura.png')}" alt="Kombú">
 <h2 class="tag">${TAG}</h2><p class="lema">${LEMA}</p>${ramo(330)}
-<div class="prateleira${p.agridoce ? '' : ' of'}">${SABORES.map((s) => `<img src="${garrafa(s, p.agridoce)}" alt="">`).join('')}</div>
-<div class="sob"><h2>Doze sabores, em garrafas de ${ml} ml.</h2><p>Pergunte quais sabores estão disponíveis no dia.</p></div></section>`;
+<div class="prateleira${p.agridoce ? '' : ' of'}${p.so ? ' uma' : ''}">${(p.so ? SABORES.filter((s) => p.so.includes(s[1])) : SABORES).map((s) => `<img src="${garrafa(s, p.agridoce)}" alt="">`).join('')}</div>
+<div class="sob"><h2>${p.so ? `${SABORES.find((s) => s[1] === p.so[0])[2]}, em garrafa de ${ml} ml.` : `Doze sabores, em garrafas de ${ml} ml.`}</h2>${process.env.POST === '1' ? '' : '<p>Pergunte quais sabores estão disponíveis no dia.</p>'}</div></section>`;
 };
 
 const sabores = () => {
