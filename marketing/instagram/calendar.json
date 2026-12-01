@@ -476,102 +476,78 @@
       "id": "27-manga-jasmim-manauara",
       "family": "verde",
       "heroFlavor": "manga-jasmim",
-      "format": "carrossel",
+      "format": "imagem",
       "slides": [
         {
           "type": "art",
           "image": "feed-27-manga-jasmim-manauara-1.jpg",
           "bg": "27-manga-jasmim-manauara-0",
           "title": "Kombucha artesanal premium. Manaus, desde 2017."
-        },
-        {
-          "type": "art",
-          "image": "feed-27-manga-jasmim-manauara-2.jpg",
-          "bg": "27-manga-jasmim-manauara-1",
-          "title": "A manga madura encontra o jasmim. É suave e intenso. O gás vem da própria fermentação."
         }
       ],
-      "caption": "Na Manga & Jasmim, a manga madura encontra o perfume do jasmim.\n\nÉ uma Kombú suave e, ao mesmo tempo, intensa, com o gás da própria fermentação. Produzimos a nossa kombucha artesanal em Manaus desde 2017.\n\nOs parceiros que vendem a Kombú estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal #aartedonatural",
+      "caption": "Kombú Manga & Jasmim: manga madura e flor de jasmim, com o gás que se forma na própria fermentação.\n\nFeita em Manaus desde 2017, em pequenos lotes. Os lugares que vendem a Kombú estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal",
       "source": "campanhas/2026-11-11-editorial"
     },
     {
-      "id": "30-salgados-veganos",
-      "family": "rosa",
+      "id": "35-sabores",
+      "family": "cardapio",
       "format": "imagem",
-      "heroFlavor": "goiaba",
+      "heroFlavor": "sabores",
       "slides": [
         {
           "type": "art",
-          "image": "feed-30-salgados-veganos-1.jpg",
-          "bg": "30-1-1",
-          "title": "R. Pedro Álvares Cabral, 5, Dom Pedro · @salgadosveganosmanaus\nA Kombú agora também está na Salgados Veganos Manaus."
+          "image": "feed-35-sabores-1.jpg",
+          "bg": "arte-1",
+          "title": "Sabores. Kombucha artesanal em garrafas de 500 ml."
         }
       ],
-      "caption": "A Kombú agora também está na Salgados Veganos Manaus.\n\nNa @salgadosveganosmanaus, peça uma Kombú para acompanhar os salgados e pergunte no balcão quais sabores estão disponíveis.\n\nR. Pedro Álvares Cabral, 5, Dom Pedro.\n\n#kombucha #manaus #dompedro #kombuchaartesanal",
-      "collaborators": [
-        "@salgadosveganosmanaus"
-      ],
+      "caption": "Os doze sabores da Kombú, do Maracujá à Pêra & Alecrim.\n\nCada um leva fruta, flor ou especiaria, e o gás se forma na fermentação. Os lugares que vendem a Kombú estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal",
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
-      "id": "32-anntipastti",
-      "family": "lilas",
-      "format": "imagem",
-      "heroFlavor": "lavanda-limao",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-32-anntipastti-1.jpg",
-          "bg": "32-1-1",
-          "title": "@anntipastti\nNa Anntipastti, a Kombú acompanha os antepastos."
-        }
-      ],
-      "caption": "Na Anntipastti, a Kombú acompanha os antepastos.\n\nA @anntipastti prepara antepastos artesanais em Manaus. Ao fazer o seu pedido, pergunte quais sabores da Kombú a casa tem.\n\nAv. Coronel Teixeira, 4981, Ponta Negra.\n\n#kombucha #manaus #pontanegra #antepastos #kombuchaartesanal",
-      "collaborators": [
-        "@anntipastti"
-      ],
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "29-ritual-do-maracuja",
-      "family": "creme",
-      "heroFlavor": "maracuja",
+      "id": "23-cardapio",
+      "family": "rosa-claro",
       "format": "carrossel",
+      "heroFlavor": "rosas-cardamomo",
       "slides": [
         {
           "type": "art",
-          "image": "feed-29-ritual-do-maracuja-1.jpg",
-          "bg": "29-ritual-do-maracuja-0",
-          "title": "A Kombú de Maracujá acompanha o almoço.",
-          "body": "Sirva gelada, ao lado de um sanduíche."
+          "image": "feed-23-cardapio-1.jpg",
+          "bg": "23-1b-1"
         },
         {
           "type": "art",
-          "image": "feed-29-ritual-do-maracuja-2.jpg",
-          "bg": "29-ritual-do-maracuja-1",
-          "title": "Ela é feita com fruta de verdade.",
-          "body": "O gás vem da própria fermentação."
+          "image": "feed-23-cardapio-2.jpg",
+          "bg": "23-2-2",
+          "title": "São doze sabores para a sua clientela escolher.",
+          "body": "Há sabores frutados, florais, especiados, herbais e cítricos, e ajudamos a montar a seleção do seu espaço."
+        },
+        {
+          "type": "art",
+          "image": "feed-23-cardapio-3.jpg",
+          "bg": "#FFF7ED-3",
+          "title": "Como começa"
         }
       ],
-      "caption": "A Kombú de Maracujá acompanha bem um almoço leve.\n\nEla é feita com maracujá de verdade. Sirva gelada, ao lado de um sanduíche ou de uma salada.\n\nVeja onde encontrar a Kombú no link da bio.\n\n#kombucha #manaus #maracuja #kombuchaartesanal",
-      "source": "campanhas/2026-11-11-editorial"
+      "caption": "A Kombú pode entrar no cardápio do seu café, empório ou restaurante. Atendemos poucos lugares por bairro.\n\nSão doze sabores feitos em Manaus, e ajudamos a escolher os que combinam com quem frequenta o seu espaço.\n\nPara começar, preencha o formulário da página Revenda, no site. O link está na bio.\n\n#kombucha #manaus #revenda #cardapio",
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
-      "id": "31-mesa-verde",
-      "family": "verde",
+      "id": "36-cardapio-divina-terra",
+      "family": "cardapio",
       "format": "imagem",
-      "heroFlavor": "pera-alecrim",
+      "heroFlavor": "cardapio-divina-terra",
       "slides": [
         {
           "type": "art",
-          "image": "feed-31-mesa-verde-1.jpg",
-          "bg": "31-1-1",
-          "title": "Av. Mário Ypiranga, 54, Adrianópolis · @mesa_verde_restaurante_vegano\nA Kombú também acompanha o almoço no Restaurante Mesa Verde."
+          "image": "feed-36-cardapio-divina-terra-1.jpg",
+          "bg": "arte-1",
+          "title": "Divina Terra apresenta Kombú. Doze sabores, em garrafas de 500 ml."
         }
       ],
-      "caption": "A Kombú também acompanha o almoço no Restaurante Mesa Verde.\n\nQuem almoça no @mesa_verde_restaurante_vegano já pode pedir uma Kombú junto com o prato.\n\nAv. Mário Ypiranga, 54, Adrianópolis.\n\n#kombucha #manaus #adrianopolis #almoco",
+      "caption": "A Kombú está na Divina Terra: Av. Djalma Batista, 935, São Geraldo.\n\n@divinaterramanaus\n\n#kombucha #manaus #kombuchaartesanal #saogeraldo",
       "collaborators": [
-        "@mesa_verde_restaurante_vegano"
+        "@divinaterramanaus"
       ],
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
@@ -659,19 +635,22 @@
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
-      "id": "35-sabores",
+      "id": "37-cardapio-dolce-vita",
       "family": "cardapio",
       "format": "imagem",
-      "heroFlavor": "sabores",
+      "heroFlavor": "cardapio-dolce-vita",
       "slides": [
         {
           "type": "art",
-          "image": "feed-35-sabores-1.jpg",
+          "image": "feed-37-cardapio-dolce-vita-1.jpg",
           "bg": "arte-1",
-          "title": "Sabores. Kombucha artesanal em garrafas de 500 ml."
+          "title": "Gelateria Dolce Vita apresenta Kombú. Doze sabores, em garrafas de 500 ml."
         }
       ],
-      "caption": "A Kombú tem doze sabores, do Maracujá à Pêra & Alecrim.\n\nCada um é feito em Manaus com frutas, flores ou especiarias, e o gás vem da fermentação. Qual você escolheria primeiro?\n\nVeja onde encontrar a Kombú no link da bio.\n\n#kombucha #manaus #kombuchaartesanal",
+      "caption": "A Kombú está na Gelateria Dolce Vita: Alameda Luís Mendes, 16, Nossa Senhora das Graças.\n\n@ladolcevitagelataria\n\n#kombucha #manaus #kombuchaartesanal",
+      "collaborators": [
+        "@ladolcevitagelataria"
+      ],
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
@@ -687,88 +666,25 @@
           "title": "Uva. A Kombú de Uva é feita com a fruta."
         }
       ],
-      "caption": "A Kombú de Uva leva a fruta de verdade.\n\nAbra a garrafa bem fria e sirva no copo que você preferir.\n\nA lista de parceiros está no link da bio.\n\n#kombucha #manaus #uva #kombuchaartesanal",
+      "caption": "A Kombú de Uva é feita com uva de verdade, em pequenos lotes, aqui em Manaus.\n\nGuarde na geladeira, entre 0 e 5 °C, e sirva bem fria.\n\n#kombucha #manaus #kombuchaartesanal",
       "source": "campanhas/2026-11-11-editorial"
     },
     {
-      "id": "23-cardapio",
-      "family": "rosa-claro",
-      "format": "carrossel",
-      "heroFlavor": "rosas-cardamomo",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-23-cardapio-1.jpg",
-          "bg": "23-1b-1"
-        },
-        {
-          "type": "art",
-          "image": "feed-23-cardapio-2.jpg",
-          "bg": "23-2-2",
-          "title": "São doze sabores para a sua clientela escolher.",
-          "body": "Há sabores frutados, florais, especiados, herbais e cítricos, e ajudamos a montar a seleção do seu espaço."
-        },
-        {
-          "type": "art",
-          "image": "feed-23-cardapio-3.jpg",
-          "bg": "#FFF7ED-3",
-          "title": "Como começa"
-        }
-      ],
-      "caption": "A Kombú pode entrar no cardápio do seu café, empório ou restaurante.\n\nSão doze sabores, dos frutados aos especiados, com produção artesanal aqui em Manaus. Ajudamos você a escolher os que combinam com quem frequenta o seu espaço.\n\nPara começar, preencha o formulário da página Revenda, no site. O link está na bio.\n\n#kombucha #manaus #revenda #cardapio #kombuchaartesanal",
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "36-cardapio-divina-terra",
+      "id": "38-cardapio-garden",
       "family": "cardapio",
       "format": "imagem",
-      "heroFlavor": "cardapio-divina-terra",
+      "heroFlavor": "cardapio-garden",
       "slides": [
         {
           "type": "art",
-          "image": "feed-36-cardapio-divina-terra-1.jpg",
+          "image": "feed-38-cardapio-garden-1.jpg",
           "bg": "arte-1",
-          "title": "Divina Terra apresenta Kombú. Doze sabores, em garrafas de 500 ml."
+          "title": "Cafeteria Garden apresenta Kombú. Doze sabores, em garrafas de 500 ml."
         }
       ],
-      "caption": "A Divina Terra apresenta a Kombú.\n\nQuem passa pela @divinaterramanaus pode levar uma Kombú para casa.\n\n#kombucha #manaus #kombuchaartesanal",
+      "caption": "A Kombú está na Cafeteria Garden: Rua Kagoshima, 125, Parque 10.\n\n@cafeteriagarden_\n\n#kombucha #manaus #kombuchaartesanal #parque10",
       "collaborators": [
-        "@divinaterramanaus"
-      ],
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "17-criadores",
-      "family": "azul",
-      "format": "imagem",
-      "heroFlavor": "flor-fada-blueberry",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-17-criadores-1.jpg",
-          "bg": "17-1-1",
-          "title": "Conheça o programa de afiliados da Kombú.\nVocê é influenciador em Manaus?"
-        }
-      ],
-      "caption": "A Kombú procura influenciadores de Manaus para apresentar a marca ao público deles.\n\nO cadastro é feito na página Parcerias, no site. Depois de conhecer o seu trabalho, a Kombú avalia a parceria. Se ela for aprovada, você recebe um cupom de afiliado para compartilhar, e as condições são combinadas nessa etapa.\n\nO link está na bio.\n\n#kombucha #manaus #influenciadoresmanaus #kombuchaartesanal",
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "37-cardapio-dolce-vita",
-      "family": "cardapio",
-      "format": "imagem",
-      "heroFlavor": "cardapio-dolce-vita",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-37-cardapio-dolce-vita-1.jpg",
-          "bg": "arte-1",
-          "title": "Gelateria Dolce Vita apresenta Kombú. Doze sabores, em garrafas de 500 ml."
-        }
-      ],
-      "caption": "A Gelateria Dolce Vita apresenta a Kombú.\n\nNa @ladolcevitagelataria, peça uma Kombú gelada para acompanhar o gelato.\n\nAlameda Luís Mendes, 16, Nossa Senhora das Graças.\n\n#kombucha #manaus #kombuchaartesanal",
-      "collaborators": [
-        "@ladolcevitagelataria"
+        "@cafeteriagarden_"
       ],
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
@@ -795,41 +711,6 @@
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
-      "id": "38-cardapio-garden",
-      "family": "cardapio",
-      "format": "imagem",
-      "heroFlavor": "cardapio-garden",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-38-cardapio-garden-1.jpg",
-          "bg": "arte-1",
-          "title": "Cafeteria Garden apresenta Kombú. Doze sabores, em garrafas de 500 ml."
-        }
-      ],
-      "caption": "A Cafeteria Garden apresenta a Kombú.\n\nNa @cafeteriagarden_, a Kombú está no cardápio ao lado dos lanches da casa. Pergunte à equipe quais sabores estão disponíveis.\n\nConjunto Japonês, Parque 10.\n\n#kombucha #manaus #kombuchaartesanal #parque10",
-      "collaborators": [
-        "@cafeteriagarden_"
-      ],
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "15-maca-canela",
-      "family": "terracota",
-      "format": "imagem",
-      "heroFlavor": "maca-canela",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-15-maca-canela-1.jpg",
-          "bg": "15-1-1",
-          "title": "A Kombú de Maçã & Canela junta a fruta e a especiaria."
-        }
-      ],
-      "caption": "A Kombú de Maçã & Canela junta a fruta e a especiaria numa bebida gelada.\n\nEla vai bem à tarde, com um bolo ou um café.\n\nProcure uma garrafa nos parceiros e pergunte quais sabores estão disponíveis no dia.\n\n#kombucha #manaus #canela #kombuchaartesanal",
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
       "id": "39-cardapio-salgados",
       "family": "cardapio",
       "format": "imagem",
@@ -842,9 +723,44 @@
           "title": "Salgados Veganos Manaus apresenta Kombú. Doze sabores, em garrafas de 500 ml."
         }
       ],
-      "caption": "A Salgados Veganos Manaus apresenta a Kombú.\n\nNa @salgadosveganosmanaus, a Kombú acompanha os salgados, as pizzas e os hambúrgueres da casa.\n\nR. Pedro Álvares Cabral, 5, Dom Pedro.\n\n#kombucha #manaus #kombuchaartesanal #dompedro",
+      "caption": "A Kombú está na Salgados Veganos Manaus: R. Pedro Álvares Cabral, 5, Dom Pedro.\n\nSegunda a quarta, das 9h às 16h30. Quinta a sábado, das 9h às 21h30.\n\n@salgadosveganosmanaus\n\n#kombucha #manaus #kombuchaartesanal #dompedro",
       "collaborators": [
         "@salgadosveganosmanaus"
+      ],
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "17-criadores",
+      "family": "azul",
+      "format": "imagem",
+      "heroFlavor": "flor-fada-blueberry",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-17-criadores-1.jpg",
+          "bg": "17-1-1",
+          "title": "Conheça o programa de afiliados da Kombú.\nVocê é influenciador em Manaus?"
+        }
+      ],
+      "caption": "A Kombú procura influenciadores de Manaus para apresentar a marca ao público deles.\n\nO cadastro é feito na página Parcerias, no site. Depois de conhecer o seu trabalho, a Kombú avalia a parceria. Se ela for aprovada, você recebe um cupom de afiliado para compartilhar, e as condições são combinadas nessa etapa.\n\nO link está na bio.\n\n#kombucha #manaus #influenciadoresmanaus #kombuchaartesanal",
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "40-cardapio-mesa-verde",
+      "family": "cardapio",
+      "format": "imagem",
+      "heroFlavor": "cardapio-mesa-verde",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-40-cardapio-mesa-verde-1.jpg",
+          "bg": "arte-1",
+          "title": "Restaurante Mesa Verde apresenta Kombú. Doze sabores, em garrafas de 500 ml."
+        }
+      ],
+      "caption": "A Kombú está no Restaurante Mesa Verde: Av. Mário Ypiranga, 54, Adrianópolis.\n\nDomingo a sexta, das 11h às 14h30.\n\n@mesa_verde_restaurante_vegano\n\n#kombucha #manaus #kombuchaartesanal #adrianopolis",
+      "collaborators": [
+        "@mesa_verde_restaurante_vegano"
       ],
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
@@ -878,47 +794,6 @@
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
-      "id": "40-cardapio-mesa-verde",
-      "family": "cardapio",
-      "format": "imagem",
-      "heroFlavor": "cardapio-mesa-verde",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-40-cardapio-mesa-verde-1.jpg",
-          "bg": "arte-1",
-          "title": "Restaurante Mesa Verde apresenta Kombú. Doze sabores, em garrafas de 500 ml."
-        }
-      ],
-      "caption": "O Restaurante Mesa Verde apresenta a Kombú.\n\nNo almoço do @mesa_verde_restaurante_vegano, peça uma Kombú junto com o prato.\n\nAv. Mário Ypiranga, 54, Adrianópolis.\n\n#kombucha #manaus #kombuchaartesanal #adrianopolis",
-      "collaborators": [
-        "@mesa_verde_restaurante_vegano"
-      ],
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "20-cupom-criador",
-      "family": "laranja",
-      "format": "carrossel",
-      "heroFlavor": "maracuja",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-20-cupom-criador-1.jpg",
-          "bg": "20-1-1",
-          "title": "Veja como funciona o cupom de afiliado da Kombú."
-        },
-        {
-          "type": "art",
-          "image": "feed-20-cupom-criador-2.jpg",
-          "bg": "#4D76C3-2",
-          "body": "Depois da aprovação, você recebe um cupom para compartilhar. Quem acompanha você usa esse cupom no site, e as condições são combinadas com você antes da ativação do cupom."
-        }
-      ],
-      "caption": "Depois que a parceria é aprovada, você recebe um cupom para compartilhar com quem acompanha o seu conteúdo.\n\nQuem usa o seu cupom faz o pedido pelo site da Kombú, e as condições do programa são combinadas com você antes da ativação. Para participar, conte sobre o seu trabalho na página Parcerias, no site.\n\nO link está na bio.\n\n#kombucha #manaus #parcerias #afiliados",
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
       "id": "18-feita-em-manaus",
       "family": "magenta",
       "format": "imagem",
@@ -931,7 +806,7 @@
           "title": "Cada lote é pequeno, com fermentação natural.\nA Kombú é feita em Manaus desde 2017."
         }
       ],
-      "caption": "Desde 2017, produzimos a Kombú aqui em Manaus, de forma artesanal.\n\nCada lote é pequeno, e a fermentação é natural.\n\nSe quiser provar, encontre uma Kombú gelada nos parceiros. Link na bio.\n\n#kombucha #manaus #kombuchaartesanal #amazonia",
+      "caption": "A Kombú é feita em Manaus desde 2017, em pequenos lotes, com fermentação natural.\n\nOs oito lugares que vendem a Kombú estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal",
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
@@ -947,7 +822,7 @@
           "title": "Anntipastti apresenta Kombú. Doze sabores, em garrafas de 500 ml."
         }
       ],
-      "caption": "A Anntipastti apresenta a Kombú.\n\nNa @anntipastti, a Kombú acompanha os antepastos. Ao fazer o seu pedido, pergunte quais sabores a casa tem.\n\nAv. Coronel Teixeira, 4981, Ponta Negra.\n\n#kombucha #manaus #kombuchaartesanal #pontanegra",
+      "caption": "A Kombú está na Anntipastti: Av. Coronel Teixeira, 4981, Quiosque A, Ponta Negra.\n\nSegunda a quarta, das 10h30 às 23h. Quinta a sábado, das 10h30 à meia-noite.\n\n@anntipastti\n\n#kombucha #manaus #kombuchaartesanal #pontanegra",
       "collaborators": [
         "@anntipastti"
       ],

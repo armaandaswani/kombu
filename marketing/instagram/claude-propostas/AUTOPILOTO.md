@@ -8,6 +8,15 @@ Claude cria os posts, confere e coloca na fila. O Worker `kombu-instagram` publi
 
 O dono não aprova post a post. A garantia de qualidade são as regras abaixo e a revisão independente do passo 4. Post que não passa não entra.
 
+## Antes de escrever qualquer coisa (dono, 01/12/2026)
+1. Leia `Kombu New Site/.agents/product-marketing.md` (posicionamento, voz, palavras proibidas, Learnings) e o vault `10 Estratégia/Plano de marketing.md`. A pauta segue os 6 pilares do plano: o que é (sem alegação), cor e sabor, onde encontrar, bastidores do lote, gente, rituais.
+2. **Teste da informação.** Toda frase de arte, legenda ou Story precisa dizer algo que a imagem não diz e que o cliente quer saber: onde, quando, que gosto tem, o que é, o que é limitado. Se não diz, **apague a frase, não reescreva**. Uma arte pode ter só nome, lugar e garrafa.
+   - Recusados pelo dono em 01/12, com raiva: "a Kombú leva o rótulo da casa", "a Kombú acompanha as pizzas e os salgados", "Também no Solar Café Regional", "Pergunte em cada lugar quais sabores estão disponíveis", "Arraste para ver".
+   - O dono: "filler words em frases que não adicionam absolutamente nenhuma informação... assusta o cliente... nitidamente IA".
+3. **Portão de 3 perguntas** (skill copywriting, marketingskills): dá para imaginar? Dá para provar? Um concorrente escreveria a mesma frase? A frase precisa passar nas três.
+4. **Nunca "a única", "a primeira", "a melhor" nem "do Norte".** A pesquisa de 01/12 achou outras kombuchas artesanais ativas em Manaus. Use "feita em Manaus desde 2017".
+5. O leitor sem contexto do passo 4 recebe esta seção e **recusa toda frase que não traga informação nova**. Em 01/12 ele deixou passar frases vazias porque o prompt não pedia isso.
+
 A tarefa agendada `kombu-instagram-piloto` roda este roteiro todo dia às 20:00 de Manaus. O app do Claude precisa estar aberto. Se estiver fechado, a tarefa roda quando o app abrir.
 
 ## Divisão com o Codex

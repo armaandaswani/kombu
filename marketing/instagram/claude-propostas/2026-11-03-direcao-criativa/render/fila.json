@@ -574,30 +574,6 @@
    "hero": "flor-fada-blueberry"
   },
   {
-   "id": "15-maca-canela",
-   "slides": [
-    {
-     "layout": "B",
-     "scene": "15-1.png",
-     "band": {
-      "side": "top",
-      "color": "#B2121E",
-      "ink": "#FFF7ED",
-      "size": 0.27
-     },
-     "title": "A Kombú de Maçã & Canela junta a fruta e a especiaria.",
-     "seal": {
-      "slug": "maca-canela",
-      "x": 80,
-      "y": 80,
-      "d": 330,
-      "color": "#FFF7ED"
-     }
-    }
-   ],
-   "hero": "maca-canela"
-  },
-  {
    "id": "19-como-servir",
    "slides": [
     {
@@ -673,23 +649,6 @@
    "hero": "pera-alecrim"
   },
   {
-   "id": "20-cupom-criador",
-   "slides": [
-    {
-     "layout": "E",
-     "scene": "20-1.png",
-     "title": "Veja como funciona o cupom de afiliado da Kombú."
-    },
-    {
-     "layout": "G",
-     "color": "#4D76C3",
-     "ink": "#FFF7ED",
-     "body": "Depois da aprovação, você recebe um cupom para compartilhar. Quem acompanha você usa esse cupom no site, e as condições são combinadas com você antes da ativação do cupom."
-    }
-   ],
-   "hero": "maracuja"
-  },
-  {
    "id": "18-feita-em-manaus",
    "slides": [
     {
@@ -726,87 +685,6 @@
     }
    ],
    "hero": "hibisco-anis"
-  },
-  {
-   "id": "30-salgados-veganos",
-   "hero": "goiaba",
-   "collaborators": [
-    "@salgadosveganosmanaus"
-   ],
-   "slides": [
-    {
-     "layout": "E",
-     "scene": "30-1.png",
-     "title": "A Kombú agora também está na Salgados Veganos Manaus.",
-     "small": "R. Pedro Álvares Cabral, 5, Dom Pedro · @salgadosveganosmanaus",
-     "bottles": [
-      {
-       "slug": "goiaba",
-       "x": 26,
-       "base": 74,
-       "h": 600
-      }
-     ],
-     "light": "esquerda"
-    }
-   ],
-   "frente": true
-  },
-  {
-   "id": "31-mesa-verde",
-   "hero": "pera-alecrim",
-   "collaborators": [
-    "@mesa_verde_restaurante_vegano"
-   ],
-   "slides": [
-    {
-     "layout": "B",
-     "scene": "31-1.png",
-     "band": {
-      "side": "bottom",
-      "color": "#4E6526",
-      "ink": "#FFF7ED",
-      "size": 0.28
-     },
-     "title": "A Kombú também acompanha o almoço no Restaurante Mesa Verde.",
-     "small": "Av. Mário Ypiranga, 54, Adrianópolis · @mesa_verde_restaurante_vegano",
-     "bottles": [
-      {
-       "slug": "pera-alecrim",
-       "x": 74,
-       "base": 66,
-       "h": 600
-      }
-     ],
-     "light": "esquerda"
-    }
-   ],
-   "frente": true
-  },
-  {
-   "id": "32-anntipastti",
-   "hero": "lavanda-limao",
-   "collaborators": [
-    "@anntipastti"
-   ],
-   "slides": [
-    {
-     "layout": "E",
-     "scene": "32-1.png",
-     "title": "Na Anntipastti, a Kombú acompanha os antepastos.",
-     "small": "@anntipastti",
-     "bottles": [
-      {
-       "slug": "lavanda-limao",
-       "x": 26,
-       "base": 74,
-       "h": 600
-      }
-     ],
-     "light": "esquerda"
-    }
-   ],
-   "frente": true
   },
   {
    "id": "33-onde-encontrar",
