@@ -184,3 +184,9 @@ Pedido do dono em 30/11/2026: três Stories por dia, às 07:00, 07:05 e 07:10. O
 - O feed tem 13 posts, de 03/12 a 27/12: 42, 43, 44, 46, 47 e 48 são novos; as capas 36 a 41 e o carrossel 33 ficaram, com legendas novas. Os Stories de 02 a 06/12 também são novos. A rotina das 06:30 só revisa: não troque pelos modelos antigos nem avise divergência por causa disso.
 - Comparação de calorias é permitida e tem fonte: Kombú com cerca de 30 kcal por copo de 200 ml (tabelas da Kombú, 8 sabores medidos), refrigerante de cola com 85 kcal (tabela da Coca-Cola Brasil) e suco de laranja com cerca de 70 kcal (Tabela TACO).
 - Cena de esporte é permitida, sem promessa de desempenho ou de saúde.
+
+## Probiótico liberado e legendas novas (01/12/2026, noite, Claude, a pedido do dono)
+
+- Decisão do dono: "Vamos de A, mas também falar sobre ser um probiótico, falar da kombucha (de modo geral) promove bem estar e etc". Nos posts orgânicos pode "probiótico" e a kombucha em geral como parte de uma rotina de bem-estar. Continua fora: detox, intestino, microbiota, digestão, imunidade como benefício, energia, rótulo e anúncio pago. Regra completa no SISTEMA EDITORIAL de `claude-propostas/AUTOPILOTO.md`.
+- `content-lint.mjs` (cópia local do Codex, ainda fora do main): o Claude trocou só a linha de probiótico/intestino. Agora barra `intestin*`, `microbiot*` e `digest*`, e deixa passar "probiótico". O teste novo está em `content-lint.test.mjs`. Um teste antigo já falhava antes da troca: `shouldLintStoryDay('2026-11-04')` espera `true`, mas `LEGACY_STORIES_THROUGH` está em `2026-11-07`. Decida qual dos dois vale.
+- As 13 legendas da fila (posts 42, 36, 43, 37, 44, 38, 33, 39, 46, 40, 47, 41 e 48) foram reescritas no estilo pedido pelo dono: uma ideia, frases que se ligam, emoji no fim. A rotina das 06:30 não deve voltar às legendas antigas nem avisar divergência por causa disso.

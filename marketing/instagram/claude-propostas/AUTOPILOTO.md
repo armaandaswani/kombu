@@ -28,9 +28,15 @@ O dono, depois de pedir isso "pelo menos 10 vezes":
 - Descrever o que a imagem já mostra.
 - Frase de enchimento ("acompanha o almoço", "leva o rótulo da casa", "Pergunte no balcão", "Arraste para ver").
 - Fórmula: "Já provou", "Sabia que", "[dia] pede", "Vai passar".
-- Promessa de saúde: "melhora a digestão", "imunidade" como benefício, "detox", "emagrece", "probiótico faz bem", "hidrata", "recupera". A IN MAPA 41/2019 proíbe, e o dono não liberou esse risco.
+- Promessa de efeito no corpo: "melhora a digestão", "intestino", "microbiota", "imunidade" como benefício, "detox", "emagrece", "dá energia", "disposição", "hidrata", "recupera", "estudos comprovam". A IN MAPA 41/2019 proíbe. O dono liberou só o que está em **Probiótico e bem-estar**, logo abaixo.
 - "Sem açúcar", "a única", "a primeira", "a melhor".
 - Usar "a fermentação consome a maior parte do açúcar": a frase não tem documento de apoio.
+- Fibra: as tabelas de nov/2024 dão 0 g em todos os sabores. Nenhuma peça fala de fibra até haver laudo.
+
+**Probiótico e bem-estar (dono, 01/12/2026).** Palavras dele: "Vamos de A, mas também falar sobre ser um probiótico, falar da kombucha (de modo geral) promove bem estar e etc". O dono assumiu esse risco nos posts orgânicos (feed, Stories e legendas).
+- Pode: chamar a kombucha de bebida probiótica, fermentada por uma cultura viva; falar da kombucha, de modo geral, como parte de uma rotina de bem-estar.
+- Continua fora até o dono ampliar: tudo da lista de efeito no corpo acima, rótulo e anúncio pago.
+- O "A" é o caminho da Tao: vender a bebida pelo que é nosso e se prova (calorias com número, fermentação natural, sem conservante, fruta de verdade), com o bem-estar mostrado pelo contexto (o treino, a pausa).
 
 **Esporte entra como cenário e público.** A quadra, a corrida na Ponta Negra, o studio, o grupo depois do treino. O texto fala da escolha de quem treina: as calorias, o que a bebida não leva, o gás natural. Nunca fala de desempenho, recuperação ou corpo.
 
@@ -110,9 +116,9 @@ Use as skills `content-calendar-sms`, `caption-writer-sms` e `carousel-writer-sm
 
 Dê mais espaço no lote ao assunto, formato e tipo de cena que funcionaram melhor. Em 03/11, por exemplo, o carrossel com fotos reais da Dolce Vita foi o maior alcance (449). Nunca descarte de vez um assunto por causa de um só post. Registre no diário a leitura que guiou o lote.
 
-Mistura de cada lote (SISTEMA EDITORIAL de 01/12):
+Mistura de cada lote (SISTEMA EDITORIAL de 01/12). Antes, abra o `Banco de referências.md` do vault e escolha 1 ou 2 mecânicas para o lote (dono, 01/12: "quero que você também pegue e estude o que está dando certo para os outros"):
 - **2 que explicam o que é kombucha**, cada um por um ângulo diferente: não é suco; de onde vem o gás; a cultura viva; por que fica gelada; o que tem no copo, com número.
-- **1 para quem treina**, com cena de esporte e o número de calorias lado a lado. Sem promessa de saúde.
+- **1 para quem treina**, com cena de esporte e o número de calorias lado a lado. Sem promessa de efeito no corpo.
 - **1 de sabor exótico**, em que o ingrediente de longe traz a curiosidade (origem e o que ele faz na bebida, como a cor que muda), e não o nome do sabor.
 - **1 de parceiro real** da lista de Parceiros do site, com o @ certo, endereço e bairro. Confira o @ no site ao vivo, sem copiar de post antigo. Não afirme estoque nem sabor disponível no parceiro.
 - **1 de revenda ou parcerias**, alternando. A revenda chama para `/revenda` com "atendemos poucos lugares por bairro". As parcerias seguem o rodízio pelo público do formulário:
@@ -147,7 +153,7 @@ Regras do dono que não negociam:
   - rótulo oficial restaurado pelo `luz.mjs`, com correlação ≥ 0.7, conferido letra por letra.
 - **Texto:**
   - sem "!" e sem travessão;
-  - sem alegação de saúde (detox, imunidade como benefício, intestino, probiótico, emagrecer);
+  - sem alegação de efeito no corpo (detox, imunidade como benefício, intestino, emagrecer); "probiótico" e bem-estar só como em **Probiótico e bem-estar** (SISTEMA EDITORIAL);
   - nunca "sem açúcar" e sem preço;
   - "gás", nunca "bolha";
   - nunca "família" nem "nossa família";
@@ -167,7 +173,14 @@ Pedido do dono: "um posicionamento que seja mais premium, e mais elegante, só q
 
 **Tom:** calmo, seguro e adulto, como a Kombucha Artesanal Premium de Manaus. Fala de sabor, ingrediente, lugar, momento e de como servir. Trata por "você"; "a Kombú" como sujeito; "a gente" só de vez em quando.
 
-**Faz sentido:** cada frase é verdadeira, literal e entendida na primeira leitura. Nada de metáfora vaga ("um pedaço de quem você é", "força natural") nem de detalhe sensorial que o dono não confirmou. Se não há fato, a frase fica simples.
+**Faz sentido:** cada frase é verdadeira e entendida na primeira leitura. Nada de metáfora vaga ("um pedaço de quem você é", "força natural") nem de detalhe sensorial que o dono não confirmou. Se não há fato, a frase fica simples.
+
+**Legenda (dono, 01/12/2026).** Ele comparou com a Tao Kombucha: "até o caption é mais natural e elegante, do que as bostas robóticas sem sentido e sem coesão que você prepara". Nossas legendas empilhavam três fatos soltos (o que é, um número, um endereço).
+- uma ideia por legenda, em uma ou duas frases que se ligam: a segunda continua a primeira;
+- pode ter uma imagem que a pessoa sente, se fizer sentido (Tao: "esse sabor é um teletransporte pro parquinho do bairro");
+- endereço, número e @ entram quando são a ideia do post; nos outros, no máximo "os endereços estão no link da bio";
+- até dois emojis, no fim do texto principal (nos posts de parceiro, antes do bloco de @, endereço e horário);
+- mecânicas e referências: vault `07 Instagram e Conteúdo/Banco de referências.md`. Escolha 1 ou 2 por lote e copie a mecânica, nunca a arte nem a frase.
 
 **Como escrever:**
 - frases inteiras, com verbo, de 6 a 16 palavras; no máximo um adjetivo por frase;
@@ -202,7 +215,7 @@ Pedido do dono: "um posicionamento que seja mais premium, e mais elegante, só q
 - opções de enquete que não respondem à pergunta;
 - "Depois do treino" com cena de academia (alegação de saúde implícita). **Atualizado em 01/12:** cena de esporte é permitida e desejada. O que fica proibido é a promessa de desempenho ou recuperação no texto (ver SISTEMA EDITORIAL).
 
-**Amostras antigas do dono** que valem como tom (legendas antes do piloto): "Uma pausa bem gelada no calor de Manaus."; "Na próxima visita à @ladolcevitagelataria, vale deixar espaço para conhecer a Kombú também."; "Se você está procurando uma bebida diferente para acompanhar seu gelato, peça uma Kombú gelada". Delas não se copiam as alegações de saúde, os emojis nem "a única".
+**Amostras antigas do dono** que valem como tom (legendas antes do piloto): "Uma pausa bem gelada no calor de Manaus."; "Na próxima visita à @ladolcevitagelataria, vale deixar espaço para conhecer a Kombú também."; "Se você está procurando uma bebida diferente para acompanhar seu gelato, peça uma Kombú gelada". Delas não se copiam as alegações de saúde nem "a única". Emoji no fim agora pode (ver **Legenda**).
 
 **Leitor sem contexto:** todo texto novo (feed e Stories) passa por um agente revisor sem contexto desta conversa antes de entrar na fila. Ele recebe as artes e esta seção e recusa o que soar infantil, vago ou fora de sentido.
   - **O título de cada slide faz sentido sozinho**, lido por quem não viu a legenda. O dono recusou em 03/11 "No almoço, a Kombú de Maracujá vai com a polpa e as sementes da fruta". Nada de negação dupla ("não leva: nenhum...").

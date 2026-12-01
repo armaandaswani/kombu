@@ -105,7 +105,7 @@
 | "O que é kombucha?" | "É chá fermentado, levemente gaseificado, feito em pequenos lotes aqui em Manaus desde 2017. Quer provar um gole?" |
 | "Qual o gosto?" | Ancorar no sabor conhecido (maracujá, uva, frutas vermelhas) e oferecer o gole. [NEED: descrição de sabor aprovada pelo dono para cada sabor] |
 | "Tem açúcar?" | Sim, tem. Um copo de 200 ml tem cerca de 30 kcal, contra 85 do refrigerante de cola. Nunca dizer "sem açúcar": o FAQ do site confirma que tem. Não usar "a fermentação consome a maior parte", porque a frase não tem documento de apoio. |
-| "Faz bem?" | "Não posso falar de saúde. Posso contar como é feita." (IN MAPA 41/2019) |
+| "Faz bem?" | "A kombucha é uma bebida probiótica, fermentada por uma cultura viva, e muita gente a inclui na rotina de bem-estar." Sem promessa de efeito no corpo (dono, 01/12/2026; ver SISTEMA EDITORIAL do `AUTOPILOTO.md`). |
 | Revendedor: "vai encalhar" | Protocolo "Parceiro que explica" (frase da equipe, prova mensal, garrafa de degustação, linha no cardápio) e exclusividade no bairro. |
 
 **Anti-persona:**
@@ -138,7 +138,7 @@
 - o nome do parceiro e o bairro
 
 **Words to avoid (e por quê):**
-- "probiótico", "imunidade" como benefício, "detox", "digestão", "faz bem", "saudável" em legenda ou anúncio: IN MAPA 41/2019;
+- "imunidade" como benefício, "detox", "digestão", "intestino", "microbiota", "faz bem", "saudável" em legenda ou anúncio: IN MAPA 41/2019. "Probiótico" e o bem-estar da kombucha em geral foram liberados pelo dono em 01/12/2026 só nos posts orgânicos; anúncio pago e rótulo continuam sem;
 - "sem açúcar": é falso;
 - "única", "primeira", "melhor": falso ou não comprovável (CONAR, art. 27);
 - "artesanal" no rótulo: IN 41, item 3.7. Na publicidade, preferir "pequenos lotes";
