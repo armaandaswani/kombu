@@ -8,8 +8,40 @@ Claude cria os posts, confere e coloca na fila. O Worker `kombu-instagram` publi
 
 O dono não aprova post a post. A garantia de qualidade são as regras abaixo e a revisão independente do passo 4. Post que não passa não entra.
 
+## SISTEMA EDITORIAL (dono, 01/12/2026). Vale acima de tudo o que está abaixo.
+O dono, depois de pedir isso "pelo menos 10 vezes":
+> "Ninguém aqui sabe o que é kombucha. Você precisa explicar. Precisa mostrar. Precisa fazer a pessoa querer provar. Sempre direcionado ao nosso público: o público premium, quem tem objetivos fitness, quem pratica esporte, quem tem dinheiro para gastar nisso. Eles precisam entender o que é kombucha, ficar curiosos, entender que isso os ajudaria nos objetivos deles. As pessoas acham que é suco."
+
+**Público de toda peça:** Manaus, renda alta, quem treina (corrida, yoga, pilates, academia, tênis, squash, beach tennis, padel).
+
+**Toda peça cumpre pelo menos um destes trabalhos. Se não cumpre nenhum, não sai.**
+1. **Explicar o que é.** Kombucha é chá fermentado por uma cultura viva. O gás nasce na fermentação, ninguém põe gás. É ácida e refrescante. Não é suco nem chá gelado. Use as palavras do dono: "muita gente acha que é suco", "muita gente acha que kombucha é uma marca".
+2. **Mostrar o ganho para quem treina, com número ou fato.**
+   - Calorias: um copo de 200 ml de Kombú tem cerca de 30 kcal (tabelas de nov/2024; 14 a 18 kcal a cada 100 ml nos 8 sabores medidos). O mesmo copo de refrigerante de cola tem 85 kcal (tabela oficial da Coca-Cola Brasil, conferida em 01/12/2026). Mostre os dois números lado a lado, sem nome de marca.
+   - Use número só nos sabores com tabela: Maracujá, Frutas Vermelhas, Hibisco & Anis Estrelado, Flor Fada Azul & Blueberry, Maçã & Canela, Pêra & Alecrim, Imunidade, Rosas & Cardamomo. Manga & Jasmim, Goiaba, Uva e Lavanda & Limão ficam sem número.
+   - Ingredientes: a Kombú não leva conservantes, corantes artificiais, aromatizantes artificiais nem gás adicionado.
+3. **Desejo e status.** Pequenos lotes, poucos lugares, feita em Manaus desde 2017, sempre gelada porque não tem conservante. Sabores exóticos: especiarias e flores de longe (cardamomo, anis-estrelado, jasmim, flor fada azul, hibisco, lavanda, alecrim) com frutas daqui. O ingrediente traz a curiosidade, e não o nome do sabor.
+4. **Onde provar:** parceiro, bairro e endereço.
+
+**Proibido**
+- Repetir o nome do sabor como se fosse descrição. "A manga madura encontra o jasmim" e "Maçã e canela em pau" deixaram o dono furioso: o nome já diz isso.
+- Descrever o que a imagem já mostra.
+- Frase de enchimento ("acompanha o almoço", "leva o rótulo da casa", "Pergunte no balcão", "Arraste para ver").
+- Fórmula: "Já provou", "Sabia que", "[dia] pede", "Vai passar".
+- Promessa de saúde: "melhora a digestão", "imunidade" como benefício, "detox", "emagrece", "probiótico faz bem", "hidrata", "recupera". A IN MAPA 41/2019 proíbe, e o dono não liberou esse risco.
+- "Sem açúcar", "a única", "a primeira", "a melhor".
+- Usar "a fermentação consome a maior parte do açúcar": a frase não tem documento de apoio.
+
+**Esporte entra como cenário e público.** A quadra, a corrida na Ponta Negra, o studio, o grupo depois do treino. O texto fala da escolha de quem treina: as calorias, o que a bebida não leva, o gás natural. Nunca fala de desempenho, recuperação ou corpo.
+
+**Leitor sem contexto (passo 4) testa como cliente.** Ele faz o papel de "um corredor de Manaus que acha que kombucha é suco" e só aprova se:
+1. depois de ler, ele consegue dizer o que é kombucha, ou onde provar;
+2. existe um motivo para querer a bebida que importe a quem treina;
+3. nenhuma linha repete o nome do sabor ou o que a imagem mostra;
+4. nenhuma linha poderia sair igual numa marca de suco.
+
 ## Antes de escrever qualquer coisa (dono, 01/12/2026)
-1. Leia `Kombu New Site/.agents/product-marketing.md` (posicionamento, voz, palavras proibidas, Learnings) e o vault `10 Estratégia/Plano de marketing.md`. A pauta segue os 6 pilares do plano: o que é (sem alegação), cor e sabor, onde encontrar, bastidores do lote, gente, rituais.
+1. Leia `Kombu New Site/.agents/product-marketing.md` (posicionamento, voz, palavras proibidas, Learnings) e o vault `10 Estratégia/Plano de marketing.md`.
 2. **Teste da informação.** Toda frase de arte, legenda ou Story precisa dizer algo que a imagem não diz e que o cliente quer saber: onde, quando, que gosto tem, o que é, o que é limitado. Se não diz, **apague a frase, não reescreva**. Uma arte pode ter só nome, lugar e garrafa.
    - Recusados pelo dono em 01/12, com raiva: "a Kombú leva o rótulo da casa", "a Kombú acompanha as pizzas e os salgados", "Também no Solar Café Regional", "Pergunte em cada lugar quais sabores estão disponíveis", "Arraste para ver".
    - O dono: "filler words em frases que não adicionam absolutamente nenhuma informação... assusta o cliente... nitidamente IA".
@@ -78,12 +110,12 @@ Use as skills `content-calendar-sms`, `caption-writer-sms` e `carousel-writer-sm
 
 Dê mais espaço no lote ao assunto, formato e tipo de cena que funcionaram melhor. Em 03/11, por exemplo, o carrossel com fotos reais da Dolce Vita foi o maior alcance (449). Nunca descarte de vez um assunto por causa de um só post. Registre no diário a leitura que guiou o lote.
 
-Mistura de cada lote:
-- **2 de sabor:** sabores que não saíram nos últimos 6 posts.
-- **1 de ocasião ou serviço:** como servir, harmonização, momento do dia, onde comprar.
-- **1 de parceiro real** da lista de Parceiros do site, com o @ certo. Confira o @ no site ao vivo, sem copiar de post antigo. Não afirme estoque nem sabor disponível no parceiro.
-- **1 de revenda** (cafés, empórios, academias, hotéis), chamando para `/revenda`.
-- **1 de parcerias**, em rodízio pelo público do formulário de parcerias:
+Mistura de cada lote (SISTEMA EDITORIAL de 01/12):
+- **2 que explicam o que é kombucha**, cada um por um ângulo diferente: não é suco; de onde vem o gás; a cultura viva; por que fica gelada; o que tem no copo, com número.
+- **1 para quem treina**, com cena de esporte e o número de calorias lado a lado. Sem promessa de saúde.
+- **1 de sabor exótico**, em que o ingrediente de longe traz a curiosidade (origem e o que ele faz na bebida, como a cor que muda), e não o nome do sabor.
+- **1 de parceiro real** da lista de Parceiros do site, com o @ certo, endereço e bairro. Confira o @ no site ao vivo, sem copiar de post antigo. Não afirme estoque nem sabor disponível no parceiro.
+- **1 de revenda ou parcerias**, alternando. A revenda chama para `/revenda` com "atendemos poucos lugares por bairro". As parcerias seguem o rodízio pelo público do formulário:
   1. nutricionistas e nutrólogos;
   2. personal trainers;
   3. professores de yoga, pilates e meditação;
@@ -145,7 +177,17 @@ Pedido do dono: "um posicionamento que seja mais premium, e mais elegante, só q
 
 **Fórmulas banidas como abertura** (de Story, título ou legenda): "Já provou...", "Já reparou...", "Sabia que...", "[dia da semana] pede...", "Vai passar...". Nenhuma estrutura de frase se repete em dois Stories do mesmo dia nem em dias seguidos.
 
-**Escreva assim** (aprovados pelo leitor sem contexto, 01 a 03/12/2026 e posts 30 a 33):
+**Escreva assim** (SISTEMA EDITORIAL de 01/12/2026). Os exemplos antigos que vinham aqui foram recusados pelo dono e saíram.
+- "Muita gente em Manaus acha que kombucha é suco. É chá fermentado por uma cultura viva."
+- "Ninguém põe gás na Kombú. Ele nasce na fermentação, dentro da garrafa."
+- "Um copo de Kombú: cerca de 30 kcal. O mesmo copo de refrigerante de cola: 85 kcal."
+- "A flor fada azul muda de cor com o ácido: é azul na água e fica roxa com limão. Na Kombú, ela encontra a acidez da fermentação e o blueberry." (fonte: UF/IFAS, EP573. Não atribua o roxo só à acidez, porque o blueberry também tinge.)
+- Fatos de ingrediente conferidos em 01/12: o cardamomo é nativo das florestas do sul da Índia (Ghats Ocidentais) e é citado como a terceira especiaria mais cara do mundo, depois do açafrão e da baunilha (Kew; Britannica). O chá de jasmim tradicional vem de Fuzhou, em Fujian, na China, onde a flor perfuma o chá há cerca de mil anos (governo de Fujian; FAO GIAHS). Antes de usar fato novo de ingrediente, pesquise e anote a fonte aqui.
+- "A Kombú não tem conservante. Por isso fica entre 0 e 5 °C, da produção ao seu copo, e só está onde há geladeira para ela."
+
+**Recusados pelo dono em 01/12** (não repetir nem parafrasear): "A manga madura encontra o jasmim. É suave e intenso.", "A Kombú de Maracujá acompanha o almoço.", "A Kombú de Maçã & Canela junta a fruta e a especiaria.", "A Kombú de Uva é feita com a fruta.", "Na Divina Terra, você leva a Kombú para casa.", "Você encontra a Kombú na Divina Terra. Pergunte no balcão...". Todos repetem o óbvio e não explicam nada.
+
+**Exemplos antigos (antes de 01/12), só como registro do que já foi aprovado:**
 - "A Kombú de Hibisco & Anis Estrelado tem um sabor aromático." / "O final é levemente adocicado, e ela fica melhor bem gelada."
 - "A Kombú também está na Gelateria Dolce Vita." / "Na próxima visita, peça uma Kombú para acompanhar o seu sorvete."
 - "A Kombú é feita em Manaus, em pequenos lotes, desde 2017."
@@ -158,7 +200,7 @@ Pedido do dono: "um posicionamento que seja mais premium, e mais elegante, só q
 - "Na Divina Terra, você compra a Kombú por unidade." (soa como regra de atacado);
 - "Pergunte quais sabores estão gelados hoje." repetido em todo post (virou fórmula; varie ou use "disponíveis");
 - opções de enquete que não respondem à pergunta;
-- "Depois do treino" com cena de academia (alegação de saúde implícita).
+- "Depois do treino" com cena de academia (alegação de saúde implícita). **Atualizado em 01/12:** cena de esporte é permitida e desejada. O que fica proibido é a promessa de desempenho ou recuperação no texto (ver SISTEMA EDITORIAL).
 
 **Amostras antigas do dono** que valem como tom (legendas antes do piloto): "Uma pausa bem gelada no calor de Manaus."; "Na próxima visita à @ladolcevitagelataria, vale deixar espaço para conhecer a Kombú também."; "Se você está procurando uma bebida diferente para acompanhar seu gelato, peça uma Kombú gelada". Delas não se copiam as alegações de saúde, os emojis nem "a única".
 

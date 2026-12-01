@@ -492,199 +492,239 @@
    "hero": "hibisco-anis"
   },
   {
-   "id": "23-cardapio",
+   "id": "34-cardapio-agridoce",
+   "hero": "cardapio-agridoce",
+   "collaborators": [
+    "@casaagridoceam"
+   ],
+   "frente": true,
+   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
    "slides": [
     {
-     "layout": "D",
-     "scene": "23-1.png",
-     "ink": "#2B2B2B",
-     "menu": {
-      "x": 13,
-      "y": 17,
-      "w": 46,
-      "h": 62
-     },
-     "menuTitle": "Bebidas",
-     "menuItems": [
-      "Espresso",
-      "Cappuccino",
-      "Chá gelado",
-      "Água com gás"
-     ],
-     "menuNew": "Kombú Rosas & Cardamomo",
-     "caption": "A Kombú pode entrar no seu cardápio.",
-     "captionInk": "#F3EDE4"
-    },
-    {
-     "layout": "F",
-     "scene": "23-2.png",
-     "ink": "#F3EDE4",
-     "text": "right",
-     "title": "São doze sabores para a sua clientela escolher.",
-     "body": "Há sabores frutados, florais, especiados, herbais e cítricos, e ajudamos a montar a seleção do seu espaço.",
+     "layout": "cardapio",
+     "title": "Casa Agridoce apresenta Kombú. Doze sabores, em garrafas de 300 ml.",
      "bottles": [
       {
-       "slug": "rosas-cardamomo",
-       "x": 30,
-       "base": 90,
-       "h": 880
+       "slug": "maracuja"
       }
-     ],
-     "light": "esquerda"
-    },
-    {
-     "layout": "G",
-     "color": "#FFF7ED",
-     "ink": "#1B2F18",
-     "title": "Como começa",
-     "steps": [
-      "Você conta sobre o seu espaço em Revenda, no site.",
-      "Conversamos pelo WhatsApp.",
-      "Combinamos os sabores para começar."
      ]
     }
    ],
-   "hero": "rosas-cardamomo"
+   "family": "cardapio"
   },
   {
-   "id": "17-criadores",
+   "id": "42-o-que-tem-dentro",
+   "hero": "kombucha",
+   "family": "magenta",
+   "fonte": "claude-propostas/2026-12-01-fila-nova",
    "slides": [
     {
-     "layout": "B",
-     "scene": "17-1.png",
-     "band": {
-      "side": "bottom",
-      "color": "#4D76C3",
-      "ink": "#FFF7ED",
-      "size": 0.27
-     },
-     "title": "Você é influenciador em Manaus?",
-     "small": "Conheça o programa de afiliados da Kombú.",
+     "layout": "arte-pronta",
+     "title": "Kombucha, do começo ao copo\nO que tem dentro de uma kombucha?",
+     "body": "A base é chá fermentado. Veja as 4 etapas.",
      "bottles": [
       {
-       "slug": "flor-fada-azul-blueberry",
-       "x": 70,
-       "base": 70,
-       "h": 470
+       "slug": "hibisco-anis"
       }
-     ],
-     "light": "esquerda"
-    }
-   ],
-   "hero": "flor-fada-blueberry"
-  },
-  {
-   "id": "19-como-servir",
-   "slides": [
-    {
-     "layout": "C",
-     "scene": "19-1.png",
-     "panel": {
-      "side": "left",
-      "color": "#1B2F18",
-      "ink": "#FFF7ED"
-     },
-     "title": "Guarde a sua Kombú na geladeira.",
-     "small": "Mantenha entre 0 e 5 °C.",
-     "bottles": [
-      {
-       "slug": "goiaba",
-       "x": 75,
-       "base": 73,
-       "h": 430
-      }
-     ],
-     "light": "cima"
+     ]
     },
     {
-     "layout": "A",
-     "scene": "19-2.png",
-     "corner": "tr",
-     "ink": "#191C1C",
-     "logo": "bl",
-     "title": "Beba direto da garrafa ou sirva num copo com gelo."
-    }
-   ],
-   "hero": "goiaba"
-  },
-  {
-   "id": "24-profissionais",
-   "slides": [
-    {
-     "layout": "D",
-     "scene": "24-1.png",
-     "ink": "#1B2F18",
-     "card": {
-      "x": 50,
-      "y": 50,
-      "w": 44
-     },
-     "small": "Para professores de yoga, pilates e meditação em Manaus",
-     "title": "Antes de qualquer proposta, queremos conhecer o seu trabalho."
-    },
-    {
-     "layout": "G",
-     "color": "#FFF7ED",
-     "ink": "#1B2F18",
-     "body": "Conte como são as suas aulas e quem acompanha você. A conversa começa pelo seu trabalho, e o formato de uma parceria só é combinado depois."
-    },
-    {
-     "layout": "F",
-     "scene": "24-3.png",
-     "ink": "#1B2F18",
-     "text": "right",
-     "title": "Conheça a Kombú.",
-     "body": "Ela é uma kombucha artesanal feita em Manaus, suave e com sabor intenso. Para conversar, acesse a página Parcerias, no site.",
+     "layout": "arte-pronta",
+     "title": "A base\nChá",
+     "body": "Tudo começa com chá adoçado. O açúcar do preparo é o alimento da cultura viva.",
      "bottles": [
       {
-       "slug": "pera-alecrim",
-       "x": 30,
-       "base": 90,
-       "h": 880
+       "slug": "hibisco-anis"
       }
-     ],
-     "light": "esquerda"
-    }
-   ],
-   "hero": "pera-alecrim"
-  },
-  {
-   "id": "18-feita-em-manaus",
-   "slides": [
+     ]
+    },
     {
-     "layout": "A",
-     "scene": "18-1.png",
-     "corner": "tl",
-     "ink": "#FFF7ED",
-     "logo": "tr",
-     "title": "A Kombú é feita em *Manaus* desde 2017.",
-     "small": "Cada lote é pequeno, com fermentação natural.",
+     "layout": "arte-pronta",
+     "title": "O que fermenta\nCultura viva",
+     "body": "Uma colônia de leveduras e bactérias, chamada SCOBY, fermenta o chá. É ela que deixa a bebida ácida e refrescante.",
      "bottles": [
       {
-       "slug": "hibisco-anis-estrelado",
-       "x": 41,
-       "base": 87.6,
-       "h": 640,
-       "tom": "quente",
-       "sombra": 0.35,
-       "luz": {
-        "dir": "direita",
-        "sombra": 0.45,
-        "borda": 0.45,
-        "brilho": 0.2,
-        "posBrilho": 0.8,
-        "quente": 0.16,
-        "contraste": 1.1
-       }
+       "slug": "hibisco-anis"
       }
-     ],
-     "light": "direita",
-     "textWidth": 940,
-     "titleSize": 54,
-     "destaqueCor": "#E9BE5F"
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "O que dá o gás\nFermentação",
+     "body": "O gás nasce na própria fermentação. Ninguém adiciona gás à Kombú.",
+     "bottles": [
+      {
+       "slug": "hibisco-anis"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "O que dá o sabor\nFruta, flor ou especiaria",
+     "body": "Entram frutas daqui, como maracujá e goiaba, e flores e especiarias de outros continentes, como o cardamomo, nativo da Índia. A base continua sendo o chá fermentado.",
+     "bottles": [
+      {
+       "slug": "hibisco-anis"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "A Kombú é feita assim em Manaus, desde 2017.",
+     "body": "Ela está na Divina Terra, na Casa Agridoce, na Gelateria Dolce Vita e em mais cinco lugares da cidade.\nMande este post para quem ainda acha que kombucha é suco.",
+     "bottles": [
+      {
+       "slug": "hibisco-anis"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "43-30-78-ou-85",
+   "hero": "maracuja",
+   "family": "amarelo",
+   "fonte": "claude-propostas/2026-12-01-fila-nova",
+   "slides": [
+    {
+     "layout": "arte-pronta",
+     "title": "Depois da corrida\n30, 78 ou 85 kcal?",
+     "body": "Kombucha, suco integral e refrigerante, num copo de 200 ml. A kombucha é chá fermentado.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "Num copo de 200 ml\nQuanto cada uma tem",
+     "body": "30 kcal Kombú, em média, nos 8 sabores medidos\n78 kcal Um suco de laranja integral de mercado\n85 kcal Refrigerante de cola\nFontes: tabelas nutricionais da Kombú, do fabricante do refrigerante e do rótulo de um suco integral de mercado (Open Food Facts).",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "Por que ela é diferente\nA base é chá fermentado.",
+     "body": "O gás nasce na fermentação do chá.\nA cor vem da fruta, da flor ou da especiaria.\nEla não leva conservantes, corantes ou aromatizantes artificiais.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "Na Ponta Negra, a Kombú está na Anntipastti, na Av. Coronel Teixeira, 4981.",
+     "body": "Os outros sete endereços estão no link da bio.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "44-sabores-exoticos",
+   "hero": "sabores-exoticos",
+   "family": "roxo",
+   "fonte": "claude-propostas/2026-12-01-fila-nova",
+   "slides": [
+    {
+     "layout": "arte-pronta",
+     "title": "Sabores exóticos\n5 ingredientes da Kombú com séculos de história",
+     "body": "Eles vêm de tradições da Índia, da China, do Sudeste Asiático e da África, e se juntam a frutas daqui.",
+     "bottles": [
+      {
+       "slug": "rosas-cardamomo"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "Sul da Índia\nCardamomo",
+     "body": "Nasce nas florestas dos Ghats Ocidentais e é citado como a terceira especiaria mais cara do mundo, depois do açafrão e da baunilha.\nNa Kombú de Rosas & Cardamomo",
+     "bottles": [
+      {
+       "slug": "rosas-cardamomo"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "Sul da China e norte do Vietnã\nAnis-estrelado",
+     "body": "É o fruto de uma árvore e um dos ingredientes do tempero chinês cinco especiarias.\nNa Kombú de Hibisco & Anis Estrelado",
+     "bottles": [
+      {
+       "slug": "hibisco-anis"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "Tradição de Fuzhou, China\nJasmim",
+     "body": "Em Fuzhou, a flor do jasmim perfuma o chá há cerca de mil anos.\nNa Kombú de Manga & Jasmim",
+     "bottles": [
+      {
+       "slug": "manga-jasmim"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "Sudeste Asiático\nFlor fada azul",
+     "body": "Muda de cor com o ácido: na água fica azul, e com limão fica roxa.\nNa Kombú de Flor Fada Azul & Blueberry",
+     "bottles": [
+      {
+       "slug": "flor-fada-blueberry"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "África Ocidental\nHibisco",
+     "body": "No Senegal, a bebida de hibisco se chama bissap e é considerada a bebida nacional.\nNa Kombú de Hibisco & Anis Estrelado",
+     "bottles": [
+      {
+       "slug": "hibisco-anis"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "Qual você provaria primeiro?",
+     "body": "Todos entram numa kombucha, um chá fermentado feito em Manaus, junto com frutas daqui.\nConte nos comentários. Os oito lugares que vendem a Kombú estão no link da bio.",
+     "bottles": [
+      {
+       "slug": "rosas-cardamomo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "36-cardapio-divina-terra",
+   "hero": "cardapio-divina-terra",
+   "collaborators": [
+    "@divinaterramanaus"
+   ],
+   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
+   "slides": [
+    {
+     "layout": "cardapio",
+     "title": "Divina Terra apresenta Kombú. Doze sabores, em garrafas de 500 ml.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
     }
    ],
-   "hero": "hibisco-anis"
+   "family": "cardapio"
   },
   {
    "id": "33-onde-encontrar",
@@ -732,67 +772,7 @@
      ],
      "body": "Pergunte em cada lugar quais sabores estão disponíveis no dia."
     }
-   ],
-   "frente": true
-  },
-  {
-   "id": "34-cardapio-agridoce",
-   "hero": "cardapio-agridoce",
-   "collaborators": [
-    "@casaagridoceam"
-   ],
-   "frente": true,
-   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
-   "slides": [
-    {
-     "layout": "cardapio",
-     "title": "Casa Agridoce apresenta Kombú. Doze sabores, em garrafas de 300 ml.",
-     "bottles": [
-      {
-       "slug": "maracuja"
-      }
-     ]
-    }
-   ],
-   "family": "cardapio"
-  },
-  {
-   "id": "35-sabores",
-   "hero": "sabores",
-   "frente": true,
-   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
-   "slides": [
-    {
-     "layout": "cardapio",
-     "title": "Sabores. Kombucha artesanal em garrafas de 500 ml.",
-     "bottles": [
-      {
-       "slug": "maracuja"
-      }
-     ]
-    }
-   ],
-   "family": "cardapio"
-  },
-  {
-   "id": "36-cardapio-divina-terra",
-   "hero": "cardapio-divina-terra",
-   "collaborators": [
-    "@divinaterramanaus"
-   ],
-   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
-   "slides": [
-    {
-     "layout": "cardapio",
-     "title": "Divina Terra apresenta Kombú. Doze sabores, em garrafas de 500 ml.",
-     "bottles": [
-      {
-       "slug": "maracuja"
-      }
-     ]
-    }
-   ],
-   "family": "cardapio"
+   ]
   },
   {
    "id": "37-cardapio-dolce-vita",
@@ -815,6 +795,43 @@
    "family": "cardapio"
   },
   {
+   "id": "46-por-que-poucos-lugares",
+   "hero": "frutas-vermelhas",
+   "family": "vermelho",
+   "fonte": "claude-propostas/2026-12-01-fila-nova",
+   "slides": [
+    {
+     "layout": "arte-pronta",
+     "title": "Pequenos lotes\nPor que a Kombú não está em todo lugar?",
+     "bottles": [
+      {
+       "slug": "frutas-vermelhas"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "Chá fermentado, sem conservante\nEla precisa de frio",
+     "body": "A Kombú é chá fermentado por uma cultura viva e não leva conservante. É feita em pequenos lotes e fica entre 0 e 5 °C até a geladeira do ponto de venda.",
+     "bottles": [
+      {
+       "slug": "frutas-vermelhas"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "Por isso ela está em poucos lugares: hoje são oito em Manaus.",
+     "body": "Entre eles, a Divina Terra, na Djalma Batista, a Casa Agridoce, em Adrianópolis, e a Anntipastti, na Ponta Negra.\nOs oito endereços estão no link da bio.",
+     "bottles": [
+      {
+       "slug": "frutas-vermelhas"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "38-cardapio-garden",
    "hero": "cardapio-garden",
    "collaborators": [
@@ -835,6 +852,54 @@
    "family": "cardapio"
   },
   {
+   "id": "47-poucos-por-bairro",
+   "hero": "revenda",
+   "family": "verde-escuro",
+   "fonte": "claude-propostas/2026-12-01-fila-nova",
+   "slides": [
+    {
+     "layout": "arte-pronta",
+     "title": "Para cafés, empórios, academias e studios\nA Kombú atende poucos lugares por bairro.",
+     "body": "Veja se ainda há vaga no seu bairro.",
+     "bottles": [
+      {
+       "slug": "pera-alecrim"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "O que o seu espaço recebe\nUma bebida que o seu cliente ainda não conhece",
+     "body": "Uma kombucha feita em Manaus desde 2017, que pouca gente na cidade conhece\n12 sabores, de frutas daqui a especiarias como o cardamomo\nUma frase pronta e uma degustação para a sua equipe explicar a bebida\nO seu endereço na lista de onde encontrar, no site e no Instagram",
+     "bottles": [
+      {
+       "slug": "pera-alecrim"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "Como começa\n3 passos",
+     "body": "Você preenche o formulário da página Revenda, no site.\nConversamos sobre o seu público e escolhemos os sabores.\nA Kombú chega gelada e fica na sua geladeira, entre 0 e 5 °C.",
+     "bottles": [
+      {
+       "slug": "pera-alecrim"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "O que o seu espaço precisa ter: uma geladeira entre 0 e 5 °C para a Kombú.",
+     "body": "O formulário da página Revenda está no link da bio.",
+     "bottles": [
+      {
+       "slug": "pera-alecrim"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "39-cardapio-salgados",
    "hero": "cardapio-salgados",
    "collaborators": [
@@ -853,6 +918,43 @@
     }
    ],
    "family": "cardapio"
+  },
+  {
+   "id": "48-fim-da-aula",
+   "hero": "goiaba",
+   "family": "rosa",
+   "fonte": "claude-propostas/2026-12-01-fila-nova",
+   "slides": [
+    {
+     "layout": "arte-pronta",
+     "title": "Para professores e treinadores\nVocê dá aula de yoga, pilates, corrida ou tênis em Manaus?",
+     "bottles": [
+      {
+       "slug": "goiaba"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "A proposta\nDegustação no fim da aula",
+     "body": "A Kombú leva doses geladas para o fim da sua aula ou treino, sem custo para você. Os seus alunos conhecem a kombucha, um chá fermentado feito em Manaus.",
+     "bottles": [
+      {
+       "slug": "goiaba"
+      }
+     ]
+    },
+    {
+     "layout": "arte-pronta",
+     "title": "Depois, você decide se quer a Kombú no seu espaço.",
+     "body": "Peça a sua degustação na página Parcerias. O link está na bio.",
+     "bottles": [
+      {
+       "slug": "goiaba"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "40-cardapio-mesa-verde",

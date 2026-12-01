@@ -473,63 +473,55 @@
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
-      "id": "27-manga-jasmim-manauara",
-      "family": "verde",
-      "heroFlavor": "manga-jasmim",
-      "format": "imagem",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-27-manga-jasmim-manauara-1.jpg",
-          "bg": "27-manga-jasmim-manauara-0",
-          "title": "Kombucha artesanal premium. Manaus, desde 2017."
-        }
-      ],
-      "caption": "Kombú Manga & Jasmim: manga madura e flor de jasmim, com o gás que se forma na própria fermentação.\n\nFeita em Manaus desde 2017, em pequenos lotes. Os lugares que vendem a Kombú estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal",
-      "source": "campanhas/2026-11-11-editorial"
-    },
-    {
-      "id": "35-sabores",
-      "family": "cardapio",
-      "format": "imagem",
-      "heroFlavor": "sabores",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-35-sabores-1.jpg",
-          "bg": "arte-1",
-          "title": "Sabores. Kombucha artesanal em garrafas de 500 ml."
-        }
-      ],
-      "caption": "Os doze sabores da Kombú, do Maracujá à Pêra & Alecrim.\n\nCada um leva fruta, flor ou especiaria, e o gás se forma na fermentação. Os lugares que vendem a Kombú estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal",
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "23-cardapio",
-      "family": "rosa-claro",
+      "id": "42-o-que-tem-dentro",
+      "family": "magenta",
       "format": "carrossel",
-      "heroFlavor": "rosas-cardamomo",
+      "heroFlavor": "kombucha",
       "slides": [
         {
           "type": "art",
-          "image": "feed-23-cardapio-1.jpg",
-          "bg": "23-1b-1"
+          "image": "feed-42-o-que-tem-dentro-1.jpg",
+          "bg": "arte-1",
+          "title": "Kombucha, do começo ao copo\nO que tem dentro de uma kombucha?",
+          "body": "A base é chá fermentado. Veja as 4 etapas."
         },
         {
           "type": "art",
-          "image": "feed-23-cardapio-2.jpg",
-          "bg": "23-2-2",
-          "title": "São doze sabores para a sua clientela escolher.",
-          "body": "Há sabores frutados, florais, especiados, herbais e cítricos, e ajudamos a montar a seleção do seu espaço."
+          "image": "feed-42-o-que-tem-dentro-2.jpg",
+          "bg": "arte-2",
+          "title": "A base\nChá",
+          "body": "Tudo começa com chá adoçado. O açúcar do preparo é o alimento da cultura viva."
         },
         {
           "type": "art",
-          "image": "feed-23-cardapio-3.jpg",
-          "bg": "#FFF7ED-3",
-          "title": "Como começa"
+          "image": "feed-42-o-que-tem-dentro-3.jpg",
+          "bg": "arte-3",
+          "title": "O que fermenta\nCultura viva",
+          "body": "Uma colônia de leveduras e bactérias, chamada SCOBY, fermenta o chá. É ela que deixa a bebida ácida e refrescante."
+        },
+        {
+          "type": "art",
+          "image": "feed-42-o-que-tem-dentro-4.jpg",
+          "bg": "arte-4",
+          "title": "O que dá o gás\nFermentação",
+          "body": "O gás nasce na própria fermentação. Ninguém adiciona gás à Kombú."
+        },
+        {
+          "type": "art",
+          "image": "feed-42-o-que-tem-dentro-5.jpg",
+          "bg": "arte-5",
+          "title": "O que dá o sabor\nFruta, flor ou especiaria",
+          "body": "Entram frutas daqui, como maracujá e goiaba, e flores e especiarias de outros continentes, como o cardamomo, nativo da Índia. A base continua sendo o chá fermentado."
+        },
+        {
+          "type": "art",
+          "image": "feed-42-o-que-tem-dentro-6.jpg",
+          "bg": "arte-6",
+          "title": "A Kombú é feita assim em Manaus, desde 2017.",
+          "body": "Ela está na Divina Terra, na Casa Agridoce, na Gelateria Dolce Vita e em mais cinco lugares da cidade.\nMande este post para quem ainda acha que kombucha é suco."
         }
       ],
-      "caption": "A Kombú pode entrar no cardápio do seu café, empório ou restaurante. Atendemos poucos lugares por bairro.\n\nSão doze sabores feitos em Manaus, e ajudamos a escolher os que combinam com quem frequenta o seu espaço.\n\nPara começar, preencha o formulário da página Revenda, no site. O link está na bio.\n\n#kombucha #manaus #revenda #cardapio",
+      "caption": "Kombucha é chá fermentado por uma cultura viva, e o gás nasce na própria fermentação.\n\nEm Manaus, muita gente ainda acha que é suco.\n\nA fruta, a flor ou a especiaria entram depois, para dar o sabor. A base continua sendo o chá fermentado.\n\nA Kombú está na Divina Terra, na Casa Agridoce, na Gelateria Dolce Vita e em mais cinco lugares de Manaus. Os endereços estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal",
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
@@ -545,9 +537,144 @@
           "title": "Divina Terra apresenta Kombú. Doze sabores, em garrafas de 500 ml."
         }
       ],
-      "caption": "A Kombú está na Divina Terra: Av. Djalma Batista, 935, São Geraldo.\n\n@divinaterramanaus\n\n#kombucha #manaus #kombuchaartesanal #saogeraldo",
+      "caption": "A Kombú está na Divina Terra, mercado de produtos naturais na Av. Djalma Batista, 935, São Geraldo.\n\nKombucha é chá fermentado por uma cultura viva, com gás que nasce na própria fermentação. Um copo de 200 ml de Kombú tem cerca de 30 kcal.\n\n@divinaterramanaus\n\n#kombucha #manaus #kombuchaartesanal #saogeraldo",
       "collaborators": [
         "@divinaterramanaus"
+      ],
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "43-30-78-ou-85",
+      "family": "amarelo",
+      "format": "carrossel",
+      "heroFlavor": "maracuja",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-43-30-78-ou-85-1.jpg",
+          "bg": "arte-1",
+          "title": "Depois da corrida\n30, 78 ou 85 kcal?",
+          "body": "Kombucha, suco integral e refrigerante, num copo de 200 ml. A kombucha é chá fermentado."
+        },
+        {
+          "type": "art",
+          "image": "feed-43-30-78-ou-85-2.jpg",
+          "bg": "arte-2",
+          "title": "Num copo de 200 ml\nQuanto cada uma tem",
+          "body": "30 kcal Kombú, em média, nos 8 sabores medidos\n78 kcal Um suco de laranja integral de mercado\n85 kcal Refrigerante de cola\nFontes: tabelas nutricionais da Kombú, do fabricante do refrigerante e do rótulo de um suco integral de mercado (Open Food Facts)."
+        },
+        {
+          "type": "art",
+          "image": "feed-43-30-78-ou-85-3.jpg",
+          "bg": "arte-3",
+          "title": "Por que ela é diferente\nA base é chá fermentado.",
+          "body": "O gás nasce na fermentação do chá.\nA cor vem da fruta, da flor ou da especiaria.\nEla não leva conservantes, corantes ou aromatizantes artificiais."
+        },
+        {
+          "type": "art",
+          "image": "feed-43-30-78-ou-85-4.jpg",
+          "bg": "arte-4",
+          "title": "Na Ponta Negra, a Kombú está na Anntipastti, na Av. Coronel Teixeira, 4981.",
+          "body": "Os outros sete endereços estão no link da bio."
+        }
+      ],
+      "caption": "Num copo de 200 ml, a Kombú tem cerca de 30 kcal.\n\nUm suco de laranja integral de mercado tem 78, e o refrigerante de cola, 85. A Kombú é chá fermentado em Manaus: o gás nasce na fermentação, e ela não leva conservantes, corantes ou aromatizantes artificiais.\n\nNa Ponta Negra, ela está na Anntipastti (Av. Coronel Teixeira, 4981). Os outros sete endereços estão no link da bio.\n\n#kombucha #manaus #corrida #pontanegra",
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "37-cardapio-dolce-vita",
+      "family": "cardapio",
+      "format": "imagem",
+      "heroFlavor": "cardapio-dolce-vita",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-37-cardapio-dolce-vita-1.jpg",
+          "bg": "arte-1",
+          "title": "Gelateria Dolce Vita apresenta Kombú. Doze sabores, em garrafas de 500 ml."
+        }
+      ],
+      "caption": "A Kombú está na Gelateria Dolce Vita, na Alameda Luís Mendes, 16, Nossa Senhora das Graças.\n\nPor ser levemente ácida, a kombucha vai bem com o doce do gelato.\n\n@ladolcevitagelataria\n\n#kombucha #manaus #kombuchaartesanal",
+      "collaborators": [
+        "@ladolcevitagelataria"
+      ],
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "44-sabores-exoticos",
+      "family": "roxo",
+      "format": "carrossel",
+      "heroFlavor": "sabores-exoticos",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-44-sabores-exoticos-1.jpg",
+          "bg": "arte-1",
+          "title": "Sabores exóticos\n5 ingredientes da Kombú com séculos de história",
+          "body": "Eles vêm de tradições da Índia, da China, do Sudeste Asiático e da África, e se juntam a frutas daqui."
+        },
+        {
+          "type": "art",
+          "image": "feed-44-sabores-exoticos-2.jpg",
+          "bg": "arte-2",
+          "title": "Sul da Índia\nCardamomo",
+          "body": "Nasce nas florestas dos Ghats Ocidentais e é citado como a terceira especiaria mais cara do mundo, depois do açafrão e da baunilha.\nNa Kombú de Rosas & Cardamomo"
+        },
+        {
+          "type": "art",
+          "image": "feed-44-sabores-exoticos-3.jpg",
+          "bg": "arte-3",
+          "title": "Sul da China e norte do Vietnã\nAnis-estrelado",
+          "body": "É o fruto de uma árvore e um dos ingredientes do tempero chinês cinco especiarias.\nNa Kombú de Hibisco & Anis Estrelado"
+        },
+        {
+          "type": "art",
+          "image": "feed-44-sabores-exoticos-4.jpg",
+          "bg": "arte-4",
+          "title": "Tradição de Fuzhou, China\nJasmim",
+          "body": "Em Fuzhou, a flor do jasmim perfuma o chá há cerca de mil anos.\nNa Kombú de Manga & Jasmim"
+        },
+        {
+          "type": "art",
+          "image": "feed-44-sabores-exoticos-5.jpg",
+          "bg": "arte-5",
+          "title": "Sudeste Asiático\nFlor fada azul",
+          "body": "Muda de cor com o ácido: na água fica azul, e com limão fica roxa.\nNa Kombú de Flor Fada Azul & Blueberry"
+        },
+        {
+          "type": "art",
+          "image": "feed-44-sabores-exoticos-6.jpg",
+          "bg": "arte-6",
+          "title": "África Ocidental\nHibisco",
+          "body": "No Senegal, a bebida de hibisco se chama bissap e é considerada a bebida nacional.\nNa Kombú de Hibisco & Anis Estrelado"
+        },
+        {
+          "type": "art",
+          "image": "feed-44-sabores-exoticos-7.jpg",
+          "bg": "arte-7",
+          "title": "Qual você provaria primeiro?",
+          "body": "Todos entram numa kombucha, um chá fermentado feito em Manaus, junto com frutas daqui.\nConte nos comentários. Os oito lugares que vendem a Kombú estão no link da bio."
+        }
+      ],
+      "caption": "Cardamomo, anis-estrelado, jasmim, flor fada azul e hibisco têm séculos de história em outros continentes.\n\nNa Kombú, eles se juntam a frutas daqui numa kombucha, um chá fermentado feito em Manaus.\n\nQual você provaria primeiro? Os oito lugares que vendem a Kombú estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal",
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "38-cardapio-garden",
+      "family": "cardapio",
+      "format": "imagem",
+      "heroFlavor": "cardapio-garden",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-38-cardapio-garden-1.jpg",
+          "bg": "arte-1",
+          "title": "Cafeteria Garden apresenta Kombú. Doze sabores, em garrafas de 500 ml."
+        }
+      ],
+      "caption": "A Kombú está na Cafeteria Garden, na Rua Kagoshima, 125, Parque 10.\n\nUm copo de 200 ml de Kombú tem cerca de 30 kcal. O mesmo copo de refrigerante de cola tem 85.\n\n@cafeteriagarden_\n\n#kombucha #manaus #kombuchaartesanal #parque10",
+      "collaborators": [
+        "@cafeteriagarden_"
       ],
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
@@ -635,82 +762,6 @@
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
-      "id": "37-cardapio-dolce-vita",
-      "family": "cardapio",
-      "format": "imagem",
-      "heroFlavor": "cardapio-dolce-vita",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-37-cardapio-dolce-vita-1.jpg",
-          "bg": "arte-1",
-          "title": "Gelateria Dolce Vita apresenta Kombú. Doze sabores, em garrafas de 500 ml."
-        }
-      ],
-      "caption": "A Kombú está na Gelateria Dolce Vita: Alameda Luís Mendes, 16, Nossa Senhora das Graças.\n\n@ladolcevitagelataria\n\n#kombucha #manaus #kombuchaartesanal",
-      "collaborators": [
-        "@ladolcevitagelataria"
-      ],
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "28-uva-bem-gelada",
-      "family": "roxo",
-      "heroFlavor": "uva",
-      "format": "imagem",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-28-uva-bem-gelada-1.jpg",
-          "bg": "28-uva-bem-gelada-0",
-          "title": "Uva. A Kombú de Uva é feita com a fruta."
-        }
-      ],
-      "caption": "A Kombú de Uva é feita com uva de verdade, em pequenos lotes, aqui em Manaus.\n\nGuarde na geladeira, entre 0 e 5 °C, e sirva bem fria.\n\n#kombucha #manaus #kombuchaartesanal",
-      "source": "campanhas/2026-11-11-editorial"
-    },
-    {
-      "id": "38-cardapio-garden",
-      "family": "cardapio",
-      "format": "imagem",
-      "heroFlavor": "cardapio-garden",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-38-cardapio-garden-1.jpg",
-          "bg": "arte-1",
-          "title": "Cafeteria Garden apresenta Kombú. Doze sabores, em garrafas de 500 ml."
-        }
-      ],
-      "caption": "A Kombú está na Cafeteria Garden: Rua Kagoshima, 125, Parque 10.\n\n@cafeteriagarden_\n\n#kombucha #manaus #kombuchaartesanal #parque10",
-      "collaborators": [
-        "@cafeteriagarden_"
-      ],
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "19-como-servir",
-      "family": "rosa",
-      "format": "carrossel",
-      "heroFlavor": "goiaba",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-19-como-servir-1.jpg",
-          "bg": "19-1-1",
-          "title": "Mantenha entre 0 e 5 °C.\nGuarde a sua Kombú na geladeira."
-        },
-        {
-          "type": "art",
-          "image": "feed-19-como-servir-2.jpg",
-          "bg": "19-2-2",
-          "title": "Beba direto da garrafa ou sirva num copo com gelo."
-        }
-      ],
-      "caption": "Quando levar a Kombú para casa, guarde a garrafa na geladeira, entre 0 e 5 °C.\n\nVocê pode beber direto da garrafa ou servir num copo com gelo. Como você prefere?\n\nEncontre uma garrafa nos parceiros pelo link da bio.\n\n#kombucha #manaus #kombuchaartesanal",
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
       "id": "39-cardapio-salgados",
       "family": "cardapio",
       "format": "imagem",
@@ -723,26 +774,40 @@
           "title": "Salgados Veganos Manaus apresenta Kombú. Doze sabores, em garrafas de 500 ml."
         }
       ],
-      "caption": "A Kombú está na Salgados Veganos Manaus: R. Pedro Álvares Cabral, 5, Dom Pedro.\n\nSegunda a quarta, das 9h às 16h30. Quinta a sábado, das 9h às 21h30.\n\n@salgadosveganosmanaus\n\n#kombucha #manaus #kombuchaartesanal #dompedro",
+      "caption": "A Kombú está na Salgados Veganos Manaus, no Dom Pedro.\n\nR. Pedro Álvares Cabral, 5. Segunda a quarta, das 9h às 16h30. Quinta a sábado, das 9h às 21h30.\n\nA Kombú não leva conservantes, corantes artificiais nem aromatizantes artificiais. Por isso ela fica sempre gelada, entre 0 e 5 °C.\n\n@salgadosveganosmanaus\n\n#kombucha #manaus #kombuchaartesanal #dompedro",
       "collaborators": [
         "@salgadosveganosmanaus"
       ],
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
-      "id": "17-criadores",
-      "family": "azul",
-      "format": "imagem",
-      "heroFlavor": "flor-fada-blueberry",
+      "id": "46-por-que-poucos-lugares",
+      "family": "vermelho",
+      "format": "carrossel",
+      "heroFlavor": "frutas-vermelhas",
       "slides": [
         {
           "type": "art",
-          "image": "feed-17-criadores-1.jpg",
-          "bg": "17-1-1",
-          "title": "Conheça o programa de afiliados da Kombú.\nVocê é influenciador em Manaus?"
+          "image": "feed-46-por-que-poucos-lugares-1.jpg",
+          "bg": "arte-1",
+          "title": "Pequenos lotes\nPor que a Kombú não está em todo lugar?"
+        },
+        {
+          "type": "art",
+          "image": "feed-46-por-que-poucos-lugares-2.jpg",
+          "bg": "arte-2",
+          "title": "Chá fermentado, sem conservante\nEla precisa de frio",
+          "body": "A Kombú é chá fermentado por uma cultura viva e não leva conservante. É feita em pequenos lotes e fica entre 0 e 5 °C até a geladeira do ponto de venda."
+        },
+        {
+          "type": "art",
+          "image": "feed-46-por-que-poucos-lugares-3.jpg",
+          "bg": "arte-3",
+          "title": "Por isso ela está em poucos lugares: hoje são oito em Manaus.",
+          "body": "Entre eles, a Divina Terra, na Djalma Batista, a Casa Agridoce, em Adrianópolis, e a Anntipastti, na Ponta Negra.\nOs oito endereços estão no link da bio."
         }
       ],
-      "caption": "A Kombú procura influenciadores de Manaus para apresentar a marca ao público deles.\n\nO cadastro é feito na página Parcerias, no site. Depois de conhecer o seu trabalho, a Kombú avalia a parceria. Se ela for aprovada, você recebe um cupom de afiliado para compartilhar, e as condições são combinadas nessa etapa.\n\nO link está na bio.\n\n#kombucha #manaus #influenciadoresmanaus #kombuchaartesanal",
+      "caption": "A Kombú é chá fermentado por uma cultura viva e não leva conservante.\n\nPor isso ela fica entre 0 e 5 °C até a geladeira do ponto de venda, e é feita em pequenos lotes em Manaus. Hoje está em oito lugares, entre eles a Divina Terra, a Casa Agridoce e a Anntipastti. Os endereços estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal",
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
@@ -758,55 +823,48 @@
           "title": "Restaurante Mesa Verde apresenta Kombú. Doze sabores, em garrafas de 500 ml."
         }
       ],
-      "caption": "A Kombú está no Restaurante Mesa Verde: Av. Mário Ypiranga, 54, Adrianópolis.\n\nDomingo a sexta, das 11h às 14h30.\n\n@mesa_verde_restaurante_vegano\n\n#kombucha #manaus #kombuchaartesanal #adrianopolis",
+      "caption": "A Kombú está no Restaurante Mesa Verde, na Av. Mário Ypiranga, 54, Adrianópolis. Domingo a sexta, das 11h às 14h30.\n\nKombucha é chá fermentado, ácido e refrescante, com gás que nasce na fermentação.\n\n@mesa_verde_restaurante_vegano\n\n#kombucha #manaus #kombuchaartesanal #adrianopolis",
       "collaborators": [
         "@mesa_verde_restaurante_vegano"
       ],
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
-      "id": "24-profissionais",
-      "family": "verde",
+      "id": "47-poucos-por-bairro",
+      "family": "verde-escuro",
       "format": "carrossel",
-      "heroFlavor": "pera-alecrim",
+      "heroFlavor": "revenda",
       "slides": [
         {
           "type": "art",
-          "image": "feed-24-profissionais-1.jpg",
-          "bg": "24-1b-1",
-          "title": "Para professores de yoga, pilates e meditação em Manaus\nAntes de qualquer proposta, queremos conhecer o seu trabalho."
+          "image": "feed-47-poucos-por-bairro-1.jpg",
+          "bg": "arte-1",
+          "title": "Para cafés, empórios, academias e studios\nA Kombú atende poucos lugares por bairro.",
+          "body": "Veja se ainda há vaga no seu bairro."
         },
         {
           "type": "art",
-          "image": "feed-24-profissionais-2.jpg",
-          "bg": "#FFF7ED-2",
-          "body": "Conte como são as suas aulas e quem acompanha você. A conversa começa pelo seu trabalho, e o formato de uma parceria só é combinado depois."
+          "image": "feed-47-poucos-por-bairro-2.jpg",
+          "bg": "arte-2",
+          "title": "O que o seu espaço recebe\nUma bebida que o seu cliente ainda não conhece",
+          "body": "Uma kombucha feita em Manaus desde 2017, que pouca gente na cidade conhece\n12 sabores, de frutas daqui a especiarias como o cardamomo\nUma frase pronta e uma degustação para a sua equipe explicar a bebida\nO seu endereço na lista de onde encontrar, no site e no Instagram"
         },
         {
           "type": "art",
-          "image": "feed-24-profissionais-3.jpg",
-          "bg": "24-3-3",
-          "title": "Conheça a Kombú.",
-          "body": "Ela é uma kombucha artesanal feita em Manaus, suave e com sabor intenso. Para conversar, acesse a página Parcerias, no site."
-        }
-      ],
-      "caption": "Você dá aulas de yoga, pilates ou meditação em Manaus? A Kombú quer conhecer o seu trabalho.\n\nA ideia é entender como são as suas aulas e quem acompanha você. A Kombú é uma kombucha artesanal, produzida aqui em Manaus, suave e com sabor intenso.\n\nPara apresentar o seu trabalho, acesse a página Parcerias, no site. São perguntas rápidas, e a conversa continua pelo WhatsApp. O link está na bio.\n\n#kombucha #manaus #yogamanaus #kombuchaartesanal",
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "18-feita-em-manaus",
-      "family": "magenta",
-      "format": "imagem",
-      "heroFlavor": "hibisco-anis",
-      "slides": [
+          "image": "feed-47-poucos-por-bairro-3.jpg",
+          "bg": "arte-3",
+          "title": "Como começa\n3 passos",
+          "body": "Você preenche o formulário da página Revenda, no site.\nConversamos sobre o seu público e escolhemos os sabores.\nA Kombú chega gelada e fica na sua geladeira, entre 0 e 5 °C."
+        },
         {
           "type": "art",
-          "image": "feed-18-feita-em-manaus-1.jpg",
-          "bg": "18-1-1",
-          "title": "Cada lote é pequeno, com fermentação natural.\nA Kombú é feita em Manaus desde 2017."
+          "image": "feed-47-poucos-por-bairro-4.jpg",
+          "bg": "arte-4",
+          "title": "O que o seu espaço precisa ter: uma geladeira entre 0 e 5 °C para a Kombú.",
+          "body": "O formulário da página Revenda está no link da bio."
         }
       ],
-      "caption": "A Kombú é feita em Manaus desde 2017, em pequenos lotes, com fermentação natural.\n\nOs oito lugares que vendem a Kombú estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal",
+      "caption": "A Kombú atende poucos lugares por bairro em Manaus. Veja se ainda há vaga no seu.\n\nCafés, empórios, restaurantes, academias e studios recebem uma kombucha feita em Manaus desde 2017, 12 sabores para escolher, uma frase pronta e uma degustação para a equipe explicar a bebida. O que o seu espaço precisa ter: uma geladeira entre 0 e 5 °C.\n\nO formulário da página Revenda está no link da bio.\n\n#kombucha #manaus #revenda",
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
@@ -822,10 +880,40 @@
           "title": "Anntipastti apresenta Kombú. Doze sabores, em garrafas de 500 ml."
         }
       ],
-      "caption": "A Kombú está na Anntipastti: Av. Coronel Teixeira, 4981, Quiosque A, Ponta Negra.\n\nSegunda a quarta, das 10h30 às 23h. Quinta a sábado, das 10h30 à meia-noite.\n\n@anntipastti\n\n#kombucha #manaus #kombuchaartesanal #pontanegra",
+      "caption": "A Kombú está na Anntipastti, na Ponta Negra.\n\nAv. Coronel Teixeira, 4981, Quiosque A. Segunda a quarta, das 10h30 às 23h. Quinta a sábado, das 10h30 à meia-noite.\n\nA Kombú é feita em Manaus desde 2017, em pequenos lotes, com frutas daqui e especiarias como cardamomo e anis-estrelado.\n\n@anntipastti\n\n#kombucha #manaus #kombuchaartesanal #pontanegra",
       "collaborators": [
         "@anntipastti"
       ],
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "48-fim-da-aula",
+      "family": "rosa",
+      "format": "carrossel",
+      "heroFlavor": "goiaba",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-48-fim-da-aula-1.jpg",
+          "bg": "arte-1",
+          "title": "Para professores e treinadores\nVocê dá aula de yoga, pilates, corrida ou tênis em Manaus?"
+        },
+        {
+          "type": "art",
+          "image": "feed-48-fim-da-aula-2.jpg",
+          "bg": "arte-2",
+          "title": "A proposta\nDegustação no fim da aula",
+          "body": "A Kombú leva doses geladas para o fim da sua aula ou treino, sem custo para você. Os seus alunos conhecem a kombucha, um chá fermentado feito em Manaus."
+        },
+        {
+          "type": "art",
+          "image": "feed-48-fim-da-aula-3.jpg",
+          "bg": "arte-3",
+          "title": "Depois, você decide se quer a Kombú no seu espaço.",
+          "body": "Peça a sua degustação na página Parcerias. O link está na bio."
+        }
+      ],
+      "caption": "Você dá aula de yoga, pilates, corrida ou tênis em Manaus?\n\nA Kombú leva doses geladas para o fim da sua aula ou treino, sem custo para você, e os seus alunos conhecem a kombucha, um chá fermentado feito em Manaus. Depois, você decide se quer a Kombú no seu espaço.\n\nPeça a sua degustação na página Parcerias, pelo link da bio.\n\n#kombucha #manaus #yogamanaus #corridademanaus",
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     }
   ]

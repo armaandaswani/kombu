@@ -6,17 +6,18 @@
       "formato": "fato",
       "cena": "19-como-servir-2",
       "flavor": "goiaba",
-      "title": "A Kombú de Goiaba é feita com fruta de verdade.",
-      "body": "Experimente gelada, logo depois de abrir."
+      "title": "Ninguém põe gás na Kombú.",
+      "body": "Ele nasce na fermentação, o mesmo processo que dá o gás ao espumante."
     },
     {
       "id": "parceiro-1203",
       "formato": "parceiro",
-      "partner": "@divinaterramanaus",
       "cena": "09-hibisco-2",
       "flavor": "hibisco-anis",
-      "title": "Você encontra a Kombú na Divina Terra.",
-      "body": "Pergunte no balcão quais sabores estão disponíveis."
+      "partner": "@divinaterramanaus",
+      "kicker": "Onde provar",
+      "title": "A Kombú está na Divina Terra, mercado de produtos naturais da Djalma Batista.",
+      "body": "Av. Djalma Batista, 935, São Geraldo."
     },
     {
       "id": "enquete-1203",
@@ -25,9 +26,8 @@
       "flavor": "frutas-vermelhas",
       "cena2": "23-cardapio-2",
       "flavor2": "rosas-cardamomo",
-      "title": "Qual destas você abre nesta quinta?",
-      "body": "",
-      "cta": "Mande a sua escolha por mensagem."
+      "title": "Qual você provaria primeiro?",
+      "body": "O cardamomo vem do sul da Índia e é uma das especiarias mais caras do mundo."
     }
   ]
 }

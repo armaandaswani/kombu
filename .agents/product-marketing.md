@@ -91,7 +91,7 @@
 - **Rede de parceiros escolhidos:** oito lugares nomeados, com endereço.
 - **Gás da própria fermentação; fruta de verdade.**
 
-**How we do it differently:** a Kombú não vende "saúde". Vende raridade local, ritual e bom gosto, com explicação no ponto de venda.
+**How we do it differently (dono, 01/12/2026):** a Kombú explica o que é kombucha e mostra, com número, por que ela serve a quem treina. Um copo de 200 ml tem cerca de 30 kcal; o refrigerante de cola tem 85 e o suco de laranja integral, 78. Ela não leva conservantes, corantes ou aromatizantes artificiais, e o gás nasce na fermentação. Somam-se raridade local (pequenos lotes, poucos lugares), sabores exóticos e o cenário do esporte. O que fica de fora é a promessa de saúde ou de desempenho (IN MAPA 41/2019), porque o dono não liberou esse risco.
 
 **Why customers choose us:** é a kombucha de Manaus que aparece nos lugares certos e com o visual certo. Escolher a Kombú diz algo sobre quem escolhe.
 
@@ -104,7 +104,7 @@
 |---|---|
 | "O que é kombucha?" | "É chá fermentado, levemente gaseificado, feito em pequenos lotes aqui em Manaus desde 2017. Quer provar um gole?" |
 | "Qual o gosto?" | Ancorar no sabor conhecido (maracujá, uva, frutas vermelhas) e oferecer o gole. [NEED: descrição de sabor aprovada pelo dono para cada sabor] |
-| "Tem açúcar?" | Sim. A fermentação consome a maior parte. Nunca dizer "sem açúcar": o FAQ do site confirma que tem. |
+| "Tem açúcar?" | Sim, tem. Um copo de 200 ml tem cerca de 30 kcal, contra 85 do refrigerante de cola. Nunca dizer "sem açúcar": o FAQ do site confirma que tem. Não usar "a fermentação consome a maior parte", porque a frase não tem documento de apoio. |
 | "Faz bem?" | "Não posso falar de saúde. Posso contar como é feita." (IN MAPA 41/2019) |
 | Revendedor: "vai encalhar" | Protocolo "Parceiro que explica" (frase da equipe, prova mensal, garrafa de degustação, linha no cardápio) e exclusividade no bairro. |
 
@@ -219,6 +219,7 @@
 *Newest first.*
 | Date | Learning | Evidence | Applies to | Status |
 |---|---|---|---|---|
+| 2026-12-01 | Toda peça explica o que é kombucha ou mostra, com número, o ganho para quem treina. Nunca repete o nome do sabor como descrição. O público é quem treina e tem renda alta em Manaus, e muitos acham que kombucha é suco | dono, furioso ("repeti pelo menos 10 vezes"); a fila foi refeita (posts 42 a 49) | toda copy | active |
 | 2026-12-01 | Frase que não traz informação nova é recusada e soa a IA; menos texto é melhor | recusas do dono no carrossel de parceiros (01/12) e no "toddler" (30/11) | toda copy | active |
 | 2026-12-01 | "Única artesanal premium de Manaus" é falso; usar "feita em Manaus desde 2017" | pesquisa de concorrência (Amazon Kombucha, Emmi, Iogo Shelby ativas) | posicionamento, bio, anúncios | active |
 | 2026-12-01 | A venda no parceiro depende de alguém explicar a bebida | observação do dono | parceiros, conteúdo | active |

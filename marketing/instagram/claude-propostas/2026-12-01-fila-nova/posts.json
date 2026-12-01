@@ -1,0 +1,327 @@
+{
+  "posts": [
+    {
+      "id": "42-o-que-tem-dentro",
+      "hero": "kombucha",
+      "family": "magenta",
+      "clara": "#C50768",
+      "funda": "#7E0441",
+      "ink": "#FFF7ED",
+      "inkClaro": true,
+      "garrafa": "hibisco-anis",
+      "slides": [
+        {
+          "tipo": "capa",
+          "kicker": "Kombucha, do começo ao copo",
+          "title": "O que tem dentro de uma kombucha?",
+          "sub": "A base é chá fermentado. Veja as 4 etapas.",
+          "garrafas": [
+            "hibisco-anis"
+          ]
+        },
+        {
+          "tipo": "parte",
+          "kicker": "A base",
+          "title": "Chá",
+          "text": "Tudo começa com chá adoçado. O açúcar do preparo é o alimento da cultura viva."
+        },
+        {
+          "tipo": "parte",
+          "kicker": "O que fermenta",
+          "title": "Cultura viva",
+          "text": "Uma colônia de leveduras e bactérias, chamada SCOBY, fermenta o chá. É ela que deixa a bebida ácida e refrescante."
+        },
+        {
+          "tipo": "parte",
+          "kicker": "O que dá o gás",
+          "title": "Fermentação",
+          "text": "O gás nasce na própria fermentação. Ninguém adiciona gás à Kombú."
+        },
+        {
+          "tipo": "parte",
+          "kicker": "O que dá o sabor",
+          "title": "Fruta, flor ou especiaria",
+          "text": "Entram frutas daqui, como maracujá e goiaba, e flores e especiarias de outros continentes, como o cardamomo, nativo da Índia. A base continua sendo o chá fermentado."
+        },
+        {
+          "tipo": "fecho",
+          "title": "A Kombú é feita assim em Manaus, desde 2017.",
+          "text": "Ela está na Divina Terra, na Casa Agridoce, na Gelateria Dolce Vita e em mais cinco lugares da cidade.",
+          "cta": "Mande este post para quem ainda acha que kombucha é suco.",
+          "prateleira": [
+            "maracuja",
+            "manga-jasmim",
+            "goiaba",
+            "rosas-cardamomo",
+            "hibisco-anis",
+            "flor-fada-blueberry",
+            "pera-alecrim"
+          ]
+        }
+      ],
+      "caption": "Kombucha é chá fermentado por uma cultura viva, e o gás nasce na própria fermentação.\n\nEm Manaus, muita gente ainda acha que é suco.\n\nA fruta, a flor ou a especiaria entram depois, para dar o sabor. A base continua sendo o chá fermentado.\n\nA Kombú está na Divina Terra, na Casa Agridoce, na Gelateria Dolce Vita e em mais cinco lugares de Manaus. Os endereços estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal"
+    },
+    {
+      "id": "43-30-78-ou-85",
+      "hero": "maracuja",
+      "family": "amarelo",
+      "clara": "#F4BD29",
+      "funda": "#E09A12",
+      "ink": "#191C1C",
+      "inkClaro": false,
+      "garrafa": "maracuja",
+      "slides": [
+        {
+          "tipo": "capa",
+          "cena": "assets/lifestyle/corrida-500ml.png",
+          "kicker": "Depois da corrida",
+          "title": "30, 78 ou 85 kcal?",
+          "sub": "Kombucha, suco integral e refrigerante, num copo de 200 ml. A kombucha é chá fermentado."
+        },
+        {
+          "tipo": "numero",
+          "kicker": "Num copo de 200 ml",
+          "title": "Quanto cada uma tem",
+          "itens": [
+            {
+              "valor": "30 kcal",
+              "rotulo": "Kombú, em média,\nnos 8 sabores medidos",
+              "dest": true
+            },
+            {
+              "valor": "78 kcal",
+              "rotulo": "Um suco de laranja\nintegral de mercado"
+            },
+            {
+              "valor": "85 kcal",
+              "rotulo": "Refrigerante\nde cola"
+            }
+          ],
+          "nota": "Fontes: tabelas nutricionais da Kombú, do fabricante do refrigerante e do rótulo de um suco integral de mercado (Open Food Facts)."
+        },
+        {
+          "tipo": "lista",
+          "kicker": "Por que ela é diferente",
+          "title": "A base é chá fermentado.",
+          "itens": [
+            "O gás nasce na fermentação do chá.",
+            "A cor vem da fruta, da flor ou da especiaria.",
+            "Ela não leva conservantes, corantes ou aromatizantes artificiais."
+          ]
+        },
+        {
+          "tipo": "fecho",
+          "title": "Na Ponta Negra, a Kombú está na Anntipastti, na Av. Coronel Teixeira, 4981.",
+          "cta": "Os outros sete endereços estão no link da bio.",
+          "prateleira": [
+            "maracuja",
+            "manga-jasmim",
+            "goiaba",
+            "rosas-cardamomo",
+            "hibisco-anis",
+            "flor-fada-blueberry",
+            "pera-alecrim"
+          ]
+        }
+      ],
+      "caption": "Num copo de 200 ml, a Kombú tem cerca de 30 kcal.\n\nUm suco de laranja integral de mercado tem 78, e o refrigerante de cola, 85. A Kombú é chá fermentado em Manaus: o gás nasce na fermentação, e ela não leva conservantes, corantes ou aromatizantes artificiais.\n\nNa Ponta Negra, ela está na Anntipastti (Av. Coronel Teixeira, 4981). Os outros sete endereços estão no link da bio.\n\n#kombucha #manaus #corrida #pontanegra"
+    },
+    {
+      "id": "44-sabores-exoticos",
+      "hero": "sabores-exoticos",
+      "family": "roxo",
+      "clara": "#79388B",
+      "funda": "#3E1A55",
+      "ink": "#FFF7ED",
+      "inkClaro": true,
+      "garrafa": "rosas-cardamomo",
+      "slides": [
+        {
+          "tipo": "capa",
+          "kicker": "Sabores exóticos",
+          "title": "5 ingredientes da Kombú com séculos de história",
+          "sub": "Eles vêm de tradições da Índia, da China, do Sudeste Asiático e da África, e se juntam a frutas daqui.",
+          "garrafas": [
+            "rosas-cardamomo"
+          ]
+        },
+        {
+          "tipo": "ingrediente",
+          "origem": "Sul da Índia",
+          "nome": "Cardamomo",
+          "text": "Nasce nas florestas dos Ghats Ocidentais e é citado como a terceira especiaria mais cara do mundo, depois do açafrão e da baunilha.",
+          "na": "Na Kombú de Rosas & Cardamomo",
+          "garrafa": "rosas-cardamomo"
+        },
+        {
+          "tipo": "ingrediente",
+          "origem": "Sul da China e norte do Vietnã",
+          "nome": "Anis-estrelado",
+          "text": "É o fruto de uma árvore e um dos ingredientes do tempero chinês cinco especiarias.",
+          "na": "Na Kombú de Hibisco & Anis Estrelado",
+          "garrafa": "hibisco-anis"
+        },
+        {
+          "tipo": "ingrediente",
+          "origem": "Tradição de Fuzhou, China",
+          "nome": "Jasmim",
+          "text": "Em Fuzhou, a flor do jasmim perfuma o chá há cerca de mil anos.",
+          "na": "Na Kombú de Manga & Jasmim",
+          "garrafa": "manga-jasmim"
+        },
+        {
+          "tipo": "ingrediente",
+          "origem": "Sudeste Asiático",
+          "nome": "Flor fada azul",
+          "text": "Muda de cor com o ácido: na água fica azul, e com limão fica roxa.",
+          "na": "Na Kombú de Flor Fada Azul & Blueberry",
+          "garrafa": "flor-fada-blueberry"
+        },
+        {
+          "tipo": "ingrediente",
+          "origem": "África Ocidental",
+          "nome": "Hibisco",
+          "text": "No Senegal, a bebida de hibisco se chama bissap e é considerada a bebida nacional.",
+          "na": "Na Kombú de Hibisco & Anis Estrelado",
+          "garrafa": "hibisco-anis"
+        },
+        {
+          "tipo": "fecho",
+          "title": "Qual você provaria primeiro?",
+          "text": "Todos entram numa kombucha, um chá fermentado feito em Manaus, junto com frutas daqui.",
+          "cta": "Conte nos comentários. Os oito lugares que vendem a Kombú estão no link da bio.",
+          "prateleira": [
+            "maracuja",
+            "manga-jasmim",
+            "goiaba",
+            "rosas-cardamomo",
+            "hibisco-anis",
+            "flor-fada-blueberry",
+            "pera-alecrim"
+          ]
+        }
+      ],
+      "caption": "Cardamomo, anis-estrelado, jasmim, flor fada azul e hibisco têm séculos de história em outros continentes.\n\nNa Kombú, eles se juntam a frutas daqui numa kombucha, um chá fermentado feito em Manaus.\n\nQual você provaria primeiro? Os oito lugares que vendem a Kombú estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal"
+    },
+    {
+      "id": "46-por-que-poucos-lugares",
+      "hero": "frutas-vermelhas",
+      "family": "vermelho",
+      "clara": "#9A0E22",
+      "funda": "#4F0611",
+      "ink": "#FFF7ED",
+      "inkClaro": true,
+      "garrafa": "frutas-vermelhas",
+      "slides": [
+        {
+          "tipo": "capa",
+          "kicker": "Pequenos lotes",
+          "title": "Por que a Kombú não está em todo lugar?",
+          "garrafas": [
+            "frutas-vermelhas"
+          ]
+        },
+        {
+          "tipo": "parte",
+          "kicker": "Chá fermentado, sem conservante",
+          "title": "Ela precisa de frio",
+          "text": "A Kombú é chá fermentado por uma cultura viva e não leva conservante. É feita em pequenos lotes e fica entre 0 e 5 °C até a geladeira do ponto de venda."
+        },
+        {
+          "tipo": "fecho",
+          "title": "Por isso ela está em poucos lugares: hoje são oito em Manaus.",
+          "text": "Entre eles, a Divina Terra, na Djalma Batista, a Casa Agridoce, em Adrianópolis, e a Anntipastti, na Ponta Negra.",
+          "cta": "Os oito endereços estão no link da bio.",
+          "prateleira": [
+            "maracuja",
+            "manga-jasmim",
+            "goiaba",
+            "rosas-cardamomo",
+            "hibisco-anis",
+            "flor-fada-blueberry",
+            "pera-alecrim"
+          ]
+        }
+      ],
+      "caption": "A Kombú é chá fermentado por uma cultura viva e não leva conservante.\n\nPor isso ela fica entre 0 e 5 °C até a geladeira do ponto de venda, e é feita em pequenos lotes em Manaus. Hoje está em oito lugares, entre eles a Divina Terra, a Casa Agridoce e a Anntipastti. Os endereços estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal"
+    },
+    {
+      "id": "47-poucos-por-bairro",
+      "hero": "revenda",
+      "family": "verde-escuro",
+      "clara": "#2D4B28",
+      "funda": "#132211",
+      "ink": "#FFF7ED",
+      "inkClaro": true,
+      "garrafa": "pera-alecrim",
+      "slides": [
+        {
+          "tipo": "capa",
+          "kicker": "Para cafés, empórios, academias e studios",
+          "title": "A Kombú atende poucos lugares por bairro.",
+          "sub": "Veja se ainda há vaga no seu bairro.",
+          "garrafas": [
+            "pera-alecrim"
+          ]
+        },
+        {
+          "tipo": "lista",
+          "kicker": "O que o seu espaço recebe",
+          "title": "Uma bebida que o seu cliente ainda não conhece",
+          "itens": [
+            "Uma kombucha feita em Manaus desde 2017, que pouca gente na cidade conhece",
+            "12 sabores, de frutas daqui a especiarias como o cardamomo",
+            "Uma frase pronta e uma degustação para a sua equipe explicar a bebida",
+            "O seu endereço na lista de onde encontrar, no site e no Instagram"
+          ]
+        },
+        {
+          "tipo": "lista",
+          "kicker": "Como começa",
+          "title": "3 passos",
+          "itens": [
+            "Você preenche o formulário da página Revenda, no site.",
+            "Conversamos sobre o seu público e escolhemos os sabores.",
+            "A Kombú chega gelada e fica na sua geladeira, entre 0 e 5 °C."
+          ]
+        },
+        {
+          "tipo": "fecho",
+          "title": "O que o seu espaço precisa ter: uma geladeira entre 0 e 5 °C para a Kombú.",
+          "cta": "O formulário da página Revenda está no link da bio."
+        }
+      ],
+      "caption": "A Kombú atende poucos lugares por bairro em Manaus. Veja se ainda há vaga no seu.\n\nCafés, empórios, restaurantes, academias e studios recebem uma kombucha feita em Manaus desde 2017, 12 sabores para escolher, uma frase pronta e uma degustação para a equipe explicar a bebida. O que o seu espaço precisa ter: uma geladeira entre 0 e 5 °C.\n\nO formulário da página Revenda está no link da bio.\n\n#kombucha #manaus #revenda"
+    },
+    {
+      "id": "48-fim-da-aula",
+      "hero": "goiaba",
+      "family": "rosa",
+      "clara": "#DF5769",
+      "funda": "#A82A44",
+      "ink": "#FFF7ED",
+      "inkClaro": true,
+      "garrafa": "goiaba",
+      "slides": [
+        {
+          "tipo": "capa",
+          "cena": "assets/lifestyle/tenis-500ml.png",
+          "kicker": "Para professores e treinadores",
+          "title": "Você dá aula de yoga, pilates, corrida ou tênis em Manaus?"
+        },
+        {
+          "tipo": "parte",
+          "kicker": "A proposta",
+          "title": "Degustação no fim da aula",
+          "text": "A Kombú leva doses geladas para o fim da sua aula ou treino, sem custo para você. Os seus alunos conhecem a kombucha, um chá fermentado feito em Manaus."
+        },
+        {
+          "tipo": "fecho",
+          "title": "Depois, você decide se quer a Kombú no seu espaço.",
+          "cta": "Peça a sua degustação na página Parcerias. O link está na bio."
+        }
+      ],
+      "caption": "Você dá aula de yoga, pilates, corrida ou tênis em Manaus?\n\nA Kombú leva doses geladas para o fim da sua aula ou treino, sem custo para você, e os seus alunos conhecem a kombucha, um chá fermentado feito em Manaus. Depois, você decide se quer a Kombú no seu espaço.\n\nPeça a sua degustação na página Parcerias, pelo link da bio.\n\n#kombucha #manaus #yogamanaus #corridademanaus"
+    }
+  ]
+}

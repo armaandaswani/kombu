@@ -6,27 +6,31 @@
       "formato": "revista",
       "cena": "07-flor-fada-azul-2",
       "flavor": "flor-fada-blueberry",
-      "title": "A Kombú de Flor Fada Azul & Blueberry tem sabor floral e frutado.",
-      "body": "Sirva bem gelada, num copo transparente, para ver a cor."
+      "title": "Muita gente em Manaus acha que kombucha é suco.",
+      "body": "É chá fermentado por uma cultura viva, e o gás nasce na própria fermentação."
     },
     {
       "id": "fato-1202",
-      "formato": "fato",
+      "formato": "lista",
       "cena": "24-profissionais-3",
       "flavor": "pera-alecrim",
-      "title": "A Kombú é feita em Manaus, em pequenos lotes, desde 2017.",
-      "body": "São doze sabores, entre eles Pêra & Alecrim."
+      "title": "O que vai numa Kombú",
+      "itens": [
+        "Chá",
+        "Cultura viva de kombucha",
+        "Fruta, flor ou especiaria"
+      ],
+      "body": "A Kombú não leva conservantes, corantes artificiais nem aromatizantes artificiais."
     },
     {
       "id": "pergunta-1202",
       "formato": "pergunta",
       "cena": "12-como-comprar-1",
       "flavor": "maracuja",
-      "title": "Você prefere a sua Kombú com gelo ou sem gelo?",
-      "body": "Conte a sua escolha por mensagem.",
+      "title": "Quantas calorias tem um copo de 200 ml?",
       "opcoes": [
-        "Com gelo",
-        "Sem gelo"
+        "Kombú de Maracujá: 30 kcal",
+        "Refrigerante de cola: 85 kcal"
       ]
     }
   ]

@@ -6,24 +6,24 @@
       "formato": "cena",
       "cena": "08-revenda-1",
       "flavor": "maca-canela",
-      "title": "O sabor da Kombú de Maçã & Canela é frutado, com um toque especiado.",
-      "body": "A receita usa maçã e canela em pau."
+      "title": "A Kombú não tem conservante.",
+      "body": "Por isso ela fica entre 0 e 5 °C, da produção ao seu copo, e só está onde há geladeira para ela."
     },
     {
       "id": "revista-1204",
       "formato": "revista",
-      "cena": "12-como-comprar-1",
+      "cena": "12-como-comprar-2",
       "flavor": "maracuja",
-      "title": "A Kombú de Maracujá é feita com a fruta e as sementes.",
-      "body": "Ela acompanha bem o almoço, com bastante gelo no copo."
+      "title": "A Kombú é feita em Manaus desde 2017, em pequenos lotes.",
+      "body": "Hoje ela está em oito lugares da cidade, e o endereço de cada um está no link da bio."
     },
     {
       "id": "pergunta-1204",
       "formato": "pergunta",
       "cena": "extra-uva-1",
       "flavor": "uva",
-      "title": "Em que momento do dia você abre a sua Kombú de Uva?",
-      "body": "Mande a sua resposta por mensagem."
+      "title": "Qual é o gosto da kombucha?",
+      "body": "Ela é levemente ácida e refrescante, e cada sabor puxa para a sua fruta ou flor."
     }
   ]
 }
