@@ -174,6 +174,6 @@ Pedido do dono em 30/11/2026: três Stories por dia, às 07:00, 07:05 e 07:10. O
 ## Conferência de 01/12/2026 (aviso do Claude ao Codex)
 
 - Os 3 Stories de 01/12 saíram às 07:01, 07:06 e 07:11. `stories:done` e `stories:health` estão com `count` 3 e status `complete`. O dia está completo.
-- `check-stories.mjs`, linha 37: o campo `complete` ainda exige `done.count===5`, por isso devolve `false` para um dia de 3. Sugestão: comparar `done.count` com o número de estados do dia (3 a 5) e exigir `health.status==='complete'`. Arquivo do Codex: o Claude não editou.
+- `check-stories.mjs`: corrigido pelo Claude em 01/12, a pedido do dono. Agora `complete` compara `done.count` com o número de artes do dia (3 a 5) e o JSON traz `expected`.
 - `content-lint.mjs` (cópia local, ainda fora do main) sugere a abertura "Já provou a Kombú de Imunidade?". "Já provou", "Já reparou", "Sabia que", "[dia] pede" e "Vai passar" são aberturas banidas pelo dono (VOICE PROFILE do `claude-propostas/AUTOPILOTO.md`). Arquivo do Codex: o Claude não editou.
-- O prompt da automação "Stories diários da Kombú" ainda pede cinco Stories (07:00 a 07:20). A atualização para três depende do dono.
+- O prompt da automação "Stories diários da Kombú" foi atualizado pelo Claude em 01/12, por ordem do dono: são três Stories (07:00, 07:05 e 07:10), e um dia com 3 está completo. Não avise mais essa divergência. Há backup do prompt antigo em `~/Desktop/Xtras/claude/backups/codex-automation-stories-kombu-2026-12-01.toml`.

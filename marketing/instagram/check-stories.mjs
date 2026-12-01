@@ -34,4 +34,4 @@ for(const frame of day.frames){
  const state=await read('story:'+date+':'+frame.id);
  states.push({id:frame.id,status:state?.status||'not-started',at:state?.at,confirmedAt:state?.confirmedAt,lastError:state?.lastError});
 }
-console.log(JSON.stringify({date,checkedAt:new Date().toISOString(),complete:done?.count===5&&states.every(s=>s.status==='published'),done,health,states,log},null,2));
+console.log(JSON.stringify({date,checkedAt:new Date().toISOString(),expected:states.length,complete:states.length>=3&&done?.count===states.length&&states.every(s=>s.status==='published'),done,health,states,log},null,2));
