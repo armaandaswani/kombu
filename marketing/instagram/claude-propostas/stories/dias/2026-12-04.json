@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-04",
+  "frames": [
+    {
+      "id": "cena-1204",
+      "formato": "cena",
+      "cena": "08-revenda-1",
+      "flavor": "maca-canela",
+      "title": "O sabor da Kombú de Maçã & Canela é frutado, com um toque especiado.",
+      "body": "A receita usa maçã e canela em pau."
+    },
+    {
+      "id": "revista-1204",
+      "formato": "revista",
+      "cena": "12-como-comprar-1",
+      "flavor": "maracuja",
+      "title": "A Kombú de Maracujá é feita com a fruta e as sementes.",
+      "body": "Ela acompanha bem o almoço, com bastante gelo no copo."
+    },
+    {
+      "id": "pergunta-1204",
+      "formato": "pergunta",
+      "cena": "extra-uva-1",
+      "flavor": "uva",
+      "title": "Em que momento do dia você abre a sua Kombú de Uva?",
+      "body": "Mande a sua resposta por mensagem."
+    }
+  ]
+}
