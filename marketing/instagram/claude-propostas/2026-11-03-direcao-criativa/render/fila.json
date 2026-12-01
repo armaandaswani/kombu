@@ -856,6 +856,165 @@
     }
    ],
    "frente": true
+  },
+  {
+   "id": "34-cardapio-agridoce",
+   "hero": "cardapio-agridoce",
+   "collaborators": [
+    "@casaagridoceam"
+   ],
+   "frente": true,
+   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
+   "slides": [
+    {
+     "layout": "cardapio",
+     "title": "Casa Agridoce apresenta Kombú. Doze sabores, em garrafas de 300 ml.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    }
+   ],
+   "family": "cardapio"
+  },
+  {
+   "id": "35-sabores",
+   "hero": "sabores",
+   "frente": true,
+   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
+   "slides": [
+    {
+     "layout": "cardapio",
+     "title": "Sabores. Kombucha artesanal em garrafas de 500 ml.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    }
+   ],
+   "family": "cardapio"
+  },
+  {
+   "id": "36-cardapio-divina-terra",
+   "hero": "cardapio-divina-terra",
+   "collaborators": [
+    "@divinaterramanaus"
+   ],
+   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
+   "slides": [
+    {
+     "layout": "cardapio",
+     "title": "Divina Terra apresenta Kombú. Doze sabores, em garrafas de 500 ml.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    }
+   ],
+   "family": "cardapio"
+  },
+  {
+   "id": "37-cardapio-dolce-vita",
+   "hero": "cardapio-dolce-vita",
+   "collaborators": [
+    "@ladolcevitagelataria"
+   ],
+   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
+   "slides": [
+    {
+     "layout": "cardapio",
+     "title": "Gelateria Dolce Vita apresenta Kombú. Doze sabores, em garrafas de 500 ml.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    }
+   ],
+   "family": "cardapio"
+  },
+  {
+   "id": "38-cardapio-garden",
+   "hero": "cardapio-garden",
+   "collaborators": [
+    "@cafeteriagarden_"
+   ],
+   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
+   "slides": [
+    {
+     "layout": "cardapio",
+     "title": "Cafeteria Garden apresenta Kombú. Doze sabores, em garrafas de 500 ml.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    }
+   ],
+   "family": "cardapio"
+  },
+  {
+   "id": "39-cardapio-salgados",
+   "hero": "cardapio-salgados",
+   "collaborators": [
+    "@salgadosveganosmanaus"
+   ],
+   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
+   "slides": [
+    {
+     "layout": "cardapio",
+     "title": "Salgados Veganos Manaus apresenta Kombú. Doze sabores, em garrafas de 500 ml.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    }
+   ],
+   "family": "cardapio"
+  },
+  {
+   "id": "40-cardapio-mesa-verde",
+   "hero": "cardapio-mesa-verde",
+   "collaborators": [
+    "@mesa_verde_restaurante_vegano"
+   ],
+   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
+   "slides": [
+    {
+     "layout": "cardapio",
+     "title": "Restaurante Mesa Verde apresenta Kombú. Doze sabores, em garrafas de 500 ml.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    }
+   ],
+   "family": "cardapio"
+  },
+  {
+   "id": "41-cardapio-anntipastti",
+   "hero": "cardapio-anntipastti",
+   "collaborators": [
+    "@anntipastti"
+   ],
+   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
+   "slides": [
+    {
+     "layout": "cardapio",
+     "title": "Anntipastti apresenta Kombú. Doze sabores, em garrafas de 500 ml.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    }
+   ],
+   "family": "cardapio"
   }
  ]
 }

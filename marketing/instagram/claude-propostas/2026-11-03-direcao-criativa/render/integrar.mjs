@@ -66,7 +66,7 @@ for (const item of fila) {
   for (const i of lintWords(texto)) problemas.push(`${item.id}: ${i.why} (“${i.match}”)`);
   // collaborators (dono, 30/11/2026): até 3 @ de parceiro, convidados pelo Worker como coautores do post.
   if ((item.collaborators || []).length > 3) problemas.push(`${item.id}: collaborators aceita no máximo 3 @`);
-  novos.push({ id: item.id, family: familia[hero] || 'creme', format: slides.length > 1 ? 'carrossel' : 'imagem', heroFlavor: hero, slides: arte, caption: legendas[item.id], ...(item.collaborators?.length ? { collaborators: item.collaborators } : {}), source: 'claude-propostas/2026-11-03-direcao-criativa', ...(item.frente ? { frente: true } : {}) });
+  novos.push({ id: item.id, family: item.family || familia[hero] || 'creme', format: slides.length > 1 ? 'carrossel' : 'imagem', heroFlavor: hero, slides: arte, caption: legendas[item.id], ...(item.collaborators?.length ? { collaborators: item.collaborators } : {}), source: 'claude-propostas/2026-11-03-direcao-criativa', ...(item.frente ? { frente: true } : {}) });
 }
 
 const filaIds = new Set(fila.map(p => p.id));
@@ -83,17 +83,34 @@ for (const p of novos) for (let n = 1; n <= p.slides.length; n++)
   await fs.copyFile(path.join(here, '../saida', p.id, n + '.jpg'), path.join(ig, 'assets/partners', p.slides[n - 1].image));
 // `frente: true` na fila (ex.: posts de collab de 30/11/2026) passa o post o mais cedo possível na frente
 // dos outros ainda não publicados, sem quebrar a regra de sabor (nenhum sabor principal repetido em 6 posts
-// seguidos, contando os já publicados). A cada vaga entra o primeiro da prioridade que cabe; se nenhum cabe, o primeiro.
+// seguidos, contando os já publicados) nem a de formato (nunca 4 seguidos iguais). A cada vaga entra o primeiro
+// da prioridade que cabe; se nenhum cabe, o primeiro que respeita ao menos o sabor.
 const publicadosCal = ficam.filter(jaFoi);
 const prioridade = [...novos.filter(p => p.frente), ...ficam.filter(p => !jaFoi(p)), ...novos.filter(p => !p.frente)];
 for (const p of novos) delete p.frente;
 const sequencia = [];
 while (prioridade.length) {
-  const janela = [...publicadosCal, ...sequencia].slice(-5).map(p => p.heroFlavor);
-  const i = Math.max(0, prioridade.findIndex(p => !p.heroFlavor || !janela.includes(p.heroFlavor)));
+  const feitos = [...publicadosCal, ...sequencia];
+  const janela = feitos.slice(-5).map(p => p.heroFlavor);
+  // Também nunca 4 posts seguidos no mesmo formato (imagem ou carrossel).
+  const ult3 = feitos.slice(-3).map(p => p.format);
+  const formatoOk = p => !(ult3.length === 3 && ult3.every(f => f === p.format));
+  const familiaOk = p => !feitos.length || p.family !== feitos.at(-1).family;
+  const cabe = p => (!p.heroFlavor || !janela.includes(p.heroFlavor)) && formatoOk(p) && familiaOk(p);
+  // Espalha os carrosséis (imagem, imagem, carrossel), senão as imagens se acumulam no fim.
+  const ult2 = feitos.slice(-2).map(p => p.format);
+  const pref = ult2.at(-1) === 'carrossel' ? 'imagem' : ult2.length === 2 && ult2.every(f => f !== 'carrossel') ? 'carrossel' : null;
+  // Uma família que é metade ou mais do que falta (ex.: as capas do cardápio) precisa sair uma sim, outra não.
+  const conta = {}; for (const p of prioridade) conta[p.family] = (conta[p.family] || 0) + 1;
+  const apertada = Object.keys(conta).find(f => conta[f] * 2 >= prioridade.length && conta[f] > 1);
+  let i = apertada ? prioridade.findIndex(p => cabe(p) && p.family === apertada) : -1;
+  if (i < 0 && pref) i = prioridade.findIndex(p => cabe(p) && (p.format === 'carrossel') === (pref === 'carrossel'));
+  if (i < 0) i = prioridade.findIndex(cabe);
+  if (i < 0) i = Math.max(0, prioridade.findIndex(p => !p.heroFlavor || !janela.includes(p.heroFlavor)));
   sequencia.push(...prioridade.splice(i, 1));
 }
 cal.posts = [...publicadosCal, ...sequencia];
+if (process.env.ORDEM) console.error(sequencia.map(p => p.id + ":" + (p.format === "carrossel" ? "C" : "I")).join(" "));
 await fs.writeFile(calFile, JSON.stringify(cal, null, 2) + '\n');
 try {
   console.log(execFileSync('node', ['render.mjs', '--check'], { cwd: ig, encoding: 'utf8' }).trim());
