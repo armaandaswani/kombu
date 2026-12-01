@@ -13,21 +13,15 @@
         {
           "tipo": "capa",
           "kicker": "Kombucha, do começo ao copo",
-          "title": "O que tem dentro de uma kombucha?",
-          "sub": "A base é chá fermentado. Veja as 4 etapas.",
+          "title": "Como se faz uma kombucha?",
+          "sub": "A base é chá fermentado. Veja as 3 etapas.",
           "garrafas": [
             "hibisco-anis"
           ]
         },
         {
           "tipo": "parte",
-          "kicker": "A base",
-          "title": "Chá",
-          "text": "Tudo começa com chá adoçado. O açúcar do preparo é o alimento da cultura viva."
-        },
-        {
-          "tipo": "parte",
-          "kicker": "O que fermenta",
+          "kicker": "O que fermenta o chá",
           "title": "Cultura viva",
           "text": "Uma colônia de leveduras e bactérias, chamada SCOBY, fermenta o chá. É ela que deixa a bebida ácida e refrescante."
         },
@@ -35,13 +29,13 @@
           "tipo": "parte",
           "kicker": "O que dá o gás",
           "title": "Fermentação",
-          "text": "O gás nasce na própria fermentação. Ninguém adiciona gás à Kombú."
+          "text": "Ninguém adiciona gás à Kombú. Ele se forma enquanto a cultura viva fermenta o chá."
         },
         {
           "tipo": "parte",
           "kicker": "O que dá o sabor",
           "title": "Fruta, flor ou especiaria",
-          "text": "Entram frutas daqui, como maracujá e goiaba, e flores e especiarias de outros continentes, como o cardamomo, nativo da Índia. A base continua sendo o chá fermentado."
+          "text": "Entram frutas como maracujá e goiaba, e flores e especiarias de outros continentes, como o cardamomo, nativo da Índia."
         },
         {
           "tipo": "fecho",
@@ -59,7 +53,7 @@
           ]
         }
       ],
-      "caption": "Kombucha é chá fermentado por uma cultura viva, e o gás nasce na própria fermentação.\n\nEm Manaus, muita gente ainda acha que é suco.\n\nA fruta, a flor ou a especiaria entram depois, para dar o sabor. A base continua sendo o chá fermentado.\n\nA Kombú está na Divina Terra, na Casa Agridoce, na Gelateria Dolce Vita e em mais cinco lugares de Manaus. Os endereços estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal"
+      "caption": "Kombucha é chá fermentado por uma cultura viva de leveduras e bactérias, e o gás nasce na própria fermentação.\n\nA fruta, a flor ou a especiaria só entram para dar o sabor. Em Manaus, muita gente ainda acha que kombucha é suco: mande este post para quem acha.\n\nA Kombú é feita assim em Manaus desde 2017. Ela está na @divinaterramanaus, na @casaagridoceam, na @ladolcevitagelataria e em mais cinco lugares da cidade, com os endereços no link da bio.\n\n#kombucha #manaus #kombuchaartesanal"
     },
     {
       "id": "43-30-78-ou-85",
@@ -75,38 +69,37 @@
           "tipo": "capa",
           "cena": "assets/lifestyle/corrida-500ml.png",
           "kicker": "Depois da corrida",
-          "title": "30, 78 ou 85 kcal?",
-          "sub": "Kombucha, suco integral e refrigerante, num copo de 200 ml. A kombucha é chá fermentado."
+          "title": "30, 70 ou 85 kcal?",
+          "sub": "Kombú, suco de laranja e refrigerante de cola, num copo de 200 ml."
         },
         {
           "tipo": "numero",
-          "kicker": "Num copo de 200 ml",
-          "title": "Quanto cada uma tem",
+          "kicker": "Num copo de 200 ml",
+          "title": "Calorias por copo",
           "itens": [
             {
               "valor": "30 kcal",
-              "rotulo": "Kombú, em média,\nnos 8 sabores medidos",
+              "rotulo": "Kombú, de 28 a 36\nnos 8 sabores medidos",
               "dest": true
             },
             {
-              "valor": "78 kcal",
-              "rotulo": "Um suco de laranja\nintegral de mercado"
+              "valor": "70 kcal",
+              "rotulo": "Suco de laranja\npera ou valência"
             },
             {
               "valor": "85 kcal",
               "rotulo": "Refrigerante\nde cola"
             }
           ],
-          "nota": "Fontes: tabelas nutricionais da Kombú, do fabricante do refrigerante e do rótulo de um suco integral de mercado (Open Food Facts)."
+          "nota": "Fontes: tabelas nutricionais da Kombú e do fabricante do refrigerante; Tabela TACO (Unicamp) para o suco de laranja pera e valência, 33 a 36 kcal por 100 g."
         },
         {
           "tipo": "lista",
-          "kicker": "Por que ela é diferente",
           "title": "A base é chá fermentado.",
           "itens": [
             "O gás nasce na fermentação do chá.",
-            "A cor vem da fruta, da flor ou da especiaria.",
-            "Ela não leva conservantes, corantes ou aromatizantes artificiais."
+            "A cor vem do chá e dos ingredientes de cada sabor.",
+            "Ela não leva conservantes nem corantes ou aromatizantes artificiais."
           ]
         },
         {
@@ -124,7 +117,7 @@
           ]
         }
       ],
-      "caption": "Num copo de 200 ml, a Kombú tem cerca de 30 kcal.\n\nUm suco de laranja integral de mercado tem 78, e o refrigerante de cola, 85. A Kombú é chá fermentado em Manaus: o gás nasce na fermentação, e ela não leva conservantes, corantes ou aromatizantes artificiais.\n\nNa Ponta Negra, ela está na Anntipastti (Av. Coronel Teixeira, 4981). Os outros sete endereços estão no link da bio.\n\n#kombucha #manaus #corrida #pontanegra"
+      "caption": "Num copo de 200 ml, a Kombú tem cerca de 30 kcal.\n\nO suco de laranja tem cerca de 70, e o refrigerante de cola, 85. A Kombú é chá fermentado em Manaus, com gás da própria fermentação, e não leva conservantes nem corantes ou aromatizantes artificiais.\n\nNa Ponta Negra, ela está na @anntipastti (Av. Coronel Teixeira, 4981). Os outros sete endereços estão no link da bio.\n\n#kombucha #manaus #corrida #pontanegra"
     },
     {
       "id": "44-sabores-exoticos",
@@ -243,7 +236,7 @@
           ]
         }
       ],
-      "caption": "A Kombú é chá fermentado por uma cultura viva e não leva conservante.\n\nPor isso ela fica entre 0 e 5 °C até a geladeira do ponto de venda, e é feita em pequenos lotes em Manaus. Hoje está em oito lugares, entre eles a Divina Terra, a Casa Agridoce e a Anntipastti. Os endereços estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal"
+      "caption": "A Kombú é chá fermentado por uma cultura viva e não leva conservante.\n\nPor isso ela fica entre 0 e 5 °C até a geladeira do ponto de venda, e é feita em pequenos lotes em Manaus. Hoje está em oito lugares, entre eles a @divinaterramanaus, a @casaagridoceam e a @anntipastti. Os endereços estão no link da bio.\n\n#kombucha #manaus #kombuchaartesanal"
     },
     {
       "id": "47-poucos-por-bairro",

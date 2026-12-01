@@ -14,22 +14,21 @@
       "formato": "lista",
       "cena": "24-profissionais-3",
       "flavor": "pera-alecrim",
-      "title": "O que vai numa Kombú",
+      "title": "O que dá o sabor",
       "itens": [
-        "Chá",
-        "Cultura viva de kombucha",
-        "Fruta, flor ou especiaria"
+        "Frutas, como maracujá e goiaba",
+        "Flores e especiarias, como rosa e cardamomo"
       ],
-      "body": "A Kombú não leva conservantes, corantes artificiais nem aromatizantes artificiais."
+      "body": "A Kombú não leva conservantes nem corantes ou aromatizantes artificiais."
     },
     {
       "id": "pergunta-1202",
       "formato": "pergunta",
-      "cena": "12-como-comprar-1",
-      "flavor": "maracuja",
+      "cena": "extra-frutas-vermelhas-1",
+      "flavor": "frutas-vermelhas",
       "title": "Quantas calorias tem um copo de 200 ml?",
       "opcoes": [
-        "Kombú de Maracujá: 30 kcal",
+        "Kombú: cerca de 30 kcal",
         "Refrigerante de cola: 85 kcal"
       ]
     }

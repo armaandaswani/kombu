@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-06",
+  "frames": [
+    {
+      "id": "cena-1206",
+      "formato": "cena",
+      "cena": "09-hibisco-1",
+      "flavor": "hibisco-anis",
+      "title": "O anis-estrelado é o fruto de uma árvore do sul da China e do norte do Vietnã.",
+      "body": "Ele é um dos ingredientes do tempero chinês cinco especiarias e entra numa kombucha feita em Manaus."
+    },
+    {
+      "id": "lista-1206",
+      "formato": "lista",
+      "cena": "19-como-servir-1",
+      "flavor": "goiaba",
+      "title": "Como servir a Kombú",
+      "itens": [
+        "Direto da geladeira, entre 0 e 5 °C",
+        "Num copo transparente, para ver a cor",
+        "Sem agitar a garrafa"
+      ],
+      "body": "Ela não tem conservante, então volta para a geladeira depois de aberta."
+    },
+    {
+      "id": "parceiro-1206",
+      "formato": "parceiro",
+      "cena": "32-anntipastti-1",
+      "flavor": "lavanda-limao",
+      "partner": "@anntipastti",
+      "kicker": "Onde provar",
+      "title": "A Kombú está na Anntipastti, na Ponta Negra.",
+      "body": "Av. Coronel Teixeira, 4981. Segunda a quarta, até as 23h. Quinta a sábado, até a meia-noite."
+    }
+  ]
+}

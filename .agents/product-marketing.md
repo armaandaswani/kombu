@@ -91,7 +91,7 @@
 - **Rede de parceiros escolhidos:** oito lugares nomeados, com endereço.
 - **Gás da própria fermentação; fruta de verdade.**
 
-**How we do it differently (dono, 01/12/2026):** a Kombú explica o que é kombucha e mostra, com número, por que ela serve a quem treina. Um copo de 200 ml tem cerca de 30 kcal; o refrigerante de cola tem 85 e o suco de laranja integral, 78. Ela não leva conservantes, corantes ou aromatizantes artificiais, e o gás nasce na fermentação. Somam-se raridade local (pequenos lotes, poucos lugares), sabores exóticos e o cenário do esporte. O que fica de fora é a promessa de saúde ou de desempenho (IN MAPA 41/2019), porque o dono não liberou esse risco.
+**How we do it differently (dono, 01/12/2026):** a Kombú explica o que é kombucha e mostra, com número, por que ela serve a quem treina. Um copo de 200 ml tem cerca de 30 kcal; o refrigerante de cola tem 85 e o suco de laranja, cerca de 70 (TACO). Ela não leva conservantes, corantes ou aromatizantes artificiais, e o gás nasce na fermentação. Somam-se raridade local (pequenos lotes, poucos lugares), sabores exóticos e o cenário do esporte. O que fica de fora é a promessa de saúde ou de desempenho (IN MAPA 41/2019), porque o dono não liberou esse risco.
 
 **Why customers choose us:** é a kombucha de Manaus que aparece nos lugares certos e com o visual certo. Escolher a Kombú diz algo sobre quem escolhe.
 

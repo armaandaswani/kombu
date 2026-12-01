@@ -48,6 +48,7 @@ p{font-size:36px;line-height:1.45;text-wrap:pretty}
 .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72) 78%)}
 .capa.foto{top:auto;bottom:215px;color:#FFF7ED}
 .capa.foto h1{max-width:900px}
+.capa.foto p{max-width:500px}
 .capa.foto .marca{left:0}
 /* parte */
 .parte{position:absolute;left:84px;right:84px;top:140px}

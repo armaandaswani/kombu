@@ -2160,8 +2160,8 @@
           "id": "fato-1202",
           "type": "art",
           "formato": "lista",
-          "title": "O que vai numa Kombú",
-          "body": "A Kombú não leva conservantes, corantes artificiais nem aromatizantes artificiais. Chá Cultura viva de kombucha Fruta, flor ou especiaria",
+          "title": "O que dá o sabor",
+          "body": "A Kombú não leva conservantes nem corantes ou aromatizantes artificiais. Frutas, como maracujá e goiaba Flores e especiarias, como rosa e cardamomo",
           "flavor": "pera-alecrim",
           "cena": "24-profissionais-3",
           "imageSource": "assets/stories-art/2026-12-02-fato-1202.jpg",
@@ -2173,9 +2173,9 @@
           "type": "art",
           "formato": "pergunta",
           "title": "Quantas calorias tem um copo de 200 ml?",
-          "body": "Kombú de Maracujá: 30 kcal Refrigerante de cola: 85 kcal",
-          "flavor": "maracuja",
-          "cena": "12-como-comprar-1",
+          "body": "Kombú: cerca de 30 kcal Refrigerante de cola: 85 kcal",
+          "flavor": "frutas-vermelhas",
+          "cena": "extra-frutas-vermelhas-1",
           "imageSource": "assets/stories-art/2026-12-02-pergunta-1202.jpg",
           "image": "stories/2026-12-02/pergunta-1202.jpg",
           "source": "claude-propostas/stories"
@@ -2263,6 +2263,90 @@
           "cena": "extra-uva-1",
           "imageSource": "assets/stories-art/2026-12-04-pergunta-1204.jpg",
           "image": "stories/2026-12-04/pergunta-1204.jpg",
+          "source": "claude-propostas/stories"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "frames": [
+        {
+          "id": "revista-1205",
+          "type": "art",
+          "formato": "revista",
+          "title": "A cultura viva da kombucha tem nome: SCOBY.",
+          "body": "É uma colônia de leveduras e bactérias que fermenta o chá e deixa a bebida ácida e refrescante.",
+          "flavor": "lavanda-limao",
+          "cena": "14-lavanda-limao-2",
+          "imageSource": "assets/stories-art/2026-12-05-revista-1205.jpg",
+          "image": "stories/2026-12-05/revista-1205.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "fato-1205",
+          "type": "art",
+          "formato": "fato",
+          "title": "Um copo de Kombú tem cerca de 30 kcal.",
+          "body": "O mesmo copo de suco de laranja tem cerca de 70, e o de refrigerante de cola, 85.",
+          "flavor": "maca-canela",
+          "cena": "15-maca-canela-1",
+          "imageSource": "assets/stories-art/2026-12-05-fato-1205.jpg",
+          "image": "stories/2026-12-05/fato-1205.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "parceiro-1205",
+          "type": "art",
+          "formato": "parceiro",
+          "title": "Onde provar A Kombú está na Gelateria Dolce Vita, em Nossa Senhora das Graças.",
+          "body": "Alameda Luís Mendes, 16.",
+          "flavor": "manga-jasmim",
+          "partner": "@ladolcevitagelataria",
+          "cena": "06-la-dolce-vita-1",
+          "imageSource": "assets/stories-art/2026-12-05-parceiro-1205.jpg",
+          "image": "stories/2026-12-05/parceiro-1205.jpg",
+          "source": "claude-propostas/stories"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "frames": [
+        {
+          "id": "cena-1206",
+          "type": "art",
+          "formato": "cena",
+          "title": "O anis-estrelado é o fruto de uma árvore do sul da China e do norte do Vietnã.",
+          "body": "Ele é um dos ingredientes do tempero chinês cinco especiarias e entra numa kombucha feita em Manaus.",
+          "flavor": "hibisco-anis",
+          "cena": "09-hibisco-1",
+          "imageSource": "assets/stories-art/2026-12-06-cena-1206.jpg",
+          "image": "stories/2026-12-06/cena-1206.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "lista-1206",
+          "type": "art",
+          "formato": "lista",
+          "title": "Como servir a Kombú",
+          "body": "Ela não tem conservante, então volta para a geladeira depois de aberta. Direto da geladeira, entre 0 e 5 °C Num copo transparente, para ver a cor Sem agitar a garrafa",
+          "flavor": "goiaba",
+          "cena": "19-como-servir-1",
+          "imageSource": "assets/stories-art/2026-12-06-lista-1206.jpg",
+          "image": "stories/2026-12-06/lista-1206.jpg",
+          "source": "claude-propostas/stories"
+        },
+        {
+          "id": "parceiro-1206",
+          "type": "art",
+          "formato": "parceiro",
+          "title": "Onde provar A Kombú está na Anntipastti, na Ponta Negra.",
+          "body": "Av. Coronel Teixeira, 4981. Segunda a quarta, até as 23h. Quinta a sábado, até a meia-noite.",
+          "flavor": "lavanda-limao",
+          "partner": "@anntipastti",
+          "cena": "32-anntipastti-1",
+          "imageSource": "assets/stories-art/2026-12-06-parceiro-1206.jpg",
+          "image": "stories/2026-12-06/parceiro-1206.jpg",
           "source": "claude-propostas/stories"
         }
       ]

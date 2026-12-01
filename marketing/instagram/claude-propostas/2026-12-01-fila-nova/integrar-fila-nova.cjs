@@ -33,14 +33,14 @@ const texto = (s) => {
 // calendar.json: tira os que saem (só se não publicados; quem roda confere com estado.mjs antes).
 const calFile = path.join(ig, 'calendar.json');
 const cal = JSON.parse(fs.readFileSync(calFile, 'utf8'));
-fs.writeFileSync(path.join(here, 'calendar-antes-fila-nova.json'), JSON.stringify(cal, null, 2) + '\n');
+fs.writeFileSync(path.join(here, 'calendar-antes-fila-nova-sync.json'), JSON.stringify(cal, null, 2) + '\n');
 cal.posts = cal.posts.filter((p) => p.publishedAt || !SAEM.includes(p.id));
 fs.writeFileSync(calFile, JSON.stringify(cal, null, 2) + '\n');
 
 // fila.json: tira os que saem, põe os novos, ordena os não publicados na ordem desejada.
 const filaFile = path.join(rd, 'fila.json');
 const fila = JSON.parse(fs.readFileSync(filaFile, 'utf8'));
-fs.writeFileSync(path.join(here, 'fila-antes-fila-nova.json'), JSON.stringify(fila, null, 1) + '\n');
+fs.writeFileSync(path.join(here, 'fila-antes-fila-nova-sync.json'), JSON.stringify(fila, null, 1) + '\n');
 fila.posts = fila.posts.filter((p) => !SAEM.includes(p.id) && !novos.some((n) => n.id === p.id));
 for (const n of novos) {
   fila.posts.push({ id: n.id, hero: n.hero, family: n.family, fonte: 'claude-propostas/2026-12-01-fila-nova', slides: n.slides.map((s) => ({ layout: 'arte-pronta', ...texto(s), ...(s.garrafa || s.garrafas || n.garrafa ? { bottles: [{ slug: s.garrafa || (s.garrafas || [])[0] || n.garrafa }] } : {}) })) });
@@ -57,6 +57,6 @@ const legFile = path.join(rd, 'legendas.json');
 const leg = JSON.parse(fs.readFileSync(legFile, 'utf8'));
 for (const id of SAEM) delete leg[id];
 for (const n of novos) leg[n.id] = n.caption;
-Object.assign(leg, CAPAS);
+// As legendas das capas (CAPAS) já foram aplicadas na 1ª rodada e depois revisadas no legendas.json; não reaplicar.
 fs.writeFileSync(legFile, JSON.stringify(leg, null, 1) + '\n');
 console.log('fila:', fila.posts.length, 'posts; ordem desejada:', ORDEM.join(' '));

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-05",
+  "frames": [
+    {
+      "id": "revista-1205",
+      "formato": "revista",
+      "cena": "14-lavanda-limao-2",
+      "flavor": "lavanda-limao",
+      "title": "A cultura viva da kombucha tem nome: SCOBY.",
+      "body": "É uma colônia de leveduras e bactérias que fermenta o chá e deixa a bebida ácida e refrescante."
+    },
+    {
+      "id": "fato-1205",
+      "formato": "fato",
+      "cena": "15-maca-canela-1",
+      "flavor": "maca-canela",
+      "title": "Um copo de Kombú tem cerca de 30 kcal.",
+      "body": "O mesmo copo de suco de laranja tem cerca de 70, e o de refrigerante de cola, 85."
+    },
+    {
+      "id": "parceiro-1205",
+      "formato": "parceiro",
+      "cena": "06-la-dolce-vita-1",
+      "flavor": "manga-jasmim",
+      "partner": "@ladolcevitagelataria",
+      "kicker": "Onde provar",
+      "title": "A Kombú está na Gelateria Dolce Vita, em Nossa Senhora das Graças.",
+      "body": "Alameda Luís Mendes, 16."
+    }
+  ]
+}

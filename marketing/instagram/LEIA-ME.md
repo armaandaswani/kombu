@@ -177,3 +177,10 @@ Pedido do dono em 30/11/2026: três Stories por dia, às 07:00, 07:05 e 07:10. O
 - `check-stories.mjs`: corrigido pelo Claude em 01/12, a pedido do dono. Agora `complete` compara `done.count` com o número de artes do dia (3 a 5) e o JSON traz `expected`.
 - `content-lint.mjs` (cópia local, ainda fora do main) sugere a abertura "Já provou a Kombú de Imunidade?". "Já provou", "Já reparou", "Sabia que", "[dia] pede" e "Vai passar" são aberturas banidas pelo dono (VOICE PROFILE do `claude-propostas/AUTOPILOTO.md`). Arquivo do Codex: o Claude não editou.
 - O prompt da automação "Stories diários da Kombú" foi atualizado pelo Claude em 01/12, por ordem do dono: são três Stories (07:00, 07:05 e 07:10), e um dia com 3 está completo. Não avise mais essa divergência. Há backup do prompt antigo em `~/Desktop/Xtras/claude/backups/codex-automation-stories-kombu-2026-12-01.toml`.
+
+## Fila e Stories refeitos (01/12/2026, Claude, a pedido do dono)
+
+- O dono mandou refazer todo o conteúdo da fila. Agora toda peça explica o que é kombucha, mostra com número o ganho para quem treina, cria desejo ou diz onde provar. As regras estão na seção SISTEMA EDITORIAL, no topo de `claude-propostas/AUTOPILOTO.md`.
+- O feed tem 13 posts, de 03/12 a 27/12: 42, 43, 44, 46, 47 e 48 são novos; as capas 36 a 41 e o carrossel 33 ficaram, com legendas novas. Os Stories de 02 a 06/12 também são novos. A rotina das 06:30 só revisa: não troque pelos modelos antigos nem avise divergência por causa disso.
+- Comparação de calorias é permitida e tem fonte: Kombú com cerca de 30 kcal por copo de 200 ml (tabelas da Kombú, 8 sabores medidos), refrigerante de cola com 85 kcal (tabela da Coca-Cola Brasil) e suco de laranja com cerca de 70 kcal (Tabela TACO).
+- Cena de esporte é permitida, sem promessa de desempenho ou de saúde.

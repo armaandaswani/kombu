@@ -520,8 +520,8 @@
    "slides": [
     {
      "layout": "arte-pronta",
-     "title": "Kombucha, do começo ao copo\nO que tem dentro de uma kombucha?",
-     "body": "A base é chá fermentado. Veja as 4 etapas.",
+     "title": "Kombucha, do começo ao copo\nComo se faz uma kombucha?",
+     "body": "A base é chá fermentado. Veja as 3 etapas.",
      "bottles": [
       {
        "slug": "hibisco-anis"
@@ -530,17 +530,7 @@
     },
     {
      "layout": "arte-pronta",
-     "title": "A base\nChá",
-     "body": "Tudo começa com chá adoçado. O açúcar do preparo é o alimento da cultura viva.",
-     "bottles": [
-      {
-       "slug": "hibisco-anis"
-      }
-     ]
-    },
-    {
-     "layout": "arte-pronta",
-     "title": "O que fermenta\nCultura viva",
+     "title": "O que fermenta o chá\nCultura viva",
      "body": "Uma colônia de leveduras e bactérias, chamada SCOBY, fermenta o chá. É ela que deixa a bebida ácida e refrescante.",
      "bottles": [
       {
@@ -551,7 +541,7 @@
     {
      "layout": "arte-pronta",
      "title": "O que dá o gás\nFermentação",
-     "body": "O gás nasce na própria fermentação. Ninguém adiciona gás à Kombú.",
+     "body": "Ninguém adiciona gás à Kombú. Ele se forma enquanto a cultura viva fermenta o chá.",
      "bottles": [
       {
        "slug": "hibisco-anis"
@@ -561,7 +551,7 @@
     {
      "layout": "arte-pronta",
      "title": "O que dá o sabor\nFruta, flor ou especiaria",
-     "body": "Entram frutas daqui, como maracujá e goiaba, e flores e especiarias de outros continentes, como o cardamomo, nativo da Índia. A base continua sendo o chá fermentado.",
+     "body": "Entram frutas como maracujá e goiaba, e flores e especiarias de outros continentes, como o cardamomo, nativo da Índia.",
      "bottles": [
       {
        "slug": "hibisco-anis"
@@ -588,8 +578,8 @@
    "slides": [
     {
      "layout": "arte-pronta",
-     "title": "Depois da corrida\n30, 78 ou 85 kcal?",
-     "body": "Kombucha, suco integral e refrigerante, num copo de 200 ml. A kombucha é chá fermentado.",
+     "title": "Depois da corrida\n30, 70 ou 85 kcal?",
+     "body": "Kombú, suco de laranja e refrigerante de cola, num copo de 200 ml.",
      "bottles": [
       {
        "slug": "maracuja"
@@ -598,8 +588,8 @@
     },
     {
      "layout": "arte-pronta",
-     "title": "Num copo de 200 ml\nQuanto cada uma tem",
-     "body": "30 kcal Kombú, em média, nos 8 sabores medidos\n78 kcal Um suco de laranja integral de mercado\n85 kcal Refrigerante de cola\nFontes: tabelas nutricionais da Kombú, do fabricante do refrigerante e do rótulo de um suco integral de mercado (Open Food Facts).",
+     "title": "Num copo de 200 ml\nCalorias por copo",
+     "body": "30 kcal Kombú, de 28 a 36 nos 8 sabores medidos\n70 kcal Suco de laranja pera ou valência\n85 kcal Refrigerante de cola\nFontes: tabelas nutricionais da Kombú e do fabricante do refrigerante; Tabela TACO (Unicamp) para o suco de laranja pera e valência, 33 a 36 kcal por 100 g.",
      "bottles": [
       {
        "slug": "maracuja"
@@ -608,8 +598,8 @@
     },
     {
      "layout": "arte-pronta",
-     "title": "Por que ela é diferente\nA base é chá fermentado.",
-     "body": "O gás nasce na fermentação do chá.\nA cor vem da fruta, da flor ou da especiaria.\nEla não leva conservantes, corantes ou aromatizantes artificiais.",
+     "title": "A base é chá fermentado.",
+     "body": "O gás nasce na fermentação do chá.\nA cor vem do chá e dos ingredientes de cada sabor.\nEla não leva conservantes nem corantes ou aromatizantes artificiais.",
      "bottles": [
       {
        "slug": "maracuja"
