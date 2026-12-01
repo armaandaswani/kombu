@@ -591,60 +591,66 @@
           "type": "art",
           "image": "feed-33-onde-encontrar-2.jpg",
           "bg": "arte-2",
-          "title": "Casa Agridoce\nNa Casa Agridoce, a Kombú leva o rótulo da casa.",
+          "title": "Casa Agridoce",
           "body": "@casaagridoceam\nR. Selma Acioly, 296, Adrianópolis"
         },
         {
           "type": "art",
           "image": "feed-33-onde-encontrar-3.jpg",
           "bg": "arte-3",
-          "title": "Gelateria Dolce Vita\nNa Gelateria Dolce Vita, a Kombú acompanha o gelato.",
+          "title": "Gelateria Dolce Vita",
           "body": "@ladolcevitagelataria\nAlameda Luís Mendes, 16, Nossa Senhora das Graças"
         },
         {
           "type": "art",
           "image": "feed-33-onde-encontrar-4.jpg",
           "bg": "arte-4",
-          "title": "Divina Terra\nNo mercado da Divina Terra, você leva a Kombú para casa.",
+          "title": "Divina Terra",
           "body": "@divinaterramanaus\nAv. Djalma Batista, 935, São Geraldo"
         },
         {
           "type": "art",
           "image": "feed-33-onde-encontrar-5.jpg",
           "bg": "arte-5",
-          "title": "Cafeteria Garden\nNa Cafeteria Garden, a Kombú está no cardápio ao lado dos lanches da casa.",
+          "title": "Cafeteria Garden",
           "body": "@cafeteriagarden_\nRua Kagoshima, 125, Parque 10"
         },
         {
           "type": "art",
           "image": "feed-33-onde-encontrar-6.jpg",
           "bg": "arte-6",
-          "title": "Restaurante Mesa Verde\nNo almoço do Restaurante Mesa Verde, peça uma Kombú junto com o prato.",
+          "title": "Restaurante Mesa Verde",
           "body": "@mesa_verde_restaurante_vegano\nAv. Mário Ypiranga, 54, Adrianópolis"
         },
         {
           "type": "art",
           "image": "feed-33-onde-encontrar-7.jpg",
           "bg": "arte-7",
-          "title": "Salgados Veganos Manaus\nNa Salgados Veganos Manaus, peça a Kombú com os salgados e as pizzas da casa.",
+          "title": "Salgados Veganos Manaus",
           "body": "@salgadosveganosmanaus\nR. Pedro Álvares Cabral, 5, Dom Pedro"
         },
         {
           "type": "art",
           "image": "feed-33-onde-encontrar-8.jpg",
           "bg": "arte-8",
-          "title": "Anntipastti\nNa Anntipastti, a Kombú combina com os antepastos feitos na casa.",
+          "title": "Anntipastti",
           "body": "@anntipastti\nAv. Coronel Teixeira, 4981, Ponta Negra"
         },
         {
           "type": "art",
           "image": "feed-33-onde-encontrar-9.jpg",
           "bg": "arte-9",
-          "title": "A Kombú é feita em Manaus, em pequenos lotes, e por isso está em poucos lugares.",
-          "body": "A Kombú também está no Solar Café Regional, no Tarumã (@solarcaferegional).\nPergunte em cada lugar quais sabores estão disponíveis no dia."
+          "title": "Solar Café Regional",
+          "body": "@solarcaferegional\nR. Lacuruna, Tarumã"
+        },
+        {
+          "type": "art",
+          "image": "feed-33-onde-encontrar-10.jpg",
+          "bg": "arte-10",
+          "title": "A Kombú é feita em Manaus, em pequenos lotes, e por isso está em poucos lugares."
         }
       ],
-      "caption": "A Kombú é feita em Manaus, em pequenos lotes, e está em oito lugares da cidade. Arraste para ver onde encontrar a Kombú.\n\n@casaagridoceam\n@ladolcevitagelataria\n@divinaterramanaus\n@cafeteriagarden_\n@mesa_verde_restaurante_vegano\n@salgadosveganosmanaus\n@anntipastti\n@solarcaferegional\n\nPergunte em cada lugar quais sabores estão disponíveis no dia.\n\n#kombucha #manaus #kombuchaartesanal",
+      "caption": "A Kombú é feita em Manaus, em pequenos lotes, e está em oito lugares da cidade.\n\n@casaagridoceam, Adrianópolis\n@ladolcevitagelataria, Nossa Senhora das Graças\n@divinaterramanaus, São Geraldo\n@cafeteriagarden_, Parque 10\n@mesa_verde_restaurante_vegano, Adrianópolis\n@salgadosveganosmanaus, Dom Pedro\n@anntipastti, Ponta Negra\n@solarcaferegional, Tarumã\n\n#kombucha #manaus #kombuchaartesanal",
       "collaborators": [
         "@divinaterramanaus",
         "@casaagridoceam",
