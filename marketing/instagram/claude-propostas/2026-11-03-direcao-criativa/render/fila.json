@@ -785,43 +785,6 @@
    "family": "cardapio"
   },
   {
-   "id": "46-por-que-poucos-lugares",
-   "hero": "frutas-vermelhas",
-   "family": "vermelho",
-   "fonte": "claude-propostas/2026-12-01-fila-nova",
-   "slides": [
-    {
-     "layout": "arte-pronta",
-     "title": "Pequenos lotes\nPor que a Kombú não está em todo lugar?",
-     "bottles": [
-      {
-       "slug": "frutas-vermelhas"
-      }
-     ]
-    },
-    {
-     "layout": "arte-pronta",
-     "title": "Chá fermentado, sem conservante\nEla precisa de frio",
-     "body": "A Kombú é chá fermentado por uma cultura viva e não leva conservante. É feita em pequenos lotes e fica entre 0 e 5 °C até a geladeira do ponto de venda.",
-     "bottles": [
-      {
-       "slug": "frutas-vermelhas"
-      }
-     ]
-    },
-    {
-     "layout": "arte-pronta",
-     "title": "Por isso ela está em poucos lugares: hoje são oito em Manaus.",
-     "body": "Entre eles, a Divina Terra, na Djalma Batista, a Casa Agridoce, em Adrianópolis, e a Anntipastti, na Ponta Negra.\nOs oito endereços estão no link da bio.",
-     "bottles": [
-      {
-       "slug": "frutas-vermelhas"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "38-cardapio-garden",
    "hero": "cardapio-garden",
    "collaborators": [
@@ -842,54 +805,6 @@
    "family": "cardapio"
   },
   {
-   "id": "47-poucos-por-bairro",
-   "hero": "revenda",
-   "family": "verde-escuro",
-   "fonte": "claude-propostas/2026-12-01-fila-nova",
-   "slides": [
-    {
-     "layout": "arte-pronta",
-     "title": "Para cafés, empórios, academias e studios\nA Kombú atende poucos lugares por bairro.",
-     "body": "Veja se ainda há vaga no seu bairro.",
-     "bottles": [
-      {
-       "slug": "pera-alecrim"
-      }
-     ]
-    },
-    {
-     "layout": "arte-pronta",
-     "title": "O que o seu espaço recebe\nUma bebida que o seu cliente ainda não conhece",
-     "body": "Uma kombucha feita em Manaus desde 2017, que pouca gente na cidade conhece\n12 sabores, de frutas daqui a especiarias como o cardamomo\nUma frase pronta e uma degustação para a sua equipe explicar a bebida\nO seu endereço na lista de onde encontrar, no site e no Instagram",
-     "bottles": [
-      {
-       "slug": "pera-alecrim"
-      }
-     ]
-    },
-    {
-     "layout": "arte-pronta",
-     "title": "Como começa\n3 passos",
-     "body": "Você preenche o formulário da página Revenda, no site.\nConversamos sobre o seu público e escolhemos os sabores.\nA Kombú chega gelada e fica na sua geladeira, entre 0 e 5 °C.",
-     "bottles": [
-      {
-       "slug": "pera-alecrim"
-      }
-     ]
-    },
-    {
-     "layout": "arte-pronta",
-     "title": "O que o seu espaço precisa ter: uma geladeira entre 0 e 5 °C para a Kombú.",
-     "body": "O formulário da página Revenda está no link da bio.",
-     "bottles": [
-      {
-       "slug": "pera-alecrim"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "39-cardapio-salgados",
    "hero": "cardapio-salgados",
    "collaborators": [
@@ -900,83 +815,6 @@
     {
      "layout": "cardapio",
      "title": "Salgados Veganos Manaus apresenta Kombú. Doze sabores, em garrafas de 500 ml.",
-     "bottles": [
-      {
-       "slug": "maracuja"
-      }
-     ]
-    }
-   ],
-   "family": "cardapio"
-  },
-  {
-   "id": "48-fim-da-aula",
-   "hero": "goiaba",
-   "family": "rosa",
-   "fonte": "claude-propostas/2026-12-01-fila-nova",
-   "slides": [
-    {
-     "layout": "arte-pronta",
-     "title": "Para professores e treinadores\nVocê dá aula de yoga, pilates, corrida ou tênis em Manaus?",
-     "bottles": [
-      {
-       "slug": "goiaba"
-      }
-     ]
-    },
-    {
-     "layout": "arte-pronta",
-     "title": "A proposta\nDegustação no fim da aula",
-     "body": "A Kombú leva doses geladas para o fim da sua aula ou treino, sem custo para você. Os seus alunos conhecem a kombucha, um chá fermentado feito em Manaus.",
-     "bottles": [
-      {
-       "slug": "goiaba"
-      }
-     ]
-    },
-    {
-     "layout": "arte-pronta",
-     "title": "Depois, você decide se quer a Kombú no seu espaço.",
-     "body": "Peça a sua degustação na página Parcerias. O link está na bio.",
-     "bottles": [
-      {
-       "slug": "goiaba"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "40-cardapio-mesa-verde",
-   "hero": "cardapio-mesa-verde",
-   "collaborators": [
-    "@mesa_verde_restaurante_vegano"
-   ],
-   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
-   "slides": [
-    {
-     "layout": "cardapio",
-     "title": "Restaurante Mesa Verde apresenta Kombú. Doze sabores, em garrafas de 500 ml.",
-     "bottles": [
-      {
-       "slug": "maracuja"
-      }
-     ]
-    }
-   ],
-   "family": "cardapio"
-  },
-  {
-   "id": "41-cardapio-anntipastti",
-   "hero": "cardapio-anntipastti",
-   "collaborators": [
-    "@anntipastti"
-   ],
-   "fonte": "claude-propostas/2026-11-30-cardapio-parceiros",
-   "slides": [
-    {
-     "layout": "cardapio",
-     "title": "Anntipastti apresenta Kombú. Doze sabores, em garrafas de 500 ml.",
      "bottles": [
       {
        "slug": "maracuja"

@@ -20,7 +20,7 @@ O dono, depois de pedir isso "pelo menos 10 vezes":
    - Calorias: um copo de 200 ml de Kombú tem cerca de 30 kcal (tabelas de nov/2024; 14 a 18 kcal a cada 100 ml nos 8 sabores medidos). O mesmo copo de refrigerante de cola tem 85 kcal (tabela oficial da Coca-Cola Brasil, conferida em 01/12/2026). Mostre os dois números lado a lado, sem nome de marca.
    - Use número só nos sabores com tabela: Maracujá, Frutas Vermelhas, Hibisco & Anis Estrelado, Flor Fada Azul & Blueberry, Maçã & Canela, Pêra & Alecrim, Imunidade, Rosas & Cardamomo. Manga & Jasmim, Goiaba, Uva e Lavanda & Limão ficam sem número.
    - Ingredientes: a Kombú não leva conservantes, corantes artificiais, aromatizantes artificiais nem gás adicionado.
-3. **Desejo e status.** Pequenos lotes, poucos lugares, feita em Manaus desde 2017, sempre gelada porque não tem conservante. Sabores exóticos: especiarias e flores de longe (cardamomo, anis-estrelado, jasmim, flor fada azul, hibisco, lavanda, alecrim) com frutas daqui. O ingrediente traz a curiosidade, e não o nome do sabor.
+3. **Desejo e status.** Pequenos lotes, feita em Manaus desde 2017, sempre gelada porque não tem conservante. Sabores exóticos: especiarias e flores de longe (cardamomo, anis-estrelado, jasmim, flor fada azul, hibisco, lavanda, alecrim) com frutas daqui. O ingrediente traz a curiosidade, e não o nome do sabor.
 4. **Onde provar:** parceiro, bairro e endereço.
 
 **Proibido**
@@ -31,6 +31,8 @@ O dono, depois de pedir isso "pelo menos 10 vezes":
 - Promessa de efeito no corpo: "melhora a digestão", "intestino", "microbiota", "imunidade" como benefício, "detox", "emagrece", "dá energia", "disposição", "hidrata", "recupera", "estudos comprovam". A IN MAPA 41/2019 proíbe. O dono liberou só o que está em **Probiótico e bem-estar**, logo abaixo.
 - "Sem açúcar", "a única", "a primeira", "a melhor".
 - Usar "a fermentação consome a maior parte do açúcar": a frase não tem documento de apoio.
+- **Fazer a marca parecer pequena** (dono, 01/12/2026, recusando os posts 46, 47 e 48: "abre espaço para uma interpretação que faz a nossa marca parecer pequena e irrelevante, abre espaço para ambiguidade"). Fora: "não está em todo lugar", "atende poucos lugares", "poucos por bairro", "está em poucos lugares", e qualquer frase que explique ausência. Exclusividade só como desejo e escolha ("feita em pequenos lotes"), nunca como falta.
+- **Oferecer de graça** o que o dono não ofereceu: "sem custo", degustação grátis, brinde. O dono, 01/12: "Claro que não! Que tipo de estupidez é essa???".
 - Fibra: as tabelas de nov/2024 dão 0 g em todos os sabores. Nenhuma peça fala de fibra até haver laudo.
 
 **Probiótico e bem-estar (dono, 01/12/2026).** Palavras dele: "Vamos de A, mas também falar sobre ser um probiótico, falar da kombucha (de modo geral) promove bem estar e etc". O dono assumiu esse risco nos posts orgânicos (feed, Stories e legendas).
@@ -121,7 +123,7 @@ Mistura de cada lote (SISTEMA EDITORIAL de 01/12). Antes, abra o `Banco de refer
 - **1 para quem treina**, com cena de esporte e o número de calorias lado a lado. Sem promessa de efeito no corpo.
 - **1 de sabor exótico**, em que o ingrediente de longe traz a curiosidade (origem e o que ele faz na bebida, como a cor que muda), e não o nome do sabor.
 - **1 de parceiro real** da lista de Parceiros do site, com o @ certo, endereço e bairro. Confira o @ no site ao vivo, sem copiar de post antigo. Não afirme estoque nem sabor disponível no parceiro.
-- **1 de revenda ou parcerias**, alternando. A revenda chama para `/revenda` com "atendemos poucos lugares por bairro". As parcerias seguem o rodízio pelo público do formulário:
+- **1 de revenda ou parcerias**, alternando. A revenda chama para `/revenda` mostrando a Kombú como marca desejada (o que ela é, quem já vende, por que o cliente pede). As parcerias seguem o rodízio pelo público do formulário:
   1. nutricionistas e nutrólogos;
   2. personal trainers;
   3. professores de yoga, pilates e meditação;
@@ -129,7 +131,7 @@ Mistura de cada lote (SISTEMA EDITORIAL de 01/12). Antes, abra o `Banco de refer
   5. influenciadores de Manaus ("Você é influenciador em Manaus?");
   6. eventos.
 
-  Chamar para Parcerias, no site. Profissional de saúde não recebe promessa de comissão nem de cachê. Nunca perguntar o preço da consulta ou do ingresso.
+  Chamar para Parcerias, no site. Nunca oferecer nada de graça nem "sem custo" (degustação, dose, brinde, frete) que o dono não tenha oferecido por escrito. Profissional de saúde não recebe promessa de comissão nem de cachê. Nunca perguntar o preço da consulta ou do ingresso.
 
 Variedade:
 - nenhum sabor repetido em 6 posts seguidos;

@@ -2,7 +2,7 @@
   "account": "@kombukombucha.am",
   "timezone": "America/Manaus",
   "postTime": "09:00",
-  "everyDays": 2,
+  "everyDays": 1,
   "linkInBio": "https://www.kombukombucha.com.br/#onde",
   "rules": [
     "Sem alegação de saúde: nunca cura, previne, desintoxica, emagrece ou fortalece. Imunidade fala só de limão, gengibre e cúrcuma como ingredientes.",
@@ -571,7 +571,7 @@
           "body": "Os outros sete endereços estão no link da bio."
         }
       ],
-      "caption": "Um copo de Kombú tem cerca de 30 kcal. O de suco de laranja, perto de 70, e o de refrigerante de cola, 85.\n\nNa volta da corrida, a escolha fica simples 🏃‍♀️\n\n#kombucha #manaus #corrida #pontanegra",
+      "caption": "Um copo de Kombú tem cerca de 30 kcal. O de suco de laranja, perto de 70, e o de refrigerante de cola, 85.\n\nNa volta da corrida, a escolha fica simples: uma kombucha 100% natural e do bem, sem nenhum conservante 🏃‍♀️\n\n#kombucha #manaus #corrida #pontanegra",
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
@@ -771,142 +771,6 @@
       "collaborators": [
         "@salgadosveganosmanaus"
       ],
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "46-por-que-poucos-lugares",
-      "family": "vermelho",
-      "format": "carrossel",
-      "heroFlavor": "frutas-vermelhas",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-46-por-que-poucos-lugares-1.jpg",
-          "bg": "arte-1",
-          "title": "Pequenos lotes\nPor que a Kombú não está em todo lugar?"
-        },
-        {
-          "type": "art",
-          "image": "feed-46-por-que-poucos-lugares-2.jpg",
-          "bg": "arte-2",
-          "title": "Chá fermentado, sem conservante\nEla precisa de frio",
-          "body": "A Kombú é chá fermentado por uma cultura viva e não leva conservante. É feita em pequenos lotes e fica entre 0 e 5 °C até a geladeira do ponto de venda."
-        },
-        {
-          "type": "art",
-          "image": "feed-46-por-que-poucos-lugares-3.jpg",
-          "bg": "arte-3",
-          "title": "Por isso ela está em poucos lugares: hoje são oito em Manaus.",
-          "body": "Entre eles, a Divina Terra, na Djalma Batista, a Casa Agridoce, em Adrianópolis, e a Anntipastti, na Ponta Negra.\nOs oito endereços estão no link da bio."
-        }
-      ],
-      "caption": "A Kombú é fermentada por uma cultura viva e não leva conservante. Só vai para onde há uma geladeira esperando.\n\nDaí os poucos endereços: são oito em Manaus, todos no link da bio ❄️\n\n#kombucha #manaus #kombuchaartesanal",
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "40-cardapio-mesa-verde",
-      "family": "cardapio",
-      "format": "imagem",
-      "heroFlavor": "cardapio-mesa-verde",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-40-cardapio-mesa-verde-1.jpg",
-          "bg": "arte-1",
-          "title": "Restaurante Mesa Verde apresenta Kombú. Doze sabores, em garrafas de 500 ml."
-        }
-      ],
-      "caption": "No almoço do Mesa Verde, a Kombú pode ficar no lugar do refrigerante. O gás dela ninguém adiciona: nasce na fermentação 🥗\n\n@mesa_verde_restaurante_vegano · Av. Mário Ypiranga, 54, Adrianópolis\nDomingo a sexta, das 11h às 14h30.\n\n#kombucha #manaus #kombuchaartesanal #adrianopolis",
-      "collaborators": [
-        "@mesa_verde_restaurante_vegano"
-      ],
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "47-poucos-por-bairro",
-      "family": "verde-escuro",
-      "format": "carrossel",
-      "heroFlavor": "revenda",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-47-poucos-por-bairro-1.jpg",
-          "bg": "arte-1",
-          "title": "Para cafés, empórios, academias e studios\nA Kombú atende poucos lugares por bairro.",
-          "body": "Veja se ainda há vaga no seu bairro."
-        },
-        {
-          "type": "art",
-          "image": "feed-47-poucos-por-bairro-2.jpg",
-          "bg": "arte-2",
-          "title": "O que o seu espaço recebe\nUma bebida que o seu cliente ainda não conhece",
-          "body": "Uma kombucha feita em Manaus desde 2017, que pouca gente na cidade conhece\n12 sabores, de frutas daqui a especiarias como o cardamomo\nUma frase pronta e uma degustação para a sua equipe explicar a bebida\nO seu endereço na lista de onde encontrar, no site e no Instagram"
-        },
-        {
-          "type": "art",
-          "image": "feed-47-poucos-por-bairro-3.jpg",
-          "bg": "arte-3",
-          "title": "Como começa\n3 passos",
-          "body": "Você preenche o formulário da página Revenda, no site.\nConversamos sobre o seu público e escolhemos os sabores.\nA Kombú chega gelada e fica na sua geladeira, entre 0 e 5 °C."
-        },
-        {
-          "type": "art",
-          "image": "feed-47-poucos-por-bairro-4.jpg",
-          "bg": "arte-4",
-          "title": "O que o seu espaço precisa ter: uma geladeira entre 0 e 5 °C para a Kombú.",
-          "body": "O formulário da página Revenda está no link da bio."
-        }
-      ],
-      "caption": "Estamos escolhendo poucos parceiros por bairro em Manaus.\n\nSe o seu café, empório ou studio tem lugar na geladeira para uma kombucha sem conservante, talvez ainda haja vaga no seu bairro. O formulário de Revenda está no link da bio 📍\n\n#kombucha #manaus #revenda",
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "41-cardapio-anntipastti",
-      "family": "cardapio",
-      "format": "imagem",
-      "heroFlavor": "cardapio-anntipastti",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-41-cardapio-anntipastti-1.jpg",
-          "bg": "arte-1",
-          "title": "Anntipastti apresenta Kombú. Doze sabores, em garrafas de 500 ml."
-        }
-      ],
-      "caption": "Depois da caminhada na Ponta Negra, a pausa na Anntipastti pode ser com uma kombucha probiótica e gelada 🌅\n\n@anntipastti · Av. Coronel Teixeira, 4981, Quiosque A\nSegunda a quarta, das 10h30 às 23h. Quinta a sábado, das 10h30 à meia-noite.\n\n#kombucha #manaus #kombuchaartesanal #pontanegra",
-      "collaborators": [
-        "@anntipastti"
-      ],
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
-      "id": "48-fim-da-aula",
-      "family": "rosa",
-      "format": "carrossel",
-      "heroFlavor": "goiaba",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-48-fim-da-aula-1.jpg",
-          "bg": "arte-1",
-          "title": "Para professores e treinadores\nVocê dá aula de yoga, pilates, corrida ou tênis em Manaus?"
-        },
-        {
-          "type": "art",
-          "image": "feed-48-fim-da-aula-2.jpg",
-          "bg": "arte-2",
-          "title": "A proposta\nDegustação no fim da aula",
-          "body": "A Kombú leva doses geladas para o fim da sua aula ou treino, sem custo para você. Os seus alunos conhecem a kombucha, um chá fermentado feito em Manaus."
-        },
-        {
-          "type": "art",
-          "image": "feed-48-fim-da-aula-3.jpg",
-          "bg": "arte-3",
-          "title": "Depois, você decide se quer a Kombú no seu espaço.",
-          "body": "Peça a sua degustação na página Parcerias. O link está na bio."
-        }
-      ],
-      "caption": "Dá aula de yoga, pilates, corrida ou tênis em Manaus? A gente leva Kombú gelada para o fim da sua aula, sem custo.\n\nOs alunos descobrem que kombucha não é suco, e você decide depois se quer a Kombú nas suas aulas. É só pedir pela página Parcerias, no link da bio 🧘‍♀️\n\n#kombucha #manaus #yogamanaus #corridademanaus",
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     }
   ]
