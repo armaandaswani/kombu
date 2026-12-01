@@ -118,6 +118,8 @@ Use as skills `content-calendar-sms`, `caption-writer-sms` e `carousel-writer-sm
 
 Dê mais espaço no lote ao assunto, formato e tipo de cena que funcionaram melhor. Em 03/11, por exemplo, o carrossel com fotos reais da Dolce Vita foi o maior alcance (449). Nunca descarte de vez um assunto por causa de um só post. Registre no diário a leitura que guiou o lote.
 
+**VISUAL DO FEED (dono, 01/12/2026, noite):** aprovado o "recorte claro + mapa" do post 44 (`claude-propostas/2026-12-01-rota/gerar-mapa.mjs`): fundo claro chapado na cor do sabor, mapa real com a terra num tom mais fundo da mesma cor (nunca cinza), título Plus Jakarta 800, uma frase em Radley itálico, pin vermelho com etiqueta branca, uma linha que segue a geografia de verdade, garrafa limpa com sombra de contato. O `gerar.mjs` antigo (fundo escuro em degradê) está proibido: o dono o chamou de sujo. **Até existir um gerador de lote nesse visual, a rodada automática não produz feed novo**: registra no diário "feed em espera de gerador no visual aprovado" e segue com os Stories.
+
 Mistura de cada lote (SISTEMA EDITORIAL de 01/12). Antes, abra o `Banco de referências.md` do vault e escolha 1 ou 2 mecânicas para o lote (dono, 01/12: "quero que você também pegue e estude o que está dando certo para os outros"):
 - **2 que explicam o que é kombucha**, cada um por um ângulo diferente: não é suco; de onde vem o gás; a cultura viva; por que fica gelada; o que tem no copo, com número.
 - **1 para quem treina**, com cena de esporte e o número de calorias lado a lado. Sem promessa de efeito no corpo.
