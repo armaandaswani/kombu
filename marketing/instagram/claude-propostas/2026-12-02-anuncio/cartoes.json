@@ -1,0 +1,75 @@
+[
+ {
+  "img": "anuncio-c1-hibisco-varanda.png",
+  "tinta": "#1E2A3A",
+  "direita": 360,
+  "verbete": "kombucha",
+  "classe": "substantivo feminino",
+  "titulo": "Chá fermentado por uma cultura viva.",
+  "tam": 68,
+  "apoio": "Muita gente em Manaus acha que é suco.",
+  "larguraApoio": 640,
+  "tamApoio": 33,
+  "zoom": 1.1,
+  "origem": "72% 88%",
+  "filtro": "sepia(.10) saturate(1.06)"
+ },
+ {
+  "img": "anuncio-c2-florfada-gas.png",
+  "tinta": "#3A2440",
+  "direita": 500,
+  "olho": "1. o gás",
+  "titulo": "Gaseificada naturalmente, na fermentação.",
+  "tam": 60,
+  "apoio": "Levemente ácida e refrescante.",
+  "larguraApoio": 480,
+  "desce": 70,
+  "fundoTopo": [
+   "#E7CEB7",
+   "#D5B498 30%",
+   "#CEAB8E 55%",
+   "#BB997C"
+  ]
+ },
+ {
+  "img": "anuncio-c3-maracuja-copos.png",
+  "tinta": "#4A3304",
+  "olho": "2. as calorias",
+  "titulo": "30 kcal por copo de 200 ml.",
+  "tam": 84,
+  "larguraApoio": 920,
+  "extra": "<div style=\"position:absolute;left:420px;top:790px;width:220px;text-align:center;color:#4A3304;opacity:1\"><div style=\"font:700 21px/1.25 'Plus Jakarta Sans';letter-spacing:.16em\">KOMBÚ</div><div style=\"font:800 44px/1.1 'Plus Jakarta Sans';letter-spacing:-1px;margin-top:8px\">30 kcal</div></div><div style=\"position:absolute;left:736px;top:762px;width:220px;text-align:center;color:#4A3304;opacity:.72\"><div style=\"font:700 21px/1.25 'Plus Jakarta Sans';letter-spacing:.16em\">REFRIGERANTE<br>DE COLA</div><div style=\"font:800 44px/1.1 'Plus Jakarta Sans';letter-spacing:-1px;margin-top:8px\">85 kcal</div></div>",
+  "fonte": "Fontes: tabela nutricional da Kombú Maracujá (nov/2024), 15 kcal em 100 ml. Rótulo de refrigerante de cola tradicional, 85 kcal em 200 ml (conferido em 01/12/2026).",
+  "fonteTop": 340,
+  "fonteLeft": 500
+ },
+ {
+  "img": "anuncio-c5-cinco-garrafas.png",
+  "tinta": "#3A2814",
+  "olho": "3. a marca",
+  "titulo": "Kombucha é a bebida. Kombú é a nossa.",
+  "tam": 80,
+  "apoio": "Feita em Manaus desde 2017, sem corante nem aromatizante artificial.",
+  "larguraApoio": 920
+ },
+ {
+  "img": "anuncio-c4-pera-pontanegra.png",
+  "tinta": "#3A2410",
+  "olho": "4. como beber",
+  "titulo": "Sempre gelada, a qualquer hora do dia.",
+  "tam": 78,
+  "apoio": "Sem conservante, ela fica na geladeira, de zero a cinco graus.",
+  "larguraApoio": 760
+ },
+ {
+  "img": "anuncio-c7-balde.png",
+  "tinta": "#3A2814",
+  "olho": "5. onde encontrar",
+  "titulo": "Peça um kit com entrega em Manaus.",
+  "tam": 80,
+  "apoio": "Ou prove por unidade nos parceiros listados no site.",
+  "larguraApoio": 920,
+  "url": "kombukombucha.com.br",
+  "esquerda": 112
+ }
+]

@@ -15,7 +15,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const site = path.resolve(here, '../../../..');
 const ig = path.join(site, 'marketing/instagram');
 const motor = path.join(ig, 'claude-propostas/2026-11-03-direcao-criativa');
-const { chromium } = await import(pathToFileURL(path.join(site, 'scripts/browser/node_modules/playwright/index.mjs')));
+// Playwright fora do iCloud primeiro (~/kombu-tools; o iCloud tirou do disco o node_modules do repositório em 02/12/2026).
+const { chromium } = await import(pathToFileURL(path.join((await import('node:os')).homedir(), 'kombu-tools/node_modules/playwright-core/index.mjs')).href)
+  .catch(() => import(pathToFileURL(path.join(site, 'scripts/browser/node_modules/playwright/index.mjs')).href));
 const url = (p) => pathToFileURL(p).href;
 const garrafa = (s) => url(path.join(ig, 'assets/bottles', s + '.webp'));
 const cena = (post, n) => url(path.join(motor, 'saida', post, `${n}-luz.png`));
