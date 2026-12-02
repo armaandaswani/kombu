@@ -47,6 +47,8 @@ async function biblioteca() {
       if (!s.bottles?.length || s.bottles.some(b => b.rotate) || s.layout === 'D' || /^(17|20|25|26)-/.test(post)) continue;
       try { await fs.access(file); } catch { continue; }
       const b = s.bottles[0];
+      // Dono, 01/12/2026: a Anntipastti só trabalha com a Manga & Jasmim. Cena dela com outro sabor não entra.
+      if (parceiros[post] === '@anntipastti' && (SLUG_SABOR[b.slug] || b.slug) !== 'manga-jasmim') continue;
       // Foco do recorte vertical: centro da garrafa (o rótulo fica por volta do meio da altura).
       const y = Math.max(10, Math.min(90, (b.base || 80) - (b.h || 600) / 1350 * 50));
       cenas.push({id: `${post}-${i + 1}`, file: path.relative(here, file), sabor: SLUG_SABOR[b.slug] || b.slug, x: b.x || 50, y: +y.toFixed(1), garrafas: s.bottles.length, parceiro: parceiros[post] || null, manaus: post.startsWith('18-')});

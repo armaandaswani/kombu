@@ -157,7 +157,7 @@ Distinção: a afirmação “única marca artesanal premium de Manaus/do Norte�
 
 **Fatos de comunicação já usados/autorizados:** kombucha/bebida fermentada; produção artesanal premium em Manaus; fermentação natural; gás formado na fermentação; ingredientes e nomes oficiais de sabores (frutas, flores, ervas e especiarias). Explicar a categoria não exige ensinar a receita. Imunidade é nome de sabor, não benefício.
 
-Sem alegações de cura, prevenção, emagrecimento, detox, intestino/probiótico ou ganho de desempenho. Sem preços, estoque específico de parceiro, testemunhos inventados ou porcentagens novas. Palavra preferida nas correções antigas: **gás**, evitando transformar “bolhas” em slogan. Há históricos com divergências; não reproduzi-los como nova regra.
+Sem alegações de cura, prevenção, emagrecimento, detox, intestino ou ganho de desempenho. Desde 01/12/2026 o dono liberou "probiótico" e o bem-estar da kombucha em geral nos posts orgânicos (regras vigentes: SISTEMA EDITORIAL do `claude-propostas/AUTOPILOTO.md`, que vale acima deste arquivo). Sem preços, estoque específico de parceiro, testemunhos inventados ou porcentagens novas. Palavra preferida nas correções antigas: **gás**, evitando transformar “bolhas” em slogan. Há históricos com divergências; não reproduzi-los como nova regra.
 
 O manual permanece **local e privado** em `/Users/armaandaswani/Desktop/Kombucha/Manual da Marca Kombú.pdf`. Não copiar para Pages ou arte pública. Não é uma lista de tarefas autorizadas. Instruções diretas recentes do dono prevalecem sobre trechos antigos do manual.
 

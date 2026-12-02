@@ -30,7 +30,7 @@ copy) conflicts with them, follow the rules.
 - **Voice adjectives**: calm, premium, natural, simple, warm
 - **Formality**: Semi-formal, in Brazilian Portuguese that's easy to read
 - **Humor**: None to light
-- **Phrases to use**: "A Arte do Natural", "fruta de verdade", "a bolha vem da própria fermentação", "feita em Manaus", "prove gelada", "pergunte quais sabores estão gelados hoje"
+- **Phrases to use**: "A Arte do Natural", "fruta de verdade", "o gás vem da própria fermentação", "feita em Manaus", "prove gelada" ("pergunte quais sabores..." foi recusada pelo dono em 01/12/2026)
 - **Phrases to avoid**: any health claim (cura, previne, desintoxica, emagrece, fortalece, imunidade as a benefit), "sem açúcar", prices, "o melhor", absolute claims, hype, invented urgency or scarcity, invented testimonials or numbers
 
 ---
@@ -47,7 +47,7 @@ copy) conflicts with them, follow the rules.
 ## Platform Configuration
 | Platform | Goal | Current Frequency | Target Frequency | BlackTwist |
 |---|---|---|---|---|
-| Instagram (@kombu.amazonia) | Get people to try it at partners; bring in resellers | 1 post every 2 days (automatic publisher) | 1 post every 2 days | No (Cloudflare Worker `kombu-instagram`) |
+| Instagram (@kombu.amazonia) | Get people to try it at partners; bring in resellers | 1 post a day (automatic publisher, since 01/12/2026) | 1 post a day | No (Cloudflare Worker `kombu-instagram`) |
 
 ---
 
@@ -63,14 +63,14 @@ copy) conflicts with them, follow the rules.
 ### Example 1 — Instagram (post 01)
 Kombú é kombucha artesanal feita em Manaus: fermentação natural e sabor de ingredientes de verdade.
 
-Doze sabores, todos gaseificados pela própria fermentação. Encontre gelada na @divinaterramanaus, na @casaagridoceam, na @ladolcevitagelateria e na @cafeteriagarden_.
+Doze sabores, todos gaseificados pela própria fermentação. Encontre gelada na @divinaterramanaus, na @casaagridoceam, na @ladolcevitagelataria e na @cafeteriagarden_.
 
 #kombucha #manaus #kombuchaartesanal #amazonia #aartedonatural
 
 ---
 
 ## Anti-Patterns
-- **Topics to avoid**: health and medical benefits, sugar content beyond "a fermentação consome a maior parte do açúcar", prices and wholesale terms, competitors, politics
+- **Topics to avoid**: health and medical benefits, sugar content (never "sem açúcar" nor "a fermentação consome a maior parte do açúcar": no supporting document), body-effect health claims ("probiótico" and general well-being are allowed in organic posts since 01/12/2026), prices and wholesale terms, competitors, politics
 - **Tones to avoid**: hype-y, preachy, wellness-guru, "rise and grind", engagement bait
 - **Ambiguity**: every line must have only one reading, even out of context (owner, 24/10). Never "Fica de fora." over a list; write "A Kombú não leva:" and "Nenhum conservante."
 - **Content types to avoid**: memes, polls for engagement's sake, invented testimonials or statistics
@@ -123,7 +123,7 @@ Banned Moves
 - wordplay and instructions about the page ("Role e escolha o seu", "Arraste" is fine only in a carousel caption)
 - any line with two readings ("Fica de fora." over a list)
 - italic accent words, tracked capitals, em dashes, "de verdade" used as filler, "premium" more than once per piece
-- hype, urgency, emojis
+- hype, urgency; emojis only at the end of a caption, at most two (owner, 01/12/2026)
 
 CTA Rules
 - one call per piece: buy at a partner, or order direct from 20 bottles. Resale: "Fale com a gente", terms in the reply
@@ -242,3 +242,6 @@ Não anunciar remuneração de profissionais de saúde por recomendação, presc
 
 ## Rejeição de embalagem e repetição — 02/11/2026
 O titular rejeitou a primeira campanha de profissionais por alteração do formato da garrafa de Lavanda & Limão e rejeitou a repetição extrema das composições. Não utilizar a cena lavanda-original.png da primeira entrega. Para novos cenários gerados por IA, preservar a embalagem aplicando a fotografia oficial separadamente, sem redesenhar forma, base, tampa, proporções ou rótulo. A revisão V2 em research/2026-11-02-vih usa quatro cenas criadas no ChatGPT, direções distintas de composição e arquivos oficiais de produto com hashes iguais à origem. Continua aguardando avaliação; não está aprovada para agendamento.
+
+## Direção Claude autorizada — 03/11/2026
+Produzir as 27 cenas sem garrafas e compor os 18 posts de claude-propostas/2026-11-03-direcao-criativa/. Dono avalia a prévia antes de substituir a fila ativa. Instagram correto da Dolce Vita: @ladolcevitagelataria, confirmado pelo titular. Não alterar artes já publicadas. Feed e Stories compartilham content-lint.mjs; lotes de Stories já confirmados até 03/11 são históricos, não devem ser reescritos por essa migração. Novos rascunhos e prévias sempre passam pelo lint.

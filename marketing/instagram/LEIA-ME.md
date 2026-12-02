@@ -1,6 +1,6 @@
 # Instagram da Kombú (@kombukombucha.am): publicação automática
 
-Gêmeo do publicador da Reveja. Um post a cada dois dias, às 09:00 de Manaus.
+Gêmeo do publicador da Reveja. Um post por dia, às 09:00 de Manaus (desde 01/12/2026; antes era a cada dois dias).
 
 ## Como funciona
 - `calendar.json`: os posts, em ordem, com slides e legendas. As regras de conteúdo estão no topo do arquivo.
@@ -12,7 +12,7 @@ Gêmeo do publicador da Reveja. Um post a cada dois dias, às 09:00 de Manaus.
   derrube a publicação.
 - Worker Cloudflare `kombu-instagram` (pasta `worker/`): sem URL pública, publica às 09:00
   de Manaus (13:00 UTC), sem tentativa de publicação à tarde ou à noite. Publica **o próximo post da fila** quando já se
-  passaram ~2 dias do último. Se começar atrasado, não dispara posts acumulados.
+  passaram ~16 h do último (`everyDays` 1 no `calendar.json`). Se começar atrasado, não dispara posts acumulados.
 - Estado no KV `KOMBU_IG_STATE` (id `b59df63d5f8d4b91a087a818f4252c3e`): `published:<id>`, `last`,
   `token` (renovado a cada 30 dias, sozinho), `user`, `log`.
 - Antes de publicar, o worker confere as últimas 25 publicações da conta: se a legenda já existe
@@ -136,7 +136,7 @@ Decisão do dono, 03/11/2026: os posts não passam mais por aprovação um a um.
 
 Ela faz três coisas:
 - Lê o estado da fila só por leitura (`estado.mjs`, nomes de chaves `published:*` e `last`, sem token).
-- Quando faltam menos de 16 dias de feed, cria um lote de 6 posts e o põe no fim de `calendar.json` como `art` (`integrar.mjs`). Depois faz o deploy do Pages e do Worker.
+- Quando faltam menos de 16 dias de feed (16 posts, com um post por dia), cria um lote no visual aprovado em 01/12 ("recorte claro + mapa"; modelo `claude-propostas/2026-12-02-lote/gerar-lote.mjs`) e o põe no fim de `calendar.json` como `art`. O `2026-12-01-fila-nova/gerar.mjs`, de fundo escuro, está proibido. Depois faz o deploy do Pages e do Worker.
 - Acrescenta dias novos de Stories que ainda não existem. Nunca altera um dia que já existe.
 
 A fila 05 a 26 no padrão novo (cena gerada, garrafa oficial em pé com luz integrada) substitui os 05 a 20 antigos, com os mesmos IDs.
@@ -190,3 +190,12 @@ Pedido do dono em 30/11/2026: três Stories por dia, às 07:00, 07:05 e 07:10. O
 - Decisão do dono: "Vamos de A, mas também falar sobre ser um probiótico, falar da kombucha (de modo geral) promove bem estar e etc". Nos posts orgânicos pode "probiótico" e a kombucha em geral como parte de uma rotina de bem-estar. Continua fora: detox, intestino, microbiota, digestão, imunidade como benefício, energia, rótulo e anúncio pago. Regra completa no SISTEMA EDITORIAL de `claude-propostas/AUTOPILOTO.md`.
 - `content-lint.mjs` (cópia local do Codex, ainda fora do main): o Claude trocou só a linha de probiótico/intestino. Agora barra `intestin*`, `microbiot*` e `digest*`, e deixa passar "probiótico". O teste novo está em `content-lint.test.mjs`. Um teste antigo já falhava antes da troca: `shouldLintStoryDay('2026-11-04')` espera `true`, mas `LEGACY_STORIES_THROUGH` está em `2026-11-07`. Decida qual dos dois vale.
 - As 13 legendas da fila (posts 42, 36, 43, 37, 44, 38, 33, 39, 46, 40, 47, 41 e 48) foram reescritas no estilo pedido pelo dono: uma ideia, frases que se ligam, emoji no fim. A rotina das 06:30 não deve voltar às legendas antigas nem avisar divergência por causa disso.
+
+## Fila, Stories e regras atualizados (01/12/2026, noite, Claude, a pedido do dono)
+
+- **Um post por dia** no feed (`everyDays` 1 no `calendar.json`). Fila de 02 a 14/12: 42, 36, 43, 37, 44, 38, 33, 39, 50, 40, 51, 41, 52. Os posts 46, 47 e 48 saíram (o dono recusou: marca parecendo pequena e degustação grátis que ele nunca ofereceu). O 49 não entrou (rótulo gerado errado na foto do tênis).
+- **Visual aprovado do feed:** "recorte claro + mapa" (`claude-propostas/2026-12-01-rota/` e `2026-12-02-lote/gerar-lote.mjs`). O `2026-12-01-fila-nova/gerar.mjs`, de fundo escuro, está proibido.
+- **Capas de cardápio 36 a 41:** regeradas com `POST=1` (sem "Pergunte quais sabores estão disponíveis no dia", frase recusada pelo dono). A da Anntipastti mostra só a Manga & Jasmim: ela não trabalha com outros sabores.
+- **Stories:** 04/12 sem a frase "só está onde há geladeira para ela"; 06/12 com a Salgados Veganos no lugar da Anntipastti, porque a cena 32 tinha a garrafa de Lavanda & Limão. O `stories.mjs` agora tira da biblioteca toda cena da Anntipastti que não seja de Manga & Jasmim. A rotina das 06:30 não deve voltar a esses textos nem avisar divergência por causa disso.
+- **Regras gravadas no `calendar.json`:** probiótico e bem-estar da kombucha em geral liberados no orgânico; nunca "pergunte quais sabores..."; nunca "a fermentação consome a maior parte do açúcar"; nunca fazer a marca parecer pequena; nada oferecido de graça.
+

@@ -5,6 +5,8 @@
 **Método:** skill `product-marketing` (github.com/coreyhaines31/marketingskills, v2.2.3). Todas as skills de copy, social, anúncios e e-mail leem este arquivo antes de escrever.
 **Fontes:** vault `~/Documents/Kombú Vault/10 Estratégia/` (Direção do dono, Concorrência, Estratégias por público, Inventário, Plano de marketing).
 
+> **Atenção (dono, 01/12/2026):** degustação grátis, "Quer provar um gole?" com dose oferecida, garrafa de degustação e qualquer coisa "sem custo" neste arquivo são só propostas internas. O dono não ofereceu nada disso: nunca anunciar em post nem oferecer em conversa sem a oferta escrita dele. E a raridade nunca vem da falta de lugares ("poucos lugares"), só dos pequenos lotes e de "feita em Manaus desde 2017".
+
 ## Product Overview
 **One-liner:** Kombucha feita em Manaus desde 2017, em pequenos lotes, vendida só em lugares escolhidos da cidade.
 **What it does:** Chá fermentado, levemente ácido, com gás que se forma na própria fermentação e sabor de fruta, flor ou especiaria. Doze sabores, cada um com a cor real da bebida. Servida gelada.
@@ -159,7 +161,7 @@
 | Seguro | afirma fatos com calma | arrogante, superlativo | "A Kombú é feita em Manaus, em pequenos lotes, desde 2017." |
 | Literal e útil | cada frase traz informação nova | frase de enchimento, metáfora vaga | "Divina Terra, Av. Djalma Batista, 935." |
 | Adulto e elegante | português formal simples | gíria, diminutivo, "!" | "Você prefere a sua Kombú com gelo ou sem gelo?" |
-| Raro, não carente (nunca "pequena": dono, 01/12/2026) | lotes contados, feita em Manaus desde 2017; nunca "poucos lugares" nem frase que explique ausência | "corre que acaba", desconto, súplica | "Lote 12: 300 garrafas, em oito lugares de Manaus." [NEED: números reais] |
+| Raro, não carente (nunca "pequena": dono, 01/12/2026) | lotes contados, feita em Manaus desde 2017; nunca "poucos lugares" nem frase que explique ausência | "corre que acaba", desconto, súplica | "Lote 12: 300 garrafas, feitas em Manaus." [NEED: números reais] |
 
 **Tone by context:**
 - Social: curto, cor e fato. Uma ideia por peça.
@@ -191,7 +193,7 @@
 | Theme | Proof |
 |---|---|
 | Local e antiga | feita em Manaus desde 2017 |
-| Rara | lotes pequenos, oito lugares |
+| Rara | lotes pequenos, feita em Manaus desde 2017 (nunca pela falta de lugares) |
 | Bonita | cor real dos 12 sabores, rótulo 2026 |
 | Escolhida pelos melhores lugares | lista de parceiros com endereço |
 

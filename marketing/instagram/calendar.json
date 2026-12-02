@@ -5,11 +5,11 @@
   "everyDays": 1,
   "linkInBio": "https://www.kombukombucha.com.br/#onde",
   "rules": [
-    "Sem alegação de saúde: nunca cura, previne, desintoxica, emagrece ou fortalece. Imunidade fala só de limão, gengibre e cúrcuma como ingredientes.",
-    "Nunca 'sem açúcar'. A fermentação consome a maior parte do açúcar; isso é tudo o que se diz.",
+    "Sem alegação de efeito no corpo: nunca cura, previne, desintoxica, emagrece, fortalece, intestino, microbiota, digestão. Imunidade fala só de limão, gengibre e cúrcuma como ingredientes. Liberado no orgânico (dono, 01/12/2026): chamar a kombucha de probiótica e falar dela em geral como parte de uma rotina de bem-estar.",
+    "Nunca 'sem açúcar' nem 'a fermentação consome a maior parte do açúcar' (sem documento de apoio).",
     "Nunca preço. Condição de revenda é tratada no direct ou pelo formulário do site.",
     "Só duas chamadas: encontrar gelada num parceiro, ou pedido direto a partir de 20 garrafas com cerca de duas semanas.",
-    "Não afirmar que um parceiro tem um sabor específico: o estoque muda. Use 'pergunte quais sabores estão gelados hoje'.",
+    "Não afirmar que um parceiro tem um sabor específico: o estoque muda. Nunca 'pergunte quais sabores...' (frase recusada pelo dono em 01/12/2026). Exceção conhecida: a Anntipastti trabalha só com a Manga & Jasmim.",
     "Solar Café Regional (@solarcaferegional) é parceiro ativo, mas sempre listado por último e sem post próprio no primeiro mês.",
     "Nomes oficiais: Goiaba, Manga & Jasmim, Flor Fada Azul & Blueberry.",
     "Dois posts seguidos nunca na mesma família de cor (roxo, vermelho, amarelo, verde).",
@@ -21,7 +21,8 @@
     "Variar o sabor principal: não repetir o mesmo destaque dentro de uma sequência de seis posts futuros. Usar heroFlavor para conferir a rotação.",
     "Exceção autorizada em 27/10: posts para criadores podem convidar à parceria e explicar o cupom, sempre sujeito a aprovação. Condições atuais: 5% nos produtos para o público e comissão de 10% sobre produtos pagos após o desconto, sem frete.",
     "Os pedidos no site também têm kits de 4, 6, 12 e 20 garrafas de 500 ml; não apresentar 20 garrafas como mínimo de toda compra direta. Não publicar valores monetários.",
-    "Fale em fruta de verdade, nunca em polpa. Revise toda frase pública com a skill Humanizer e leia em voz alta antes de renderizar."
+    "Fale em fruta de verdade, nunca em polpa. Revise toda frase pública com a skill Humanizer e leia em voz alta antes de renderizar.",
+    "Nunca fazer a marca parecer pequena: nada de 'poucos lugares', 'não está em todo lugar' ou frase que explique ausência (dono, 01/12/2026). E nada oferecido de graça que o dono não ofereceu."
   ],
   "posts": [
     {
@@ -743,7 +744,8 @@
           "type": "art",
           "image": "feed-33-onde-encontrar-10.jpg",
           "bg": "arte-10",
-          "title": "A Kombú é feita em Manaus, em pequenos lotes, e por isso está em poucos lugares."
+          "title": "Qual dessas paradas fica no seu caminho?",
+          "body": "A Kombú é feita em Manaus, em pequenos lotes, desde 2017."
         }
       ],
       "caption": "Para provar kombucha em Manaus, estes são os oito endereços da Kombú. Salve o post e escolha o que fica perto de você 📍\n\n@casaagridoceam, Adrianópolis\n@mesa_verde_restaurante_vegano, Adrianópolis\n@ladolcevitagelataria, Nossa Senhora das Graças\n@divinaterramanaus, São Geraldo\n@cafeteriagarden_, Parque 10\n@salgadosveganosmanaus, Dom Pedro\n@anntipastti, Ponta Negra\n@solarcaferegional, Tarumã\n\n#kombucha #manaus #kombuchaartesanal",
@@ -850,7 +852,7 @@
           "type": "art",
           "image": "feed-41-cardapio-anntipastti-1.jpg",
           "bg": "arte-1",
-          "title": "Anntipastti apresenta Kombú. Doze sabores, em garrafas de 500 ml."
+          "title": "Anntipastti apresenta Kombú. Manga & Jasmim, em garrafa de 500 ml."
         }
       ],
       "caption": "Depois da caminhada na Ponta Negra, a pausa na Anntipastti pode ser com uma kombucha probiótica e gelada 🌅\n\n@anntipastti · Av. Coronel Teixeira, 4981, Quiosque A\nSegunda a quarta, das 10h30 às 23h. Quinta a sábado, das 10h30 à meia-noite.\n\n#kombucha #manaus #kombuchaartesanal #pontanegra",

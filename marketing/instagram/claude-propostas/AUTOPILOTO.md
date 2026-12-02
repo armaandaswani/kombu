@@ -3,7 +3,7 @@
 Pedido do dono, 03/11/2026: "Tudo isso tem que ser automatizado. Eu não consigo ficar em cima de você o tempo todo."
 
 Claude cria os posts, confere e coloca na fila. O Worker `kombu-instagram` publica sozinho:
-- feed e Reels às 09:00 de Manaus, a cada dois dias;
+- feed e Reels às 09:00 de Manaus, todo dia (dono, 01/12/2026; `everyDays` 1);
 - três Stories por dia, às 07:00, 07:05 e 07:10 (dono, 30/11/2026; antes eram cinco).
 
 O dono não aprova post a post. A garantia de qualidade são as regras abaixo e a revisão independente do passo 4. Post que não passa não entra.
@@ -97,7 +97,7 @@ Fica em `claude-propostas/2026-11-03-direcao-criativa/render/`:
 Rode `node estado.mjs`. Se o KV falhar por autenticação, rode `wrangler whoami` e tente de novo. Se ainda falhar, registre no diário e pare a rodada sem mexer na fila.
 
 ### 2. Precisa de posts novos?
-Se `diasDeFeed < 16` (menos de 8 posts na fila), produza um lote de 6 posts. Se não, vá para o passo 6.
+Se `diasDeFeed < 16` (menos de 16 posts na fila, porque agora é um post por dia), produza um lote de 6 posts. Se não, vá para o passo 6.
 
 ### 3. Pauta do lote (6 posts)
 Antes de criar, leia o vault (`~/Documents/Kombú Vault`):
@@ -200,7 +200,7 @@ Pedido do dono: "um posicionamento que seja mais premium, e mais elegante, só q
 - "Um copo de Kombú: cerca de 30 kcal. O mesmo copo de refrigerante de cola: 85 kcal."
 - "A flor fada azul muda de cor com o ácido: é azul na água e fica roxa com limão. Na Kombú, ela encontra a acidez da fermentação e o blueberry." (fonte: UF/IFAS, EP573. Não atribua o roxo só à acidez, porque o blueberry também tinge.)
 - Fatos de ingrediente conferidos em 01/12: o cardamomo é nativo das florestas do sul da Índia (Ghats Ocidentais) e é citado como a terceira especiaria mais cara do mundo, depois do açafrão e da baunilha (Kew; Britannica). O chá de jasmim tradicional vem de Fuzhou, em Fujian, na China, onde a flor perfuma o chá há cerca de mil anos (governo de Fujian; FAO GIAHS). Antes de usar fato novo de ingrediente, pesquise e anote a fonte aqui.
-- "A Kombú não tem conservante. Por isso fica entre 0 e 5 °C, da produção ao seu copo, e só está onde há geladeira para ela."
+- "A Kombú não tem conservante. Por isso fica entre 0 e 5 °C, da produção ao seu copo." (01/12: a cauda "e só está onde há geladeira para ela" saiu, porque explica ausência e faz a marca parecer pequena.)
 
 **Recusados pelo dono em 01/12** (não repetir nem parafrasear): "A manga madura encontra o jasmim. É suave e intenso.", "A Kombú de Maracujá acompanha o almoço.", "A Kombú de Maçã & Canela junta a fruta e a especiaria.", "A Kombú de Uva é feita com a fruta.", "Na Divina Terra, você leva a Kombú para casa.", "Você encontra a Kombú na Divina Terra. Pergunte no balcão...". Todos repetem o óbvio e não explicam nada.
 
@@ -208,14 +208,14 @@ Pedido do dono: "um posicionamento que seja mais premium, e mais elegante, só q
 - "A Kombú de Hibisco & Anis Estrelado tem um sabor aromático." / "O final é levemente adocicado, e ela fica melhor bem gelada."
 - "A Kombú também está na Gelateria Dolce Vita." / "Na próxima visita, peça uma Kombú para acompanhar o seu sorvete."
 - "A Kombú é feita em Manaus, em pequenos lotes, desde 2017."
-- "Você encontra a Kombú na Divina Terra." / "Pergunte no balcão quais sabores estão disponíveis."
+- "Você encontra a Kombú na Divina Terra." (a segunda frase, "Pergunte no balcão quais sabores...", foi recusada pelo dono em 01/12)
 - "Você prefere a sua Kombú com gelo ou sem gelo?"
 
 **Recusados pelo leitor sem contexto em 30/11** (não repetir):
 - "Dezembro começa com uma Kombú de..." (fórmula de calendário, sem sentido literal);
 - "Peça uma gelada..." ("uma gelada" é cerveja);
 - "Na Divina Terra, você compra a Kombú por unidade." (soa como regra de atacado);
-- "Pergunte quais sabores estão gelados hoje." repetido em todo post (virou fórmula; varie ou use "disponíveis");
+- "Pergunte quais sabores estão gelados hoje" e qualquer variação ("...disponíveis", "no balcão"): recusada pelo dono em 01/12, em qualquer post ou Story;
 - opções de enquete que não respondem à pergunta;
 - "Depois do treino" com cena de academia (alegação de saúde implícita). **Atualizado em 01/12:** cena de esporte é permitida e desejada. O que fica proibido é a promessa de desempenho ou recuperação no texto (ver SISTEMA EDITORIAL).
 
@@ -259,7 +259,7 @@ Os Stories são feitos pelo motor `claude-propostas/stories/stories.mjs`. Nunca 
 - nenhum formato no mesmo horário do dia anterior;
 - um sabor por Story, nenhum repetido do dia anterior;
 - cenas menos usadas;
-- parceiro em dias alternados, em rodízio, incluindo os novos (@salgadosveganosmanaus, @mesa_verde_restaurante_vegano, @anntipastti). O Solar Café Regional fica fora do destaque.
+- parceiro em dias alternados, em rodízio, incluindo os novos (@salgadosveganosmanaus, @mesa_verde_restaurante_vegano, @anntipastti). A Anntipastti só aparece com a Manga & Jasmim (dono, 01/12). O Solar Café Regional fica fora do destaque.
 - Ordem do dia: foto primeiro, parceiro no meio, interação por último.
 
 O Worker aceita de 3 a 5 artes por dia (versão b1fda2e8, 30/11/2026). Dias até 30/11 saíram com cinco.
@@ -282,7 +282,7 @@ Mantenha sempre **5 dias de Stories prontos**. Em 06/11 uma rodada falhou e quas
 - Garrafa de 500 ml mais alta que o copo (1,2 a 1,4 vez) e rótulo legível sem zoom; o copo com a cor real da bebida (vault, `03 Produto/Sabores.md`).
 - Campos opcionais que o planejador respeita: `"texto": "baixo"` (no formato cena, o texto vai embaixo) e `"evitar": ["detalhe"]` (formatos em que a cena não serve).
 - Primeiras cenas (30/11/2026): `extra-uva-1`, `extra-frutas-vermelhas-1` e `extra-rosas-cardamomo-1`.
-- Cenas de parceiro do feed (06, 10, 13, 30, 31, 32) só saem com o próprio parceiro. As de 17, 20, 25 e 26 ficam fora da biblioteca.
+- Cenas de parceiro do feed (06, 10, 13, 30, 31) só saem com o próprio parceiro. A 32 (Anntipastti com Lavanda & Limão) saiu da biblioteca: a Anntipastti só trabalha com a Manga & Jasmim (dono, 01/12; filtro no `stories.mjs`). As de 17, 20, 25 e 26 ficam fora da biblioteca.
 
 Um dia já existente só pode ser trocado se ainda não começou, com `--substituir`. Nunca altere um Story publicado.
 
