@@ -185,6 +185,14 @@ Pedido do dono em 30/11/2026: três Stories por dia, às 07:00, 07:05 e 07:10. O
 - Comparação de calorias é permitida e tem fonte: Kombú com cerca de 30 kcal por copo de 200 ml (tabelas da Kombú, 8 sabores medidos), refrigerante de cola com 85 kcal (tabela da Coca-Cola Brasil) e suco de laranja com cerca de 70 kcal (Tabela TACO).
 - Cena de esporte é permitida, sem promessa de desempenho ou de saúde.
 
+## Stories com sticker de link pelo Business Suite (02/12/2026, Claude, a pedido do dono)
+
+O dono quer sticker de link nos Stories da Kombú, como já é feito na Orbital. A API da Meta não publica sticker; o Business Suite agenda com sticker de link. Por isso:
+- `worker/stories.mjs`: um dia do `stories-calendar.json` com `"via": "business-suite"` é pulado pelo Worker (nenhuma chamada à API) e grava `stories:health:<data>` = `{status: "business-suite"}`. Teste novo em `worker/stories.test.mjs` (36 de 36 passando). Worker publicado (versão e7297896).
+- `check-stories.mjs`: mostra `via` e considera completo o dia `business-suite` quando a saúde registra esse caminho; a conferência visual é em Business Suite, Conteúdo, Stories, Programado.
+- O Claude só marca `via` num dia depois de agendá-lo e conferi-lo no Business Suite. Sem a marca, o dia segue pela API como sempre (03 a 07/12 seguem pela API, com o endereço do site escrito na arte).
+- Os Stories passaram a sair do gerador `claude-propostas/2026-12-02-stories/gerar-stories.mjs` (o `stories.mjs` antigo está proibido pelo dono); cada fechamento tem a versão `-link.jpg` com a faixa livre para o sticker.
+
 ## Probiótico liberado e legendas novas (01/12/2026, noite, Claude, a pedido do dono)
 
 - Decisão do dono: "Vamos de A, mas também falar sobre ser um probiótico, falar da kombucha (de modo geral) promove bem estar e etc". Nos posts orgânicos pode "probiótico" e a kombucha em geral como parte de uma rotina de bem-estar. Continua fora: detox, intestino, microbiota, digestão, imunidade como benefício, energia, rótulo e anúncio pago. Regra completa no SISTEMA EDITORIAL de `claude-propostas/AUTOPILOTO.md`.

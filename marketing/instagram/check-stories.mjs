@@ -34,4 +34,6 @@ for(const frame of day.frames){
  const state=await read('story:'+date+':'+frame.id);
  states.push({id:frame.id,status:state?.status||'not-started',at:state?.at,confirmedAt:state?.confirmedAt,lastError:state?.lastError});
 }
-console.log(JSON.stringify({date,checkedAt:new Date().toISOString(),expected:states.length,complete:states.length>=3&&done?.count===states.length&&states.every(s=>s.status==='published'),done,health,states,log},null,2));
+// Dia agendado no Meta Business Suite (dono, 02/12/2026): a API não publica; conferir em Conteúdo, Stories, Programado.
+const via=day.via||'api';
+console.log(JSON.stringify({date,checkedAt:new Date().toISOString(),via,expected:states.length,complete:via==='business-suite'?health?.status==='business-suite':states.length>=3&&done?.count===states.length&&states.every(s=>s.status==='published'),done,health,states,log},null,2));

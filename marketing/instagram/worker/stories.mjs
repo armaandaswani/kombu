@@ -41,6 +41,12 @@ export async function runStories(env, {call, currentToken, account, waitFinished
   if(!res.ok)throw Error('Stories: manifesto indisponível ('+res.status+')');
   const day=validateDay(await res.json(),date);
   if(!day)throw Error('Stories: sem artes para '+date);
+  // Dono, 02/12/2026: dias agendados pelo Claude no Meta Business Suite (com sticker de link, que a API não põe)
+  // ficam fora da API. A trava evita Story em dobro; a saúde do dia registra o caminho.
+  if(day.via==='business-suite'){
+    if(!(await env.STATE.get('stories:health:'+date)))await env.STATE.put('stories:health:'+date,JSON.stringify({status:'business-suite',at:new Date().toISOString()}));
+    return;
+  }
   const frameIds=day.frames.map(f=>f.id), total=frameIds.length;
   const done=JSON.parse(await env.STATE.get('stories:done:'+date)||'null');
   if(done?.count===total){

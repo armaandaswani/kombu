@@ -24,6 +24,15 @@ test('publishes exactly one Story per five-minute slot and does not repeat',asyn
  }
  assert.equal(JSON.parse(s.map.get('stories:done:'+date)).count,5);
 });
+test('skips a day scheduled in Business Suite without calling the API',async()=>{
+ const s=setup();
+ const saved=globalThis.fetch;
+ globalThis.fetch=async()=>new Response(JSON.stringify({days:[{date,via:'business-suite',frames}]}),{status:200});
+ await runStories(s.env,s.deps,new Date(date+'T11:00:00Z'));
+ globalThis.fetch=saved;
+ assert.equal(s.calls.length,0);
+ assert.equal(JSON.parse(s.map.get('stories:health:'+date)).status,'business-suite');
+});
 test('retries an unfinished earlier frame without sending a batch',async()=>{
  const s=setup();s.map.set('story:'+date+':frame-0',JSON.stringify({status:'published'}));
  await runStories(s.env,s.deps,new Date(date+'T11:10:00Z'));
