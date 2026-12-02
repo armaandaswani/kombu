@@ -22,7 +22,9 @@
     "Exceção autorizada em 27/10: posts para criadores podem convidar à parceria e explicar o cupom, sempre sujeito a aprovação. Condições atuais: 5% nos produtos para o público e comissão de 10% sobre produtos pagos após o desconto, sem frete.",
     "Os pedidos no site também têm kits de 4, 6, 12 e 20 garrafas de 500 ml; não apresentar 20 garrafas como mínimo de toda compra direta. Não publicar valores monetários.",
     "Fale em fruta de verdade, nunca em polpa. Revise toda frase pública com a skill Humanizer e leia em voz alta antes de renderizar.",
-    "Nunca fazer a marca parecer pequena: nada de 'poucos lugares', 'não está em todo lugar' ou frase que explique ausência (dono, 01/12/2026). E nada oferecido de graça que o dono não ofereceu."
+    "Nunca fazer a marca parecer pequena: nada de 'poucos lugares', 'não está em todo lugar' ou frase que explique ausência (dono, 01/12/2026). E nada oferecido de graça que o dono não ofereceu.",
+    "Gás (dono, 02/12/2026): \"A nossa kombucha é gaseificada naturalmente\" (o gás se forma na fermentação). Nunca \"ninguém põe gás\", \"ninguém adiciona gás\" nem \"o gás nasce sozinho\".",
+    "Comparativo (dono, 02/12/2026): comparar com fato verificável e fonte na arte (calorias da tabela; lista de ingredientes do rótulo do refrigerante de cola zero vendido no Brasil). Nunca dizer que o concorrente faz mal; os ingredientes falam por si. Sem nome de marca."
   ],
   "posts": [
     {
@@ -778,19 +780,33 @@
     {
       "id": "50-uma-lata-um-litro",
       "family": "amarelo",
-      "format": "imagem",
+      "format": "carrossel",
       "heroFlavor": "maracuja",
       "slides": [
         {
           "type": "art",
           "image": "feed-50-uma-lata-um-litro-1.jpg",
           "bg": "arte-1",
-          "title": "Uma lata de refrigerante de cola tem as calorias de 1 litro de Kombú.",
-          "body": "149 kcal: 1 lata de cola, 350 ml. 140 a 150 kcal: 2 garrafas de Kombú, 1 litro."
+          "title": "Leia os dois rótulos.",
+          "body": "Um refrigerante de cola zero e uma Kombú, lado a lado."
+        },
+        {
+          "type": "art",
+          "image": "feed-50-uma-lata-um-litro-2.jpg",
+          "bg": "arte-2",
+          "title": "Refrigerante de cola zero: o que diz o rótulo.",
+          "body": "Água gaseificada, extrato de noz de cola, corante caramelo IV, aroma natural, ciclamato de sódio, acessulfame de potássio e aspartame (edulcorantes), ácido fosfórico (acidulante), benzoato de sódio (conservador). O corante caramelo IV é feito com amônia e sulfito."
+        },
+        {
+          "type": "art",
+          "image": "feed-50-uma-lata-um-litro-3.jpg",
+          "bg": "arte-3",
+          "title": "E a Kombú.",
+          "body": "Chá fermentado por uma cultura viva, fruta de verdade, gaseificada naturalmente, sem conservantes, sem corantes ou aromatizantes artificiais. Uma bebida probiótica e 100% natural."
         }
       ],
-      "caption": "Uma lata de refrigerante de cola ou um litro de Kombú: as calorias são quase as mesmas 🥤\n\n#kombucha #manaus #kombuchaartesanal",
-      "source": "claude-propostas/2026-12-02-lote"
+      "caption": "Leia os dois rótulos.\n\nO refrigerante de cola zero leva corante caramelo IV, ácido fosfórico, três adoçantes e conservante. A Kombú é chá fermentado com fruta de verdade, gaseificada naturalmente, probiótica e 100% natural 🌿\n\n#kombucha #manaus #rotulolimpo",
+      "source": "claude-propostas/2026-12-02-gpt"
     },
     {
       "id": "40-cardapio-mesa-verde",
@@ -805,7 +821,7 @@
           "title": "Restaurante Mesa Verde apresenta Kombú. Doze sabores, em garrafas de 500 ml."
         }
       ],
-      "caption": "No almoço do Mesa Verde, a Kombú pode ficar no lugar do refrigerante. O gás dela ninguém adiciona: nasce na fermentação 🥗\n\n@mesa_verde_restaurante_vegano · Av. Mário Ypiranga, 54, Adrianópolis\nDomingo a sexta, das 11h às 14h30.\n\n#kombucha #manaus #kombuchaartesanal #adrianopolis",
+      "caption": "No almoço do Mesa Verde, a Kombú pode ficar no lugar do refrigerante. E ela é gaseificada naturalmente, na fermentação 🥗\n\n@mesa_verde_restaurante_vegano · Av. Mário Ypiranga, 54, Adrianópolis\nDomingo a sexta, das 11h às 14h30.\n\n#kombucha #manaus #kombuchaartesanal #adrianopolis",
       "collaborators": [
         "@mesa_verde_restaurante_vegano"
       ],
@@ -821,15 +837,15 @@
           "type": "art",
           "image": "feed-51-o-gas-nasce-sozinho-1.jpg",
           "bg": "arte-1",
-          "title": "Ninguém põe gás na Kombú.",
+          "title": "A Kombú é gaseificada naturalmente.",
           "body": ""
         },
         {
           "type": "art",
           "image": "feed-51-o-gas-nasce-sozinho-2.jpg",
           "bg": "arte-2",
-          "title": "Ele nasce sozinho, na fermentação.",
-          "body": "Uma cultura viva transforma o chá e, no caminho, produz o gás natural da bebida."
+          "title": "O gás se forma na fermentação.",
+          "body": "Uma cultura viva transforma o chá e, no caminho, forma o gás da bebida."
         },
         {
           "type": "art",
@@ -839,7 +855,7 @@
           "body": "Chá fermentado, feito em Manaus desde 2017."
         }
       ],
-      "caption": "Ninguém coloca gás na Kombú: ele aparece sozinho, durante a fermentação 🫧\n\n#kombucha #manaus #fermentacaonatural",
+      "caption": "A Kombú é gaseificada naturalmente: o gás se forma durante a fermentação 🫧\n\n#kombucha #manaus #fermentacaonatural",
       "source": "claude-propostas/2026-12-02-lote"
     },
     {

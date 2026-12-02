@@ -2186,43 +2186,37 @@
       "date": "2026-12-03",
       "frames": [
         {
-          "id": "fato-1203",
+          "id": "abre-1203",
           "type": "art",
-          "formato": "fato",
-          "title": "Ninguém põe gás na Kombú.",
-          "body": "Ele nasce na fermentação, o mesmo processo que dá o gás ao espumante.",
-          "flavor": "goiaba",
-          "cena": "19-como-servir-2",
-          "imageSource": "assets/stories-art/2026-12-03-fato-1203.jpg",
-          "image": "stories/2026-12-03/fato-1203.jpg",
-          "source": "claude-propostas/stories"
-        },
-        {
-          "id": "parceiro-1203",
-          "type": "art",
-          "formato": "parceiro",
-          "title": "Onde provar A Kombú está na Divina Terra, mercado de produtos naturais da Djalma Batista.",
-          "body": "Av. Djalma Batista, 935, São Geraldo.",
+          "formato": "abre",
+          "title": "O que é kombucha Chá fermentado por uma cultura viva.",
+          "body": "Levemente ácida, refrescante e gaseificada naturalmente.",
           "flavor": "hibisco-anis",
-          "partner": "@divinaterramanaus",
-          "cena": "09-hibisco-2",
-          "imageSource": "assets/stories-art/2026-12-03-parceiro-1203.jpg",
-          "image": "stories/2026-12-03/parceiro-1203.jpg",
-          "source": "claude-propostas/stories"
+          "imageSource": "assets/stories-art/2026-12-03-abre-1203.jpg",
+          "image": "stories/2026-12-03/abre-1203.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
         },
         {
-          "id": "enquete-1203",
+          "id": "ensina-1203",
           "type": "art",
-          "formato": "enquete",
-          "title": "Qual você provaria primeiro?",
-          "body": "O cardamomo vem do sul da Índia e é uma das especiarias mais caras do mundo.",
+          "formato": "ensina",
+          "title": "100% natural Fruta, chá e fermentação.",
+          "body": "Sem conservantes, corantes ou aromatizantes artificiais.",
+          "flavor": "maracuja",
+          "imageSource": "assets/stories-art/2026-12-03-ensina-1203.jpg",
+          "image": "stories/2026-12-03/ensina-1203.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1203",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Monte o seu kit de Kombú.",
+          "body": "Você escolhe os sabores no site. Entrega em Manaus.",
           "flavor": "frutas-vermelhas",
-          "flavor2": "rosas-cardamomo",
-          "cena2": "23-cardapio-2",
-          "cena": "05-frutas-vermelhas-1",
-          "imageSource": "assets/stories-art/2026-12-03-enquete-1203.jpg",
-          "image": "stories/2026-12-03/enquete-1203.jpg",
-          "source": "claude-propostas/stories"
+          "imageSource": "assets/stories-art/2026-12-03-kit-1203.jpg",
+          "image": "stories/2026-12-03/kit-1203.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
         }
       ]
     },
@@ -2230,40 +2224,37 @@
       "date": "2026-12-04",
       "frames": [
         {
-          "id": "cena-1204",
+          "id": "abre-1204",
           "type": "art",
-          "formato": "cena",
-          "title": "A Kombú não tem conservante.",
-          "body": "Por isso ela fica entre 0 e 5 °C, da produção ao seu copo.",
-          "flavor": "maca-canela",
-          "cena": "08-revenda-1",
-          "imageSource": "assets/stories-art/2026-12-04-cena-1204.jpg",
-          "image": "stories/2026-12-04/cena-1204.jpg",
-          "source": "claude-propostas/stories"
-        },
-        {
-          "id": "revista-1204",
-          "type": "art",
-          "formato": "revista",
-          "title": "A Kombú é feita em Manaus desde 2017, em pequenos lotes.",
-          "body": "Você encontra a Kombú em oito endereços de Manaus, todos no link da bio.",
+          "formato": "abre",
+          "title": "Kombucha não é suco Ela nasce do chá, não da fruta espremida.",
+          "body": "",
           "flavor": "maracuja",
-          "cena": "12-como-comprar-2",
-          "imageSource": "assets/stories-art/2026-12-04-revista-1204.jpg",
-          "image": "stories/2026-12-04/revista-1204.jpg",
-          "source": "claude-propostas/stories"
+          "imageSource": "assets/stories-art/2026-12-04-abre-1204.jpg",
+          "image": "stories/2026-12-04/abre-1204.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
         },
         {
-          "id": "pergunta-1204",
+          "id": "ensina-1204",
           "type": "art",
-          "formato": "pergunta",
-          "title": "Qual é o gosto da kombucha?",
-          "body": "Ela é levemente ácida e refrescante, e cada sabor puxa para a sua fruta ou flor.",
-          "flavor": "uva",
-          "cena": "extra-uva-1",
-          "imageSource": "assets/stories-art/2026-12-04-pergunta-1204.jpg",
-          "image": "stories/2026-12-04/pergunta-1204.jpg",
-          "source": "claude-propostas/stories"
+          "formato": "ensina",
+          "title": "Por copo de 200 ml Menos da metade das calorias do refrigerante de cola.",
+          "body": "Fonte: tabelas nutricionais da Kombú e do fabricante do refrigerante, por 200 ml.",
+          "flavor": "pera-alecrim",
+          "imageSource": "assets/stories-art/2026-12-04-ensina-1204.jpg",
+          "image": "stories/2026-12-04/ensina-1204.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1204",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Receba a Kombú em casa.",
+          "body": "Kits a partir de 5 garrafas de 500 ml, com entrega em Manaus.",
+          "flavor": "flor-fada-blueberry",
+          "imageSource": "assets/stories-art/2026-12-04-kit-1204.jpg",
+          "image": "stories/2026-12-04/kit-1204.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
         }
       ]
     },
@@ -2271,41 +2262,37 @@
       "date": "2026-12-05",
       "frames": [
         {
-          "id": "revista-1205",
+          "id": "abre-1205",
           "type": "art",
-          "formato": "revista",
-          "title": "A cultura viva da kombucha tem nome: SCOBY.",
-          "body": "É uma colônia de leveduras e bactérias que fermenta o chá e deixa a bebida ácida e refrescante.",
-          "flavor": "lavanda-limao",
-          "cena": "14-lavanda-limao-2",
-          "imageSource": "assets/stories-art/2026-12-05-revista-1205.jpg",
-          "image": "stories/2026-12-05/revista-1205.jpg",
-          "source": "claude-propostas/stories"
+          "formato": "foto",
+          "title": "Quando tomar Para qualquer hora do dia.",
+          "body": "Café da manhã, pós-treino, almoço ou noite.",
+          "flavor": "frutas-vermelhas",
+          "imageSource": "assets/stories-art/2026-12-05-abre-1205.jpg",
+          "image": "stories/2026-12-05/abre-1205.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
         },
         {
-          "id": "fato-1205",
+          "id": "ensina-1205",
           "type": "art",
-          "formato": "fato",
-          "title": "Um copo de Kombú tem cerca de 30 kcal.",
-          "body": "O mesmo copo de suco de laranja tem cerca de 70, e o de refrigerante de cola, 85.",
-          "flavor": "maca-canela",
-          "cena": "15-maca-canela-1",
-          "imageSource": "assets/stories-art/2026-12-05-fato-1205.jpg",
-          "image": "stories/2026-12-05/fato-1205.jpg",
-          "source": "claude-propostas/stories"
+          "formato": "ensina",
+          "title": "Ingrediente Cardamomo, uma das especiarias mais caras do mundo.",
+          "body": "Importado e nativo do sul da Índia, está na nossa Rosas & Cardamomo.",
+          "flavor": "rosas-cardamomo",
+          "imageSource": "assets/stories-art/2026-12-05-ensina-1205.jpg",
+          "image": "stories/2026-12-05/ensina-1205.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
         },
         {
-          "id": "parceiro-1205",
+          "id": "kit-1205",
           "type": "art",
-          "formato": "parceiro",
-          "title": "Onde provar A Kombú está na Gelateria Dolce Vita, em Nossa Senhora das Graças.",
-          "body": "Alameda Luís Mendes, 16.",
-          "flavor": "manga-jasmim",
-          "partner": "@ladolcevitagelataria",
-          "cena": "06-la-dolce-vita-1",
-          "imageSource": "assets/stories-art/2026-12-05-parceiro-1205.jpg",
-          "image": "stories/2026-12-05/parceiro-1205.jpg",
-          "source": "claude-propostas/stories"
+          "formato": "kit",
+          "title": "Para provar em casa Escolha os seus sabores.",
+          "body": "Monte o seu kit no site e receba em casa.",
+          "flavor": "uva",
+          "imageSource": "assets/stories-art/2026-12-05-kit-1205.jpg",
+          "image": "stories/2026-12-05/kit-1205.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
         }
       ]
     },
@@ -2313,41 +2300,77 @@
       "date": "2026-12-06",
       "frames": [
         {
-          "id": "cena-1206",
+          "id": "abre-1206",
           "type": "art",
-          "formato": "cena",
-          "title": "O anis-estrelado é o fruto de uma árvore do sul da China e do norte do Vietnã.",
-          "body": "Ele é um dos ingredientes do tempero chinês cinco especiarias e entra numa kombucha feita em Manaus.",
-          "flavor": "hibisco-anis",
-          "cena": "09-hibisco-1",
-          "imageSource": "assets/stories-art/2026-12-06-cena-1206.jpg",
-          "image": "stories/2026-12-06/cena-1206.jpg",
-          "source": "claude-propostas/stories"
-        },
-        {
-          "id": "lista-1206",
-          "type": "art",
-          "formato": "lista",
-          "title": "Como servir a Kombú",
-          "body": "Ela não tem conservante, então volta para a geladeira depois de aberta. Direto da geladeira, entre 0 e 5 °C Num copo transparente, para ver a cor Sem agitar a garrafa",
-          "flavor": "goiaba",
-          "cena": "19-como-servir-1",
-          "imageSource": "assets/stories-art/2026-12-06-lista-1206.jpg",
-          "image": "stories/2026-12-06/lista-1206.jpg",
-          "source": "claude-propostas/stories"
+          "formato": "abre",
+          "title": "Fermentação natural Uma bebida probiótica.",
+          "body": "Fermentada por uma cultura viva de bactérias e leveduras.",
+          "flavor": "lavanda-limao",
+          "imageSource": "assets/stories-art/2026-12-06-abre-1206.jpg",
+          "image": "stories/2026-12-06/abre-1206.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
         },
         {
           "id": "parceiro-1206",
           "type": "art",
-          "formato": "parceiro",
-          "title": "Onde provar A Kombú está na Salgados Veganos Manaus, no Dom Pedro.",
-          "body": "R. Pedro Álvares Cabral, 5. Segunda a quarta, das 9h às 16h30. Quinta a sábado, das 9h às 21h30.",
-          "flavor": "goiaba",
-          "partner": "@salgadosveganosmanaus",
-          "cena": "30-salgados-veganos-1",
+          "formato": "abre",
+          "title": "Onde provar Mesa Verde, no Adrianópolis.",
+          "body": "Av. Mário Ypiranga, 54. Domingo a sexta, 11h às 14h30.",
+          "flavor": "pera-alecrim",
+          "partner": "@mesa_verde_restaurante_vegano",
           "imageSource": "assets/stories-art/2026-12-06-parceiro-1206.jpg",
           "image": "stories/2026-12-06/parceiro-1206.jpg",
-          "source": "claude-propostas/stories"
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1206",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Sabores para a semana toda.",
+          "body": "Kits montados por você no site, a partir de 5 garrafas.",
+          "flavor": "hibisco-anis",
+          "imageSource": "assets/stories-art/2026-12-06-kit-1206.jpg",
+          "image": "stories/2026-12-06/kit-1206.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "frames": [
+        {
+          "id": "abre-1207",
+          "type": "art",
+          "formato": "abre",
+          "title": "Artesanal da Amazônia Feita em Manaus desde 2017.",
+          "body": "Em pequenos lotes.",
+          "flavor": "imunidade",
+          "imageSource": "assets/stories-art/2026-12-07-abre-1207.jpg",
+          "image": "stories/2026-12-07/abre-1207.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "parceiro-1207",
+          "type": "art",
+          "formato": "abre",
+          "title": "Onde provar Salgados Veganos Manaus, no Dom Pedro.",
+          "body": "R. Pedro Álvares Cabral, 5. Segunda a quarta, 9h às 16h30. Quinta a sábado, 9h às 21h30.",
+          "flavor": "goiaba",
+          "partner": "@salgadosveganosmanaus",
+          "imageSource": "assets/stories-art/2026-12-07-parceiro-1207.jpg",
+          "image": "stories/2026-12-07/parceiro-1207.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1207",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Do site para a sua geladeira.",
+          "body": "Escolha os sabores e receba em Manaus.",
+          "flavor": "lavanda-limao",
+          "imageSource": "assets/stories-art/2026-12-07-kit-1207.jpg",
+          "image": "stories/2026-12-07/kit-1207.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
         }
       ]
     }

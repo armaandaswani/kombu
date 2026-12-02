@@ -104,7 +104,7 @@ const PIN_XY = [330, 880];
 const BG_CAPA = '#DCEEE0', COR_CAPA = '#2E8B57';
 const laminas = [];
 
-// capa: a cidade, o rio, o roteiro inteiro com os 8 pontos; a linha grossa sai da 1ª parada pela direita
+// capa: a cidade, o rio e os 8 pontos, sem linhas (dono, 02/12/2026: os riscados da capa e do fim eram clutter)
 {
   const lons = PARC.map((p) => p.geo[0]), lats = PARC.map((p) => p.geo[1]);
   const lonC = (Math.min(...lons) + Math.max(...lons)) / 2, latC = (Math.min(...lats) + Math.max(...lats)) / 2;
@@ -114,7 +114,7 @@ const laminas = [];
   const pontos = pts.map(([x, y]) => `<div style="position:absolute;left:${x - 10}px;top:${y - 10}px;width:20px;height:20px;border-radius:50%;background:${VERMELHO};box-shadow:0 0 0 4px #fff"></div>`).join('');
   const saidaY = Math.round(Math.min(1180, Math.max(640, pts[0][1] + 40)));
   const saida = curva([pts[0], [(pts[0][0] + W) / 2, (pts[0][1] + saidaY) / 2 + 6], [W + 10, saidaY]]);
-  laminas.push({ bg: BG_CAPA, saidaY, html: `${mapaSvg(P, BG_CAPA, COR_CAPA, s)}${linhaSvg(reta(pts), 4)}${linhaSvg(saida)}${pontos}
+  laminas.push({ bg: BG_CAPA, saidaY, html: `${mapaSvg(P, BG_CAPA, COR_CAPA, s)}${pontos}
 <div style="position:absolute;left:84px;top:110px;font:800 100px/.98 'Plus Jakarta Sans';letter-spacing:-4px;color:${TINTA};max-width:900px">8 lugares em Manaus para provar kombucha.</div>
 <div style="position:absolute;left:88px;top:448px;font:400 italic 38px Radley,serif;color:${TINTA}">Um roteiro pelos bairros da cidade.</div>
 ${produto(garrafa('maracuja'), 420, 360, H - 110)}${credito}` });
@@ -148,7 +148,7 @@ ${produto(p.garrafa, 540, 860)}${credito}` });
   const fim = pts[pts.length - 1];
   const chegada = curva([[-10, entradaY], [180, entradaY - 40], [fim[0] - 120, fim[1] + 60], fim]);
   const pontos = pts.map(([x, y]) => `<div style="position:absolute;left:${x - 10}px;top:${y - 10}px;width:20px;height:20px;border-radius:50%;background:${VERMELHO};box-shadow:0 0 0 4px #fff"></div>`).join('');
-  laminas.push({ bg: BG_CAPA, html: `${mapaSvg(P, BG_CAPA, COR_CAPA, s)}${linhaSvg(reta(pts), 4)}${linhaSvg(chegada)}${pontos}
+  laminas.push({ bg: BG_CAPA, html: `${mapaSvg(P, BG_CAPA, COR_CAPA, s)}${pontos}
 <div style="position:absolute;left:84px;top:110px;font:800 96px/.98 'Plus Jakarta Sans';letter-spacing:-4px;color:${TINTA};max-width:900px">Qual dessas paradas fica no seu caminho?</div>
 <div style="position:absolute;left:88px;top:440px;font:400 italic 36px/1.4 Radley,serif;color:${TINTA};max-width:760px">A Kombú é feita em Manaus, em pequenos lotes, desde 2017.</div>${credito}` });
 }

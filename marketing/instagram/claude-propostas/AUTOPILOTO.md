@@ -15,7 +15,7 @@ O dono, depois de pedir isso "pelo menos 10 vezes":
 **Público de toda peça:** Manaus, renda alta, quem treina (corrida, yoga, pilates, academia, tênis, squash, beach tennis, padel).
 
 **Toda peça cumpre pelo menos um destes trabalhos. Se não cumpre nenhum, não sai.**
-1. **Explicar o que é.** Kombucha é chá fermentado por uma cultura viva. O gás nasce na fermentação, ninguém põe gás. É ácida e refrescante. Não é suco nem chá gelado. Use as palavras do dono: "muita gente acha que é suco", "muita gente acha que kombucha é uma marca".
+1. **Explicar o que é.** Kombucha é chá fermentado por uma cultura viva. A Kombú é gaseificada naturalmente: o gás se forma na fermentação (dono, 02/12/2026: nunca "ninguém põe gás"). É ácida e refrescante. Não é suco nem chá gelado. Use as palavras do dono: "muita gente acha que é suco", "muita gente acha que kombucha é uma marca".
 2. **Mostrar o ganho para quem treina, com número ou fato.**
    - Calorias: um copo de 200 ml de Kombú tem cerca de 30 kcal (tabelas de nov/2024; 14 a 18 kcal a cada 100 ml nos 8 sabores medidos). O mesmo copo de refrigerante de cola tem 85 kcal (tabela oficial da Coca-Cola Brasil, conferida em 01/12/2026). Mostre os dois números lado a lado, sem nome de marca.
    - Use número só nos sabores com tabela: Maracujá, Frutas Vermelhas, Hibisco & Anis Estrelado, Flor Fada Azul & Blueberry, Maçã & Canela, Pêra & Alecrim, Imunidade, Rosas & Cardamomo. Manga & Jasmim, Goiaba, Uva e Lavanda & Limão ficam sem número.
@@ -196,7 +196,7 @@ Pedido do dono: "um posicionamento que seja mais premium, e mais elegante, só q
 
 **Escreva assim** (SISTEMA EDITORIAL de 01/12/2026). Os exemplos antigos que vinham aqui foram recusados pelo dono e saíram.
 - "Muita gente em Manaus acha que kombucha é suco. É chá fermentado por uma cultura viva."
-- "Ninguém põe gás na Kombú. Ele nasce na fermentação, dentro da garrafa."
+- "A Kombú é gaseificada naturalmente, na fermentação."
 - "Um copo de Kombú: cerca de 30 kcal. O mesmo copo de refrigerante de cola: 85 kcal."
 - "A flor fada azul muda de cor com o ácido: é azul na água e fica roxa com limão. Na Kombú, ela encontra a acidez da fermentação e o blueberry." (fonte: UF/IFAS, EP573. Não atribua o roxo só à acidez, porque o blueberry também tinge.)
 - Fatos de ingrediente conferidos em 01/12: o cardamomo é nativo das florestas do sul da Índia (Ghats Ocidentais) e é citado como a terceira especiaria mais cara do mundo, depois do açafrão e da baunilha (Kew; Britannica). O chá de jasmim tradicional vem de Fuzhou, em Fujian, na China, onde a flor perfuma o chá há cerca de mil anos (governo de Fujian; FAO GIAHS). Antes de usar fato novo de ingrediente, pesquise e anote a fonte aqui.
@@ -250,6 +250,14 @@ Os comandos rodam em `marketing/instagram`. Wrangler com `CI=1` e `CLOUDFLARE_AC
 **Post de collab com parceiro** (dono, 30/11/2026): no `calendar.json`, o campo `collaborators` (lista de até 3 @) faz o Worker convidar o parceiro como coautor do post de feed ou carrossel (não vale para Stories). Se a Meta recusar, o Worker publica sem collab, mantém a marcação e avisa o dono pelo ntfy. Todo post de parceiro do lote leva o @ dele em `collaborators` (no `fila.json`; o `integrar.mjs` leva ao calendário). Post urgente leva `"frente": true` no `fila.json`: o `integrar.mjs` o põe o mais cedo possível sem repetir sabor principal em 6 posts seguidos, contando os já publicados.
 
 ### 6. Stories
+
+**STORIES (dono, 02/12/2026). Vale acima de tudo o que está nesta seção.**
+- Todo Story tem um objetivo claro, nesta ordem no dia: explicar o que é kombucha; mostrar um benefício permitido (probiótica, 100% natural, sem conservantes, cerca de 30 kcal por copo); dizer como e quando tomar (a qualquer hora do dia); despertar a vontade de provar; levar ao site para comprar (`kombukombucha.com.br/experimente`, página dos kits). Texto objetivo e literal, tom profissional e elegante, uma ideia por Story, sem margem para outra leitura.
+- A garrafa aparece sempre inteira. Nunca recorte em círculo, nunca zoom que corte a garrafa, nunca garrafa cortada pela borda. Os formatos `fato`, `pergunta`, `detalhe` e `enquete` do motor estão fora.
+- Pergunta só com enquete de verdade (sticker de votação). Enquete desenhada na arte, sem votar, não entra.
+- Link: o publicador (API) não põe sticker; por isso o kit sai com o endereço escrito numa pílula. Cada arte tem também a versão `-link.jpg`, com a faixa livre, para quando os Stories forem agendados no Meta Business Suite (perfil salvo kombukombucha.am) com sticker de link, como os da Orbital. Enquanto essa receita não estiver aqui, os Stories seguem pelo publicador.
+- Receita (02/12/2026, aprovada na autocrítica e no revisor independente): `claude-propostas/2026-12-02-stories/gerar-stories.mjs`. Acrescente os dias novos em `DIAS` seguindo o modelo (abre: foto real inteira ou cena do ChatGPT em `2026-12-02-gpt/imagens/`; ensina: uma ideia, garrafa inteira no palco, ou o comparativo de calorias; parceiro: só em dia em que ele abre; kit: fechamento que leva ao site, garrafa do meio em cor oposta ao fundo). Nenhuma frase se repete na semana; o texto da foto termina acima de y=1580 (o gerador mede e avisa). Depois: `node gerar-stories.mjs <dia>`, olhar a prancha, `node integrar.mjs <dia>`, `node render-stories.mjs --date=<dia>`, `prepare-publish` e deploy do Pages. O motor antigo `claude-propostas/stories/stories.mjs` está proibido.
+- Antes de qualquer Story ou post sair: autocrítica de diretor de criação sênior (skill `autocritica-criativa`).
 Pedido do dono (04/11): "não pode ficar repetindo a mesma coisa todo santo dia. Tem que dar uma variada."
 
 Os Stories são feitos pelo motor `claude-propostas/stories/stories.mjs`. Nunca use os modelos antigos de garrafa sobre fundo liso.

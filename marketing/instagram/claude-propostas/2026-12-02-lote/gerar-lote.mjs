@@ -81,8 +81,8 @@ ${produto('maracuja', 440, 700, 1040)}${produto('frutas-vermelhas', 440, 880, 10
   }
   const trilha = (i) => `<svg style="position:absolute;top:0;left:${-i * W}px" width="${3 * W}" height="${H}">${bolas}</svg>`;
   posts.push({ id: '51-o-gas-nasce-sozinho', bg: BG, slides: [
-    `${trilha(0)}${titulo('Ninguém põe gás na Kombú.', 112, 110, 820)}${produto('maracuja', 560, 780)}${marca()}`,
-    `${trilha(1)}${titulo('Ele nasce sozinho, na fermentação.', 104, 110, 900)}${frase('Uma cultura viva transforma o chá e, no caminho, produz o gás natural da bebida.', 360, 620)}${marca()}`,
+    `${trilha(0)}${titulo('A Kombú é gaseificada naturalmente.', 104, 110, 860)}${produto('maracuja', 560, 780)}${marca()}`,
+    `${trilha(1)}${titulo('O gás se forma na fermentação.', 104, 110, 900)}${frase('Uma cultura viva transforma o chá e, no caminho, forma o gás da bebida.', 360, 620)}${marca()}`,
     `${trilha(2)}${titulo('A mesma fermentação deixa a kombucha probiótica e levemente ácida.', 80, 110, 920)}${frase('Chá fermentado, feito em Manaus desde 2017.', 500, 640)}${produto('flor-fada-blueberry', 560, 800)}${marca()}`,
   ] });
 }
@@ -93,7 +93,11 @@ ${adesivo('Depois da aula', 84, 96)}${marca(true)}`] });
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
+// 50 agora sai de ../2026-12-02-gpt/gerar-50.mjs (comparativo com o refrigerante zero, dono 02/12/2026).
+// SO=51,52 node gerar-lote.mjs renderiza só esses posts.
+const so = (process.env.SO || '').split(',').filter(Boolean);
 for (const p of posts) {
+  if (p.id.startsWith('50-') || (so.length && !so.includes(p.id.split('-')[0]))) continue;
   const dir = path.join(base, p.id);
   await fs.mkdir(dir, { recursive: true });
   for (let i = 0; i < p.slides.length; i++) {

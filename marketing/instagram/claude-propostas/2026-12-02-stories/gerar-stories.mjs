@@ -1,0 +1,199 @@
+// Stories da Kombú, desenho novo (02/12/2026), depois do dono recusar o círculo que cortava a garrafa,
+// a enquete desenhada sem voto e os textos sem objetivo. Versão 3, depois da revisão independente
+// (diretor de criação sem contexto): texto das fotos ancorado acima de y=1580, pontuação encostada,
+// algarismos alinhados, garrafas apoiadas num palco com reflexo, garrafa do meio do kit em cor oposta
+// ao fundo, nenhum texto repetido na semana.
+// Três Stories por dia: abre (foto real ou do ChatGPT) → ensina ou parceiro → kit (leva ao site).
+// Cada arte sai em <id>.jpg (endereço escrito, para o publicador sem sticker) e <id>-link.jpg (faixa livre
+// para o sticker do Business Suite), com stickers.json (texto, link e altura do centro do sticker).
+// Uso: node gerar-stories.mjs [dia ...]   (sem dia, gera todos)
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const site = path.resolve(here, '../../../..');
+const ig = path.join(site, 'marketing/instagram');
+const motor = path.join(ig, 'claude-propostas/2026-11-03-direcao-criativa');
+const { chromium } = await import(pathToFileURL(path.join(site, 'scripts/browser/node_modules/playwright/index.mjs')));
+const url = (p) => pathToFileURL(p).href;
+const garrafa = (s) => url(path.join(ig, 'assets/bottles', s + '.webp'));
+const cena = (post, n) => url(path.join(motor, 'saida', post, `${n}-luz.png`));
+const gpt = (f) => url(path.join(here, '../2026-12-02-gpt/imagens', f));
+const W = 1080, H = 1920, TINTA = '#16352A', CREME = '#FBF6EC';
+const LIMITE = 1580; // nada de texto abaixo daqui (barra de resposta do Story)
+
+// Tom claro (fundo) e tom escuro (texto e fechamento) de cada sabor.
+const TOM = {
+  'maracuja': ['#F7E7BE', '#6B4A06'], 'frutas-vermelhas': ['#F3D9DC', '#6E1526'], 'hibisco-anis': ['#F6D8E2', '#7A1E40'],
+  'flor-fada-blueberry': ['#E4DDEE', '#33203F'], 'pera-alecrim': ['#E3EDCF', '#2F4313'], 'rosas-cardamomo': ['#F5DDE3', '#7A3346'],
+  'maca-canela': ['#F2E3D2', '#5C3613'], 'imunidade': ['#F8E2D0', '#7A3410'], 'goiaba': ['#F9DCDD', '#7E2530'],
+  'manga-jasmim': ['#F8EACB', '#6E4A0C'], 'lavanda-limao': ['#E6E3F1', '#3D3470'], 'uva': ['#E8DDEA', '#3E1C45'],
+};
+
+let fonts = (await fs.readFile(path.join(ig, 'fonts', 'Plus+Jakarta+Sans.css'), 'utf8')).replace(/https:\/\/fonts\.gstatic\.com\/[^)]+/g, (u) => url(path.join(ig, 'fonts', u.split('/').pop())));
+fonts += `@font-face{font-family:'Radley';font-style:italic;src:url(${url(path.join(motor, 'render/fonts/radley-italic.woff2'))}) format('woff2')}`;
+
+const CSS = `*{box-sizing:border-box;margin:0}html,body{width:${W}px;height:${H}px;overflow:hidden}
+body{position:relative;font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased;font-kerning:normal}
+.olho{font:700 29px/1 'Plus Jakarta Sans';letter-spacing:.2em;text-transform:uppercase}
+.tit{font:800 96px/1.02 'Plus Jakarta Sans';letter-spacing:-2.6px;word-spacing:.05em;text-wrap:balance;font-variant-numeric:lining-nums}
+.fra{font:400 italic 42px/1.34 Radley,serif;text-wrap:pretty}
+.dado{font:600 36px/1.4 'Plus Jakarta Sans';font-variant-numeric:lining-nums tabular-nums;text-wrap:pretty}
+.p{margin-left:-.06em}
+.url{display:inline-block;border:2.5px solid currentColor;border-radius:999px;padding:18px 40px;font:700 34px/1 'Plus Jakarta Sans';letter-spacing:.01em}`;
+
+// Pontuação encostada na letra (o vão antes do ponto denunciava modelo pronto).
+const tp = (s) => String(s).replace(/([^\s<>])([.,;:?])(?=\s|$)/g, '$1<span class="p">$2</span>');
+
+// Garrafa apoiada: sombra de contato e reflexo curto no palco.
+const produto = (sabor, h, cx, base, escuro = false) => {
+  const w = h / 3;
+  const sombra = `<div style="position:absolute;left:${cx - w * 0.8}px;top:${base - 22}px;width:${w * 1.6}px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,${escuro ? .55 : .28}),rgba(0,0,0,0))"></div>`;
+  const reflexo = `<img src="${garrafa(sabor)}" style="position:absolute;left:${cx - w / 2}px;top:${base - 2}px;height:${h}px;transform:scaleY(-1);opacity:${escuro ? .16 : .12};-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 18%)">`;
+  return reflexo + sombra + `<img src="${garrafa(sabor)}" style="position:absolute;left:${cx - w / 2}px;top:${base - h}px;height:${h}px">`;
+};
+// Palco: plano de apoio com horizonte suave, no tom do fundo.
+const palco = (cor, topo = 1560) => `<div style="position:absolute;left:0;right:0;top:${topo - 70}px;bottom:0;background:linear-gradient(to bottom,transparent,${cor} 70px)"></div>`;
+
+// --- modelos -----------------------------------------------------------------------------------------
+// abre / parceiro: foto 4:5 inteira; o bloco de texto é ancorado em y=1580 e a foto sobe até encostar nele
+// (o ajuste é medido no navegador, depois das fontes carregarem; ver ancorar()).
+function abre(f) {
+  const [claro, escuro] = TOM[f.sabor];
+  return `<div style="position:absolute;inset:0;background:${claro}"></div>
+<img data-foto data-desce="${f.desce || 0}" src="${cena(f.post, f.n)}" style="position:absolute;left:0;top:${f.desce || 0}px;width:${W}px;height:1350px;object-fit:cover;object-position:50% 0%">
+<div data-bloco style="position:absolute;left:84px;right:84px;top:1388px;color:${escuro}">
+ <div class="olho">${f.olho}</div>
+ <div class="tit" style="font-size:${f.tam || 78}px;margin-top:22px">${tp(f.titulo)}</div>
+ ${f.frase ? `<div class="fra" style="font-size:40px;margin-top:18px;max-width:900px">${tp(f.frase)}</div>` : ''}
+ ${f.dado ? `<div class="dado" style="margin-top:18px;max-width:900px">${tp(f.dado)}</div>` : ''}
+</div>`;
+}
+
+// foto: imagem vertical inteira do ChatGPT (garrafa oficial como referência), texto no céu.
+function foto(f) {
+  return `<img src="${gpt(f.imagem)}" style="position:absolute;inset:0;width:${W}px;height:${H}px;object-fit:cover">
+<div style="position:absolute;left:84px;right:84px;top:300px;color:${f.tinta || TINTA}">
+ <div class="olho">${f.olho}</div>
+ <div class="tit" style="font-size:${f.tam || 100}px;margin-top:28px">${tp(f.titulo)}</div>
+ ${f.frase ? `<div class="fra" style="margin-top:28px;max-width:${f.larguraFrase || 860}px">${tp(f.frase)}</div>` : ''}
+</div>`;
+}
+
+// ensina: fundo claro do sabor, título no alto, garrafa inteira grande no palco.
+function ensina(f) {
+  const [claro, escuro] = TOM[f.sabor];
+  if (f.comparar) return comparar(f);
+  return `<div style="position:absolute;inset:0;background:${claro}"></div>${palco('rgba(0,0,0,.045)')}
+<div style="position:absolute;left:84px;right:84px;top:290px;color:${escuro}">
+ <div class="olho">${f.olho}</div>
+ <div class="tit" style="font-size:${f.tam || 96}px;margin-top:30px">${tp(f.titulo)}</div>
+ ${f.frase ? `<div class="fra" style="margin-top:30px;max-width:860px">${tp(f.frase)}</div>` : ''}
+</div>
+${produto(f.sabor, f.h || 800, W / 2, 1600)}`;
+}
+
+// comparativo de calorias: barras na proporção real (30 e 85 kcal), fonte embaixo.
+function comparar(f) {
+  const [claro, escuro] = TOM[f.sabor];
+  const L = 912;
+  const barra = (top, rot, pre, kcal, forte) => `<div style="position:absolute;left:84px;top:${top}px;width:${L}px;color:${escuro};opacity:${forte ? 1 : .62}">
+  <div style="display:flex;justify-content:space-between;align-items:baseline">
+   <div style="font:700 38px/1 'Plus Jakarta Sans'">${rot}</div>
+   <div style="font:800 ${forte ? 120 : 96}px/1 'Plus Jakarta Sans';letter-spacing:-3px;font-variant-numeric:lining-nums">${pre ? `<span style="font-size:36px;letter-spacing:0;margin-right:12px;font-weight:700">${pre}</span>` : ''}${kcal}<span style="font-size:40px;letter-spacing:0;margin-left:10px">kcal</span></div></div>
+  <div style="margin-top:22px;height:26px;border-radius:13px;background:rgba(0,0,0,.07)"><div style="height:26px;border-radius:13px;width:${Math.round(L * kcal / 85)}px;background:${escuro};opacity:${forte ? 1 : .55}"></div></div></div>`;
+  return `<div style="position:absolute;inset:0;background:${claro}"></div>${palco('rgba(0,0,0,.045)')}
+<div style="position:absolute;left:84px;right:84px;top:290px;color:${escuro}"><div class="olho">${f.olho}</div>
+ <div class="tit" style="font-size:84px;margin-top:28px">${tp(f.titulo)}</div></div>
+${barra(640, 'Kombú', 'cerca de', 30, true)}${barra(850, 'Refrigerante de cola', '', 85, false)}
+${produto(f.sabor, 540, 250, 1600)}
+<div style="position:absolute;left:470px;top:1290px;width:526px;color:${escuro};font:500 24px/1.45 'Plus Jakarta Sans';opacity:.85">${f.fonte}</div>`;
+}
+
+// kit: fundo escuro do sabor, texto creme, faixa do sticker, três garrafas no palco (a do meio em cor oposta).
+function kit(f, comLink) {
+  const [, escuro] = TOM[f.sabor];
+  const [a, meio, b] = f.garrafas;
+  return `<div style="position:absolute;inset:0;background:${escuro}"></div>${palco('rgba(255,255,255,.06)')}
+<div style="position:absolute;left:84px;right:84px;top:290px;color:${CREME};text-align:center">
+ <div class="olho" style="opacity:.85">${f.olho}</div>
+ <div class="tit" style="font-size:100px;margin-top:30px">${tp(f.titulo)}</div>
+ <div class="fra" style="margin:30px auto 0;max-width:820px">${tp(f.frase)}</div>
+</div>
+${comLink ? '' : `<div style="position:absolute;left:0;right:0;top:${f.stickerY - 38}px;text-align:center;color:${CREME}"><span class="url">kombukombucha.com.br</span></div>`}
+${produto(a, 520, 300, 1590, true)}${produto(b, 520, 780, 1590, true)}${produto(meio, 590, 540, 1600, true)}`;
+}
+
+// --- os dias (nenhuma frase se repete na semana) ----------------------------------------------------
+const KIT = {olho: 'Para provar em casa', stickerY: 830, sticker: 'MONTAR MEU KIT', link: 'https://www.kombukombucha.com.br/experimente'};
+const DIAS = {
+  '2026-12-03': [
+    {id: 'abre-1203', tipo: 'abre', post: '09-hibisco', n: 2, sabor: 'hibisco-anis', olho: 'O que é kombucha', titulo: 'Chá fermentado por uma cultura viva.', frase: 'Levemente ácida, refrescante e gaseificada naturalmente.'},
+    {id: 'ensina-1203', tipo: 'ensina', sabor: 'maracuja', olho: '100% natural', titulo: 'Fruta, chá e fermentação.', frase: 'Sem conservantes, corantes ou aromatizantes artificiais.'},
+    {id: 'kit-1203', tipo: 'kit', sabor: 'frutas-vermelhas', ...KIT, titulo: 'Monte o seu kit de Kombú.', frase: 'Você escolhe os sabores no site. Entrega em Manaus.', garrafas: ['maracuja', 'pera-alecrim', 'manga-jasmim']},
+  ],
+  '2026-12-04': [
+    {id: 'abre-1204', tipo: 'abre', post: '12-como-comprar', n: 1, sabor: 'maracuja', olho: 'Kombucha não é suco', titulo: 'Ela nasce do chá, não da fruta espremida.'},
+    {id: 'ensina-1204', tipo: 'ensina', comparar: true, sabor: 'pera-alecrim', olho: 'Por copo de 200 ml', titulo: 'Menos da metade das calorias do refrigerante de cola.', fonte: 'Fonte: tabelas nutricionais da Kombú e do fabricante do refrigerante, por 200 ml.'},
+    {id: 'kit-1204', tipo: 'kit', sabor: 'flor-fada-blueberry', ...KIT, titulo: 'Receba a Kombú em casa.', frase: 'Kits a partir de 5 garrafas de 500 ml, com entrega em Manaus.', garrafas: ['imunidade', 'maracuja', 'hibisco-anis']},
+  ],
+  '2026-12-05': [
+    {id: 'abre-1205', tipo: 'foto', imagem: 'kombu-gpt-03-story-corrida-sem-cupula.png', sabor: 'frutas-vermelhas', tinta: '#2A2140', olho: 'Quando tomar', titulo: 'Para qualquer hora do dia.', frase: 'Café da manhã, pós-treino, almoço ou noite.', larguraFrase: 600},
+    {id: 'ensina-1205', tipo: 'ensina', sabor: 'rosas-cardamomo', olho: 'Ingrediente', titulo: 'Cardamomo, uma das especiarias mais caras do mundo.', tam: 86, frase: 'Importado e nativo do sul da Índia, está na nossa Rosas & Cardamomo.', h: 740},
+    {id: 'kit-1205', tipo: 'kit', sabor: 'uva', ...KIT, titulo: 'Escolha os seus sabores.', frase: 'Monte o seu kit no site e receba em casa.', garrafas: ['maracuja', 'rosas-cardamomo', 'pera-alecrim']},
+  ],
+  '2026-12-06': [
+    {id: 'abre-1206', tipo: 'abre', post: '14-lavanda-limao', n: 2, sabor: 'lavanda-limao', olho: 'Fermentação natural', titulo: 'Uma bebida probiótica.', frase: 'Fermentada por uma cultura viva de bactérias e leveduras.'},
+    {id: 'parceiro-1206', tipo: 'abre', post: '31-mesa-verde', n: 1, desce: 90, sabor: 'pera-alecrim', partner: '@mesa_verde_restaurante_vegano', olho: 'Onde provar', titulo: 'Mesa Verde, no Adrianópolis.', dado: 'Av. Mário Ypiranga, 54. Domingo a sexta, 11h às 14h30.'},
+    {id: 'kit-1206', tipo: 'kit', sabor: 'hibisco-anis', ...KIT, titulo: 'Sabores para a semana toda.', frase: 'Kits montados por você no site, a partir de 5 garrafas.', garrafas: ['goiaba', 'manga-jasmim', 'imunidade']},
+  ],
+  '2026-12-07': [
+    {id: 'abre-1207', tipo: 'abre', post: '11-imunidade', n: 2, sabor: 'imunidade', olho: 'Artesanal da Amazônia', titulo: 'Feita em Manaus desde 2017.', frase: 'Em pequenos lotes.'},
+    {id: 'parceiro-1207', tipo: 'abre', post: '30-salgados-veganos', n: 1, sabor: 'goiaba', partner: '@salgadosveganosmanaus', olho: 'Onde provar', titulo: 'Salgados Veganos Manaus, no Dom Pedro.', dado: 'R. Pedro Álvares Cabral, 5. Segunda a quarta, 9h às 16h30. Quinta a sábado, 9h às 21h30.'},
+    {id: 'kit-1207', tipo: 'kit', sabor: 'lavanda-limao', ...KIT, titulo: 'Do site para a sua geladeira.', frase: 'Escolha os sabores e receba em Manaus.', garrafas: ['manga-jasmim', 'maca-canela', 'goiaba']},
+  ],
+};
+
+const html = (f, comLink) => {
+  const corpo = f.tipo === 'foto' ? foto(f) : f.tipo === 'abre' ? abre(f) : f.tipo === 'ensina' ? ensina(f) : kit(f, comLink);
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${fonts}${CSS}</style></head><body>${corpo}</body></html>`;
+};
+
+// Ancora o bloco de texto da foto em y=LIMITE e sobe a foto para encostar na faixa (corta o alto da foto).
+const ancorar = (limite) => {
+  const bloco = document.querySelector('[data-bloco]'), foto = document.querySelector('[data-foto]');
+  if (!bloco || !foto) return null;
+  const h = bloco.getBoundingClientRect().height, topo = limite - h;
+  bloco.style.top = topo + 'px';
+  const desce = +foto.dataset.desce || 0, alt = Math.min(1350, topo - 40 - desce);
+  foto.style.height = alt + 'px';
+  return {topoTexto: Math.round(topo), corteEmbaixo: Math.round(1350 - alt)};
+};
+
+const pedidos = process.argv.slice(2);
+const browser = await chromium.launch({channel: 'chrome', headless: true});
+const page = await browser.newPage({viewport: {width: W, height: H}});
+for (const [dia, frames] of Object.entries(DIAS)) {
+  if (pedidos.length && !pedidos.includes(dia)) continue;
+  const out = path.join(here, 'saida', dia);
+  await fs.mkdir(out, {recursive: true});
+  const stickers = [];
+  for (const f of frames) {
+    for (const comLink of [false, true]) {
+      const arq = path.join(out, `${f.id}${comLink ? '-link' : ''}.html`);
+      await fs.writeFile(arq, html(f, comLink));
+      await page.goto(url(arq), {waitUntil: 'load'});
+      await page.evaluate(() => document.fonts.ready);
+      const m = await page.evaluate(ancorar, LIMITE);
+      if (m && !comLink) console.log(' ', f.id, 'texto a partir de y=' + m.topoTexto, 'corte embaixo', m.corteEmbaixo, 'px');
+      await page.screenshot({path: arq.replace(/\.html$/, '.jpg'), type: 'jpeg', quality: 92});
+      await fs.rm(arq);
+    }
+    if (f.tipo === 'kit') stickers.push({id: f.id, texto: f.sticker, link: f.link, centroY: +(f.stickerY / H).toFixed(3)});
+  }
+  await fs.writeFile(path.join(out, 'stickers.json'), JSON.stringify(stickers, null, 1) + '\n');
+  await fs.writeFile(path.join(out, 'textos.json'), JSON.stringify(frames.map(({id, tipo, olho, titulo, frase, dado, fonte, partner, sabor}) => ({id, tipo, olho, titulo, frase, dado, fonte, partner, sabor})), null, 1) + '\n');
+  console.log('ok', dia);
+}
+await browser.close();
