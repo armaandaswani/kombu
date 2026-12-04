@@ -2373,6 +2373,44 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "frames": [
+        {
+          "id": "abre-1208",
+          "type": "art",
+          "formato": "abre",
+          "title": "O que é kombucha O gás nasce na fermentação.",
+          "body": "Ele se forma enquanto a cultura viva fermenta o chá. Nenhum gás é adicionado.",
+          "flavor": "flor-fada-blueberry",
+          "imageSource": "assets/stories-art/2026-12-08-abre-1208.jpg",
+          "image": "stories/2026-12-08/abre-1208.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "ensina-1208",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Para quem treina Cerca de 30 kcal por copo de 200 ml.",
+          "body": "Valor das tabelas nutricionais da Kombú, nos oito sabores medidos.",
+          "flavor": "maracuja",
+          "imageSource": "assets/stories-art/2026-12-08-ensina-1208.jpg",
+          "image": "stories/2026-12-08/ensina-1208.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1208",
+          "type": "art",
+          "formato": "kit",
+          "title": "Onde comprar Misture sabores no mesmo kit.",
+          "body": "São 5 garrafas ou mais, com entrega em Manaus.",
+          "flavor": "pera-alecrim",
+          "imageSource": "assets/stories-art/2026-12-08-kit-1208.jpg",
+          "image": "stories/2026-12-08/kit-1208.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }

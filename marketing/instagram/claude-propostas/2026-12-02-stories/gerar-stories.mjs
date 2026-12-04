@@ -155,6 +155,11 @@ const DIAS = {
     {id: 'parceiro-1207', tipo: 'abre', post: '30-salgados-veganos', n: 1, sabor: 'goiaba', partner: '@salgadosveganosmanaus', olho: 'Onde provar', titulo: 'Salgados Veganos Manaus, no Dom Pedro.', dado: 'R. Pedro Álvares Cabral, 5. Segunda a quarta, 9h às 16h30. Quinta a sábado, 9h às 21h30.'},
     {id: 'kit-1207', tipo: 'kit', sabor: 'lavanda-limao', ...KIT, titulo: 'Do site para a sua geladeira.', frase: 'Escolha os sabores e receba em Manaus.', garrafas: ['manga-jasmim', 'maca-canela', 'goiaba']},
   ],
+  '2026-12-08': [
+    {id: 'abre-1208', tipo: 'abre', post: '07-flor-fada-azul', n: 1, sabor: 'flor-fada-blueberry', olho: 'O que é kombucha', titulo: 'O gás nasce na fermentação.', frase: 'Ele se forma enquanto a cultura viva fermenta o chá. Nenhum gás é adicionado.'},
+    {id: 'ensina-1208', tipo: 'ensina', sabor: 'maracuja', olho: 'Para quem treina', titulo: 'Cerca de 30 kcal por copo de 200 ml.', tam: 90, frase: 'Valor das tabelas nutricionais da Kombú, nos oito sabores medidos.', h: 760},
+    {id: 'kit-1208', tipo: 'kit', sabor: 'pera-alecrim', ...KIT, olho: 'Onde comprar', titulo: 'Misture sabores no mesmo kit.', frase: 'São 5 garrafas ou mais, com entrega em Manaus.', garrafas: ['maracuja', 'frutas-vermelhas', 'manga-jasmim']},
+  ],
 };
 
 const html = (f, comLink) => {
