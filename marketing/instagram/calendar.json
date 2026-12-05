@@ -954,52 +954,6 @@
       "source": "claude-propostas/2026-12-02-lote"
     },
     {
-      "id": "53-acha-que-e-suco",
-      "family": "rosa",
-      "format": "carrossel",
-      "heroFlavor": "goiaba",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-53-acha-que-e-suco-1.jpg",
-          "bg": "arte-1",
-          "title": "Muita gente acha que kombucha é suuuuuuuco."
-        },
-        {
-          "type": "art",
-          "image": "feed-53-acha-que-e-suco-2.jpg",
-          "bg": "arte-2",
-          "title": "Kombucha não é suco nem chá gelado."
-        },
-        {
-          "type": "art",
-          "image": "feed-53-acha-que-e-suco-3.jpg",
-          "bg": "arte-3",
-          "title": "Kombucha é chá fermentado por uma cultura viva.",
-          "body": "É ácida, refrescante e gaseificada naturalmente na fermentação."
-        }
-      ],
-      "caption": "Muita gente em Manaus acha que kombucha é suco.\nÉ chá fermentado por uma cultura viva, ácido e refrescante, com o gás que se forma na própria fermentação 🌿\n\n#kombucha #manaus #kombuchaartesanal",
-      "source": "claude-propostas/2026-12-02-lote-53"
-    },
-    {
-      "id": "55-quem-corre",
-      "family": "vermelho",
-      "format": "imagem",
-      "heroFlavor": "frutas-vermelhas",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-55-quem-corre-1.jpg",
-          "bg": "arte-1",
-          "title": "Um copo de Kombú tem cerca de 30 kcal.",
-          "body": "O mesmo copo de refrigerante de cola tem 85 kcal."
-        }
-      ],
-      "caption": "Depois da corrida no fim da tarde, um copo de 200 ml de Kombú tem cerca de 30 kcal.\nO mesmo copo de refrigerante de cola tem 85, e a Kombú não leva conservante nem corante artificial 🏃‍♀️\n\n#kombucha #manaus #corrida",
-      "source": "claude-propostas/2026-12-02-lote-53"
-    },
-    {
       "id": "54-sempre-gelada",
       "family": "roxo",
       "format": "carrossel",
@@ -1062,6 +1016,52 @@
         }
       ],
       "caption": "Professores de yoga, pilates e meditação de Manaus, a Kombú quer conhecer o seu trabalho.\nConte a sua ideia de parceria no formulário de kombukombucha.com.br/parcerias, com link na bio 🧘\n\n#kombucha #manaus #yogamanaus #pilatesmanaus",
+      "source": "claude-propostas/2026-12-02-lote-53"
+    },
+    {
+      "id": "55-quem-corre",
+      "family": "vermelho",
+      "format": "imagem",
+      "heroFlavor": "frutas-vermelhas",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-55-quem-corre-1.jpg",
+          "bg": "arte-1",
+          "title": "Um copo de Kombú tem cerca de 30 kcal.",
+          "body": "O mesmo copo de refrigerante de cola tem 85 kcal."
+        }
+      ],
+      "caption": "Depois da corrida no fim da tarde, um copo de 200 ml de Kombú tem cerca de 30 kcal.\nO mesmo copo de refrigerante de cola tem 85, e a Kombú não leva conservante nem corante artificial 🏃‍♀️\n\n#kombucha #manaus #corrida",
+      "source": "claude-propostas/2026-12-02-lote-53"
+    },
+    {
+      "id": "53-acha-que-e-suco",
+      "family": "rosa",
+      "format": "carrossel",
+      "heroFlavor": "goiaba",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-53-acha-que-e-suco-1.jpg",
+          "bg": "arte-1",
+          "title": "Muita gente acha que kombucha é suuuuuuuco."
+        },
+        {
+          "type": "art",
+          "image": "feed-53-acha-que-e-suco-2.jpg",
+          "bg": "arte-2",
+          "title": "Kombucha não é suco nem chá gelado."
+        },
+        {
+          "type": "art",
+          "image": "feed-53-acha-que-e-suco-3.jpg",
+          "bg": "arte-3",
+          "title": "Kombucha é chá fermentado por uma cultura viva.",
+          "body": "É ácida, refrescante e gaseificada naturalmente na fermentação."
+        }
+      ],
+      "caption": "Muita gente em Manaus acha que kombucha é suco.\nÉ chá fermentado por uma cultura viva, ácido e refrescante, com o gás que se forma na própria fermentação 🌿\n\n#kombucha #manaus #kombuchaartesanal",
       "source": "claude-propostas/2026-12-02-lote-53"
     },
     {
