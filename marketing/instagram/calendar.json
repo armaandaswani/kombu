@@ -597,6 +597,65 @@
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
+      "id": "59-voce-ja-conhece",
+      "family": "azul",
+      "format": "carrossel",
+      "heroFlavor": "anuncio-direto",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-59-voce-ja-conhece-1.jpg",
+          "bg": "arte-1",
+          "title": "Você já conhece a kombucha?",
+          "body": "Arraste para conhecer."
+        },
+        {
+          "type": "art",
+          "image": "feed-59-voce-ja-conhece-2.jpg",
+          "bg": "arte-2",
+          "title": "Kombucha é um refrigerante natural.",
+          "body": "Chá fermentado, gaseificado naturalmente."
+        },
+        {
+          "type": "art",
+          "image": "feed-59-voce-ja-conhece-3.jpg",
+          "bg": "arte-3",
+          "title": "Uma bebida probiótica natural.",
+          "body": "Fermentada por uma cultura viva."
+        },
+        {
+          "type": "art",
+          "image": "feed-59-voce-ja-conhece-4.jpg",
+          "bg": "arte-4",
+          "title": "Kombú, a única kombucha artesanal premium de Manaus.",
+          "body": "Produzida localmente, com frutas de verdade, sem conservantes e sem aditivos."
+        },
+        {
+          "type": "art",
+          "image": "feed-59-voce-ja-conhece-5.jpg",
+          "bg": "arte-5",
+          "title": "30 kcal por copo e baixo teor de açúcar.",
+          "body": ""
+        },
+        {
+          "type": "art",
+          "image": "feed-59-voce-ja-conhece-6.jpg",
+          "bg": "arte-6",
+          "title": "Para qualquer hora do dia.",
+          "body": "Pré-treino, pós-treino, almoço ou jantar."
+        },
+        {
+          "type": "art",
+          "image": "feed-59-voce-ja-conhece-7.jpg",
+          "bg": "arte-7",
+          "title": "Peça o seu kit.",
+          "body": "Escolha os sabores no site. Entrega em Manaus."
+        }
+      ],
+      "caption": "Você já conhece a kombucha? É um refrigerante natural, probiótico, feito de chá fermentado e com 30 kcal por copo.\n\nA Kombú é a única kombucha artesanal premium de Manaus, produzida localmente: frutas de verdade, sem conservantes, sem aditivos e com baixo teor de açúcar. Para qualquer hora do dia. Peça o seu kit pelo link da bio 🍹\n\n#kombucha #manaus #kombuchaartesanal",
+      "source": "claude-propostas/2026-12-02-anuncio"
+    },
+    {
       "id": "44-sabores-exoticos",
       "family": "roxo",
       "format": "carrossel",
@@ -893,6 +952,137 @@
       ],
       "caption": "Depois da aula, uma kombucha probiótica e gelada para fechar o dia 🧘‍♀️\n\n#kombucha #manaus #yogamanaus",
       "source": "claude-propostas/2026-12-02-lote"
+    },
+    {
+      "id": "53-acha-que-e-suco",
+      "family": "rosa",
+      "format": "carrossel",
+      "heroFlavor": "goiaba",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-53-acha-que-e-suco-1.jpg",
+          "bg": "arte-1",
+          "title": "Muita gente acha que kombucha é suuuuuuuco."
+        },
+        {
+          "type": "art",
+          "image": "feed-53-acha-que-e-suco-2.jpg",
+          "bg": "arte-2",
+          "title": "Kombucha não é suco nem chá gelado."
+        },
+        {
+          "type": "art",
+          "image": "feed-53-acha-que-e-suco-3.jpg",
+          "bg": "arte-3",
+          "title": "Kombucha é chá fermentado por uma cultura viva.",
+          "body": "É ácida, refrescante e gaseificada naturalmente na fermentação."
+        }
+      ],
+      "caption": "Muita gente em Manaus acha que kombucha é suco.\nÉ chá fermentado por uma cultura viva, ácido e refrescante, com o gás que se forma na própria fermentação 🌿\n\n#kombucha #manaus #kombuchaartesanal",
+      "source": "claude-propostas/2026-12-02-lote-53"
+    },
+    {
+      "id": "55-quem-corre",
+      "family": "vermelho",
+      "format": "imagem",
+      "heroFlavor": "frutas-vermelhas",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-55-quem-corre-1.jpg",
+          "bg": "arte-1",
+          "title": "Um copo de Kombú tem cerca de 30 kcal.",
+          "body": "O mesmo copo de refrigerante de cola tem 85 kcal."
+        }
+      ],
+      "caption": "Depois da corrida no fim da tarde, um copo de 200 ml de Kombú tem cerca de 30 kcal.\nO mesmo copo de refrigerante de cola tem 85, e a Kombú não leva conservante nem corante artificial 🏃‍♀️\n\n#kombucha #manaus #corrida",
+      "source": "claude-propostas/2026-12-02-lote-53"
+    },
+    {
+      "id": "54-sempre-gelada",
+      "family": "roxo",
+      "format": "carrossel",
+      "heroFlavor": "uva",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-54-sempre-gelada-1.jpg",
+          "bg": "arte-1",
+          "title": "A Kombú não tem conservante.",
+          "body": "Kombucha é chá fermentado por uma cultura viva. Sem conservante, a Kombú fica sempre refrigerada."
+        },
+        {
+          "type": "art",
+          "image": "feed-54-sempre-gelada-2.jpg",
+          "bg": "arte-2",
+          "title": "A Kombú também não leva corante nem aromatizante artificial.",
+          "body": "Ela é gaseificada naturalmente: o gás se forma na fermentação."
+        }
+      ],
+      "caption": "A Kombú é uma kombucha probiótica e não leva conservante, corante nem aromatizante artificial.\nEla vai da produção em Manaus até o seu copo entre 0 e 5 °C ❄️\n\n#kombucha #manaus #kombuchaartesanal",
+      "source": "claude-propostas/2026-12-02-lote-53"
+    },
+    {
+      "id": "56-alecrim",
+      "family": "verde",
+      "format": "imagem",
+      "heroFlavor": "pera-alecrim",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-56-alecrim-1.jpg",
+          "bg": "arte-1",
+          "title": "Alecrim do Mediterrâneo numa kombucha de Manaus.",
+          "body": "O nome vem do latim ros marinus, orvalho do mar. Na Kombú, ele entra num chá fermentado por uma cultura viva."
+        }
+      ],
+      "caption": "O alecrim é nativo do Mediterrâneo, e o nome em latim, ros marinus, quer dizer orvalho do mar.\nNa Kombú, ele entra numa kombucha probiótica feita em Manaus desde 2017 🌿\n\n#kombucha #manaus #alecrim",
+      "source": "claude-propostas/2026-12-02-lote-53"
+    },
+    {
+      "id": "58-parcerias-yoga",
+      "family": "lilas",
+      "format": "carrossel",
+      "heroFlavor": "lavanda-limao",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-58-parcerias-yoga-1.jpg",
+          "bg": "arte-1",
+          "title": "Você dá aula de yoga, pilates ou meditação em Manaus?",
+          "body": "A Kombú quer conhecer o seu trabalho. Conte a sua ideia em kombukombucha.com.br/parcerias."
+        },
+        {
+          "type": "art",
+          "image": "feed-58-parcerias-yoga-2.jpg",
+          "bg": "arte-2",
+          "title": "Como funciona a parceria com a Kombú.",
+          "body": "1 Você conta a sua ideia em kombukombucha.com.br/parcerias.\n2 Conversamos sobre o seu trabalho.\n3 Definimos o formato da parceria."
+        }
+      ],
+      "caption": "Professores de yoga, pilates e meditação de Manaus, a Kombú quer conhecer o seu trabalho.\nConte a sua ideia de parceria no formulário de kombukombucha.com.br/parcerias, com link na bio 🧘\n\n#kombucha #manaus #yogamanaus #pilatesmanaus",
+      "source": "claude-propostas/2026-12-02-lote-53"
+    },
+    {
+      "id": "57-casa-agridoce",
+      "family": "terracota",
+      "format": "imagem",
+      "heroFlavor": "maca-canela",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-57-casa-agridoce-1.jpg",
+          "bg": "arte-1",
+          "title": "Casa Agridoce",
+          "body": "@casaagridoceam\nR. Selma Acioly, 296\nUm café em Adrianópolis onde você prova a Kombú."
+        }
+      ],
+      "caption": "Na Casa Agridoce, em Adrianópolis, a pausa do café pode ser com uma kombucha probiótica e gelada ☕\n\n@casaagridoceam · R. Selma Acioly, 296, Adrianópolis\n\n#kombucha #manaus #adrianopolis",
+      "collaborators": [
+        "@casaagridoceam"
+      ],
+      "source": "claude-propostas/2026-12-02-lote-53"
     }
   ]
 }
