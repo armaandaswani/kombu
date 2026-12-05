@@ -81,14 +81,40 @@ const backup = path.join(here, `../calendar-antes-${new Date().toISOString().sli
 await fs.writeFile(backup, original);
 for (const p of novos) for (let n = 1; n <= p.slides.length; n++)
   await fs.copyFile(path.join(here, '../saida', p.id, n + '.jpg'), path.join(ig, 'assets/partners', p.slides[n - 1].image));
-// `frente: true` na fila (ex.: posts de collab de 30/11/2026) passa o post o mais cedo possível na frente
-// dos outros ainda não publicados, sem quebrar a regra de sabor (nenhum sabor principal repetido em 6 posts
-// seguidos, contando os já publicados) nem a de formato (nunca 4 seguidos iguais). A cada vaga entra o primeiro
-// da prioridade que cabe; se nenhum cabe, o primeiro que respeita ao menos o sabor.
+// Ordem (05/12/2026): o que já está no calendário e ainda não saiu mantém a ordem, porque ela pode ter sido
+// decidida à mão (o 59 na frente em 06/12; a cauda de 15 a 21/12 espaçando temas). Antes, cada rodada
+// reembaralhava todos os pendentes. Os que vêm desta fila entram com a versão nova (arte e legenda), no mesmo lugar.
+// Só os posts novos no calendário passam pelas regras: sabor principal sem repetir em 6 posts seguidos (contando
+// os já publicados), nunca 4 seguidos no mesmo formato, cor (família) diferente da vizinha.
+// `frente: true` na fila (ex.: posts de collab de 30/11/2026) entra o mais cedo possível entre os pendentes;
+// se não cabe em lugar nenhum, o mais cedo que respeita ao menos o sabor. Os outros novos vão para o fim, a cada
+// vaga o primeiro da prioridade que cabe; se nenhum cabe, o primeiro que respeita ao menos o sabor.
 const publicadosCal = ficam.filter(jaFoi);
-const prioridade = [...novos.filter(p => p.frente), ...ficam.filter(p => !jaFoi(p)), ...novos.filter(p => !p.frente)];
+const daFila = Object.fromEntries(novos.map(p => [p.id, p]));
+const sequencia = cal.posts.filter(p => !jaFoi(p) && (daFila[p.id] || ficam.includes(p))).map(p => daFila[p.id] || p);
+const jaNaFila = new Set(sequencia.map(p => p.id));
+const urgentes = novos.filter(p => p.frente && !jaNaFila.has(p.id));
+const prioridade = novos.filter(p => !p.frente && !jaNaFila.has(p.id));
 for (const p of novos) delete p.frente;
-const sequencia = [];
+// A posição j da sequência completa (publicados + pendentes) respeita sabor e, fora do modo só-sabor, formato e cor?
+const regrasEm = (s, j, soSabor) =>
+  !(s[j].heroFlavor && s.slice(Math.max(0, j - 5), j).some(q => q.heroFlavor === s[j].heroFlavor)) &&
+  (soSabor || !(j >= 3 && s.slice(j - 3, j).every(q => q.format === s[j].format)) && !(j > 0 && s[j - 1].family === s[j].family));
+for (const p of urgentes) {
+  const vaga = soSabor => {
+    for (let i = 0; i <= sequencia.length; i++) {
+      const s = [...publicadosCal, ...sequencia.slice(0, i), p, ...sequencia.slice(i)];
+      const de = publicadosCal.length + i;
+      let ok = true;
+      for (let j = de; j <= Math.min(s.length - 1, de + 5) && ok; j++) ok = regrasEm(s, j, soSabor);
+      if (ok) return i;
+    }
+    return -1;
+  };
+  let i = vaga(false);
+  if (i < 0) i = vaga(true);
+  sequencia.splice(i < 0 ? sequencia.length : i, 0, p);
+}
 while (prioridade.length) {
   const feitos = [...publicadosCal, ...sequencia];
   const janela = feitos.slice(-5).map(p => p.heroFlavor);

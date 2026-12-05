@@ -207,3 +207,9 @@ O dono quer sticker de link nos Stories da Kombú, como já é feito na Orbital.
 - **Stories:** 04/12 sem a frase "só está onde há geladeira para ela"; 06/12 com a Salgados Veganos no lugar da Anntipastti, porque a cena 32 tinha a garrafa de Lavanda & Limão. O `stories.mjs` agora tira da biblioteca toda cena da Anntipastti que não seja de Manga & Jasmim. A rotina das 06:30 não deve voltar a esses textos nem avisar divergência por causa disso.
 - **Regras gravadas no `calendar.json`:** probiótico e bem-estar da kombucha em geral liberados no orgânico; nunca "pergunte quais sabores..."; nunca "a fermentação consome a maior parte do açúcar"; nunca fazer a marca parecer pequena; nada oferecido de graça.
 
+## Ordem da fila fixa e fim da fila espaçado (05/12/2026, Claude)
+
+- `claude-propostas/2026-11-03-direcao-criativa/render/integrar.mjs`: os posts que já estão no `calendar.json` e não saíram mantêm a ordem. Só os posts novos passam pela regra de sabor, formato e cor: os com `frente: true` entram o mais cedo possível, os outros vão para o fim. Antes, cada rodada reembaralhava todos os pendentes. Na próxima, o 44, o 38, o 33 e o 39 iriam para o fim, e o 59 só ficaria na frente por acaso. O motor foi testado numa cópia em três casos: hoje, depois do 59 e com um lote fictício.
+- Fim da fila, de 15 a 21/12: 52, 54, 56, 58, 55, 53, 57 (antes 52, 53, 55, 54, 56, 58, 57). O 53 abria a legenda quase igual à do 39, e o 54 e o 55 repetiam "sem conservante nem corante" em dias seguidos. Worker aec65b46.
+- A rotina das 06:30 não deve voltar à ordem antiga nem avisar divergência por causa disso.
+

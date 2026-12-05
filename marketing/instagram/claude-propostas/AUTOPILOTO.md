@@ -249,6 +249,8 @@ Os comandos rodam em `marketing/instagram`. Wrangler com `CI=1` e `CLOUDFLARE_AC
 
 **Post de collab com parceiro** (dono, 30/11/2026): no `calendar.json`, o campo `collaborators` (lista de até 3 @) faz o Worker convidar o parceiro como coautor do post de feed ou carrossel (não vale para Stories). Se a Meta recusar, o Worker publica sem collab, mantém a marcação e avisa o dono pelo ntfy. Todo post de parceiro do lote leva o @ dele em `collaborators` (no `fila.json`; o `integrar.mjs` leva ao calendário). Post urgente leva `"frente": true` no `fila.json`: o `integrar.mjs` o põe o mais cedo possível sem repetir sabor principal em 6 posts seguidos, contando os já publicados.
 
+**Ordem da fila (05/12/2026):** os posts que já estão no `calendar.json` e não saíram mantêm a ordem em que estão; o `integrar.mjs` só encaixa os posts novos (os com `frente` o mais cedo possível, os outros no fim). Para mudar a ordem, edite o `calendar.json` à mão, confira sabor, formato e cor vizinhos, e publique o Worker.
+
 **Fato do dono (02/12/2026):** "A Kombú é a única kombucha artesanal premium de Manaus. Produzida localmente." Esta frase pode ser usada; "a única" continua fora em qualquer outra construção.
 
 ### 6. Stories
