@@ -89,7 +89,7 @@ Fica em `claude-propostas/2026-11-03-direcao-criativa/render/`:
 | `cenas.json`, `../cenas/` | As cenas geradas. |
 | `render.mjs`, `luz.mjs` | Garrafa oficial na cena, luz integrada, texto e logo (`BRIEF-AGENTES.md`, passos 1 a 9). |
 | `legendas.mjs` / `legendas.json` | As legendas por post. Para posts novos, escreva direto no `legendas.json`. |
-| `integrar.mjs` | Copia os JPGs para `assets/partners/feed-<post>-<n>.jpg`, escreve as entradas `art` no `calendar.json` e roda a revisão do `render.mjs`. Se a revisão falhar, desfaz. Use `PUBLICADOS=<ids>` com a lista do `estado.mjs`. |
+| `integrar.mjs` | Copia os JPGs para `assets/partners/feed-<post>-<n>.jpg`, escreve as entradas `art` no `calendar.json` e roda a revisão do `render.mjs`. Se a revisão falhar, desfaz. Use `PUBLICADOS=<ids>` com a lista do `estado.mjs`. A cada rodada, ele copia de novo `saida/` e `pos/` de todo post pendente. Arte regerada direto em `assets/partners` (ex.: `POST=1`) também vai para `saida/<post>/<n>.jpg`, e texto mudado vai para `pos/<post>.json`. Senão, a versão velha volta (05/12/2026: o 38 e o 39 voltariam com "Pergunte quais sabores..."). |
 
 ## Rodada diária
 
