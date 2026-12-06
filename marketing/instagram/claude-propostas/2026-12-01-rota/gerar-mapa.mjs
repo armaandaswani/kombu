@@ -71,9 +71,18 @@ function curva(pts) {
 const PIN = 'M0 0 C-7 -16 -24 -27 -24 -45 A24 24 0 1 1 24 -45 C24 -27 7 -16 0 0Z';
 const pinSvg = ([x, y], tam = 1) => `<svg style="position:absolute;left:${x - 30 * tam}px;top:${y - 78 * tam}px" width="${60 * tam}" height="${80 * tam}" viewBox="-30 -76 60 80"><path d="${PIN}" fill="${VERMELHO}" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-45" r="9" fill="#fff"/></svg>`;
 const etiqueta = ([x, y], nome, lado = 'cima') => `<div style="position:absolute;${lado === 'cima' ? `left:${x}px;transform:translateX(-50%);top:${y - 156}px` : lado === 'dir' ? `left:${x + 34}px;top:${y - 96}px` : `right:${W - x + 34}px;top:${y - 96}px`};background:#fff;color:${TINTA};border:3px solid ${TINTA};border-radius:999px;padding:10px 22px;font:800 28px 'Plus Jakarta Sans';white-space:nowrap">${nome}</div>`;
+// Garrafa gerada no ChatGPT a partir da foto real (dono, 05/12/2026: "usa o chat gpt para gerar a imagem, pelo browser, é a melhor rota"),
+// recortada por ../2026-12-05-fotos-reais/matte.py (modo roxo). O render de Flor Fada Azul & Blueberry tem o rótulo antigo.
+// Na fila final ela vai 9 px à esquerda: os renders ficam ~6 px à esquerda do x nominal, e assim os vãos ficam iguais (revisor, 06/12/2026).
+// Medidas do recorte: garrafa de 1332 px (tampa à base), centro em x=274.5, base em y=1357, recorte de 553 × 1395 px.
+// O ChatGPT fez a garrafa 7% mais larga que a real (largura do rótulo ÷ altura: 0,360 contra 0,334 na foto de 05/12): sx = 0,93.
+const GPT = { 'flor-fada-blueberry': { src: url(path.join(here, '../2026-12-05-fotos-reais/imagens/blueberry-gpt-recorte.png')), alt: 1332, cx: 274.5, base: 1357, w: 553, h: 1395, sx: 0.93 } };
 const produto = (g, h, x, baseY = H - 120) => {
   const w = h * 0.36;
-  return `<div style="position:absolute;left:${x - w * 0.8}px;top:${baseY - 24}px;width:${w * 1.6}px;height:48px;border-radius:50%;background:radial-gradient(closest-side,rgba(22,53,42,.30),rgba(22,53,42,0))"></div><img src="${garrafa(g)}" style="position:absolute;left:${x - w / 2}px;top:${baseY - h}px;height:${h}px">`;
+  const sombra = `<div style="position:absolute;left:${x - w * 0.8}px;top:${baseY - 24}px;width:${w * 1.6}px;height:48px;border-radius:50%;background:radial-gradient(closest-side,rgba(22,53,42,.30),rgba(22,53,42,0))"></div>`;
+  const k = GPT[g];
+  if (k) { const e = h / k.alt; return `${sombra}<img src="${k.src}" style="position:absolute;left:${x - k.cx * e * k.sx}px;top:${baseY - k.base * e}px;width:${k.w * e * k.sx}px;height:${k.h * e}px">`; }
+  return `${sombra}<img src="${garrafa(g)}" style="position:absolute;left:${x - w / 2}px;top:${baseY - h}px;height:${h}px">`;
 };
 const tinta = (hex, k, cor = TINTA) => { // terra: o fundo misturado com a cor do sabor (sem cinza)
   const a = parseInt(hex.slice(1), 16), b = parseInt(cor.slice(1), 16);
@@ -141,7 +150,7 @@ ${produto(p.garrafa, 560, 860)}` });
   laminas.push({ bg: BG_FIM, html: `${mapaSvg(P, tinta(BG_FIM, 0.22, '#2E8B57'))}${linhaSvg(d)}${pinSvg(mn)}${etiqueta(mn, 'De volta a Manaus')}
 <div style="position:absolute;left:84px;top:110px;font:800 104px/.98 'Plus Jakarta Sans';letter-spacing:-4px;color:${TINTA};max-width:900px">Qual você provaria primeiro?</div>
 <div style="position:absolute;left:88px;top:360px;max-width:640px;font:400 italic 38px/1.35 Radley,serif;color:${TINTA}">Todos viram kombucha aqui em Manaus, com frutas daqui. Conte nos comentários.</div>
-${['hibisco-anis', 'rosas-cardamomo', 'flor-fada-blueberry', 'manga-jasmim'].map((g, k) => produto(g, 330, 640 + k * 118, H - 120)).join('')}` });
+${['hibisco-anis', 'rosas-cardamomo', 'flor-fada-blueberry', 'manga-jasmim'].map((g, k) => produto(g, 330, 640 + k * 118 - (GPT[g] ? 9 : 0), H - 120)).join('')}` });
 }
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
