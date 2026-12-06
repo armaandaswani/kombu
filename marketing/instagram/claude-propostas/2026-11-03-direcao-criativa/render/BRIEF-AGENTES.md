@@ -6,7 +6,7 @@ Exemplos aprovados pelo dono:
 - `../saida/18-feita-em-manaus/1.jpg`: garrafa no parapeito, com espaço até o copo. O dono respondeu "Agora simmmmm".
 
 ## Regras do dono (obrigatórias)
-1. **Toda arte com cena tem a garrafa oficial** (`/Users/armaandaswani/Desktop/Kombucha/Kombu New Site/assets/bottles/<slug>.webp`), do sabor indicado em `fila.json` para aquele slide.
+1. **Toda arte com cena tem a garrafa oficial** (`/Users/armaandaswani/Desktop/Kombucha/Kombu New Site/assets/bottles/<slug>.webp`), do sabor indicado em `fila.json` para aquele slide. Exceção (dono, 05/12/2026: "usa o chat gpt para gerar a imagem, pelo browser, é a melhor rota"): quando a garrafa oficial está errada, use a garrafa gerada no ChatGPT a partir da foto real do sabor, com o rótulo conferido palavra por palavra. Uva já tem: `../../2026-12-05-fotos-reais/imagens/uva-gpt-recorte.png` (recorte por `../../2026-12-05-fotos-reais/matte.py`). O render de Uva tem o líquido roxo, e o de Flor Fada Azul & Blueberry tem o rótulo antigo ("FLOR FADA AZUL & MIRTILO"); o rótulo de 2026 é azul-claro, "BLUEBERRY & FLOR FADA AZUL". Não use esses dois renders em arte nova.
 2. **A garrafa parece fotografada na cena:**
    - apoiada numa superfície real (mesa, bancada, prateleira, parapeito, peitoril);
    - em escala certa com o copo: garrafa de 500 ml, mais ou menos 1,2 a 1,4 vez a altura de um copo alto na mesma profundidade, e menor se estiver mais ao fundo;
@@ -21,7 +21,7 @@ Exemplos aprovados pelo dono:
    Pode ficar parcialmente atrás do copo se for natural (veja `occluders`).
 4. **A garrafa fica sempre em pé. Nunca deitada** (o dono, 03/11: "eu não quero ela deitada nunca"). Nada de `rotate`. Por isso, nada de cena vista de cima (flat lay): toda cena com garrafa é de frente ou em três quartos, com câmera entre a altura da mesa e um pouco acima, e uma superfície onde a garrafa fica de pé.
 5. **Rótulo intocável.** O `luz.mjs` restaura o rótulo oficial. Confira as letras do resultado contra o arquivo oficial. Se o encaixe falhar, ajuste e refaça.
-6. **O copo mostra a mesma bebida da garrafa** (dono, 30/11/2026, com foto real). Lavanda & Limão é dourada (nunca lilás), Pêra & Alecrim é amarelo-clara (nunca verde), Flor Fada Azul & Blueberry é roxo-escura (nunca azul), Goiaba é salmão, Rosas & Cardamomo é pêssego, Manga & Jasmim é laranja-amarelada, Hibisco & Anis é vermelho-magenta. Lista completa no vault, `03 Produto/Sabores.md`, seção Cor da bebida.
+6. **O copo mostra a mesma bebida da garrafa** (dono, 30/11/2026, com foto real). Lavanda & Limão é dourada (nunca lilás), Pêra & Alecrim é amarelo-clara (nunca verde), Flor Fada Azul & Blueberry é roxo-escura (nunca azul), Goiaba é salmão, Rosas & Cardamomo é pêssego, Manga & Jasmim é laranja-amarelada, Hibisco & Anis é vermelho-magenta. Lista completa no vault, `03 Produto/Sabores.md`, seção Cor da bebida. Fotos reais de 05/12/2026: Uva é rosado-avermelhada, coral, bem mais clara que Hibisco e Blueberry (nunca roxa); Maçã & Canela é dourada, com cubos de maçã no fundo; Maracujá é laranja opaca, com as sementes no fundo; Pêra & Alecrim tem pedaços de pera. Ao gerar cena no ChatGPT, mande também a foto real do sabor (`marketing/instagram/assets/fotos-reais/2026-12-05/<slug>.jpg`). Essas fotos têm luz quente de árvore de Natal: Hibisco e Blueberry parecem mais claros nelas, e para esses dois vale a cor acima.
 7. **Nada é publicado.** Não mexa em `calendar.json`, `fila.json`, `render.mjs`, `luz.mjs`, nem em posts fora do seu grupo.
 
 ## Onde ficam suas posições
