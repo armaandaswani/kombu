@@ -160,6 +160,11 @@ const DIAS = {
     {id: 'ensina-1208', tipo: 'ensina', sabor: 'maracuja', olho: 'Para quem treina', titulo: 'Cerca de 30 kcal por copo de 200 ml.', tam: 90, frase: 'Valor das tabelas nutricionais da Kombú, nos oito sabores medidos.', h: 760},
     {id: 'kit-1208', tipo: 'kit', sabor: 'pera-alecrim', ...KIT, olho: 'Onde comprar', titulo: 'Misture sabores no mesmo kit.', frase: 'São 5 garrafas ou mais, com entrega em Manaus.', garrafas: ['maracuja', 'frutas-vermelhas', 'manga-jasmim']},
   ],
+  '2026-12-09': [
+    {id: 'abre-1209', tipo: 'abre', post: '05-frutas-vermelhas', n: 1, sabor: 'frutas-vermelhas', olho: 'Muita gente acha que é marca', titulo: 'Kombucha é o nome da bebida.', frase: 'É um chá fermentado. A Kombú é a kombucha que fazemos em Manaus.'},
+    {id: 'ensina-1209', tipo: 'ensina', sabor: 'manga-jasmim', olho: 'Ingrediente', titulo: 'O jasmim perfuma o chá há cerca de mil anos.', tam: 86, frase: 'A tradição vem de Fuzhou, na China. A flor também está na nossa Manga & Jasmim.', h: 740},
+    {id: 'kit-1209', tipo: 'kit', sabor: 'maca-canela', ...KIT, titulo: 'Um kit com os seus sabores.', frase: 'Peça no site, a partir de 5 garrafas, com entrega em Manaus.', garrafas: ['hibisco-anis', 'flor-fada-blueberry', 'pera-alecrim']},
+  ],
 };
 
 const html = (f, comLink) => {

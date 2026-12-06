@@ -2411,6 +2411,44 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "frames": [
+        {
+          "id": "abre-1209",
+          "type": "art",
+          "formato": "abre",
+          "title": "Muita gente acha que é marca Kombucha é o nome da bebida.",
+          "body": "É um chá fermentado. A Kombú é a kombucha que fazemos em Manaus.",
+          "flavor": "frutas-vermelhas",
+          "imageSource": "assets/stories-art/2026-12-09-abre-1209.jpg",
+          "image": "stories/2026-12-09/abre-1209.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "ensina-1209",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Ingrediente O jasmim perfuma o chá há cerca de mil anos.",
+          "body": "A tradição vem de Fuzhou, na China. A flor também está na nossa Manga & Jasmim.",
+          "flavor": "manga-jasmim",
+          "imageSource": "assets/stories-art/2026-12-09-ensina-1209.jpg",
+          "image": "stories/2026-12-09/ensina-1209.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1209",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Um kit com os seus sabores.",
+          "body": "Peça no site, a partir de 5 garrafas, com entrega em Manaus.",
+          "flavor": "maca-canela",
+          "imageSource": "assets/stories-art/2026-12-09-kit-1209.jpg",
+          "image": "stories/2026-12-09/kit-1209.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }
