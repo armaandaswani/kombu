@@ -1,0 +1,26 @@
+[
+ {
+  "id": "abre-1210",
+  "tipo": "abre",
+  "olho": "Por que está sempre gelada",
+  "titulo": "A Kombú não tem conservante.",
+  "dado": "É chá fermentado por uma cultura viva. Por isso fica entre 0 e 5 °C, da produção ao seu copo.",
+  "sabor": "goiaba"
+ },
+ {
+  "id": "ensina-1210",
+  "tipo": "ensina",
+  "olho": "Muita gente acha que é suco",
+  "titulo": "O suco de laranja tem mais que o dobro das calorias da Kombú.",
+  "fonte": "Fonte: tabelas nutricionais da Kombú e Tabela TACO, por copo de 200 ml.",
+  "sabor": "hibisco-anis"
+ },
+ {
+  "id": "kit-1210",
+  "tipo": "kit",
+  "olho": "Para provar em casa",
+  "titulo": "Tenha a Kombú sempre na geladeira.",
+  "frase": "Monte o kit com cinco garrafas ou mais.",
+  "sabor": "lavanda-limao"
+ }
+]

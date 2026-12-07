@@ -104,13 +104,13 @@ function comparar(f) {
   <div style="display:flex;justify-content:space-between;align-items:baseline">
    <div style="font:700 38px/1 'Plus Jakarta Sans'">${rot}</div>
    <div style="font:800 ${forte ? 120 : 96}px/1 'Plus Jakarta Sans';letter-spacing:-3px;font-variant-numeric:lining-nums">${pre ? `<span style="font-size:36px;letter-spacing:0;margin-right:12px;font-weight:700">${pre}</span>` : ''}${kcal}<span style="font-size:40px;letter-spacing:0;margin-left:10px">kcal</span></div></div>
-  <div style="margin-top:22px;height:26px;border-radius:13px;background:rgba(0,0,0,.07)"><div style="height:26px;border-radius:13px;width:${Math.round(L * kcal / 85)}px;background:${escuro};opacity:${forte ? 1 : .55}"></div></div></div>`;
+  <div style="margin-top:22px;height:26px;border-radius:13px;background:rgba(0,0,0,.07)"><div style="height:26px;border-radius:13px;width:${Math.round(L * kcal / (f.outro ? f.outro[1] : 85))}px;background:${escuro};opacity:${forte ? 1 : .55}"></div></div></div>`;
   return `<div style="position:absolute;inset:0;background:${claro}"></div>${palco('rgba(0,0,0,.045)')}
 <div style="position:absolute;left:84px;right:84px;top:290px;color:${escuro}"><div class="olho">${f.olho}</div>
- <div class="tit" style="font-size:84px;margin-top:28px">${tp(f.titulo)}</div></div>
-${barra(640, 'Kombú', 'cerca de', 30, true)}${barra(850, 'Refrigerante de cola', '', 85, false)}
-${produto(f.sabor, 540, 250, 1600)}
-<div style="position:absolute;left:470px;top:1290px;width:526px;color:${escuro};font:500 24px/1.45 'Plus Jakarta Sans';opacity:.85">${f.fonte}</div>`;
+ <div class="tit" style="font-size:${f.tam || 84}px;margin-top:28px">${tp(f.titulo)}</div></div>
+${barra(640, 'Kombú', 'cerca de', 30, true)}${barra(850, ...(f.outro || ['Refrigerante de cola', 85]).slice(0, 1), f.outro ? 'cerca de' : '', (f.outro || [0, 85])[1], false)}
+${f.outro ? produto(f.sabor, 470, W / 2, 1600) : produto(f.sabor, 540, 250, 1600)}
+<div style="position:absolute;${f.outro ? 'left:84px;top:1050px;width:912px;text-align:center;' : 'left:470px;top:1290px;width:526px;'}color:${escuro};font:500 24px/1.45 'Plus Jakarta Sans';opacity:.85">${f.fonte}</div>`;
 }
 
 // kit: fundo escuro do sabor, texto creme, faixa do sticker, três garrafas no palco (a do meio em cor oposta).
@@ -164,6 +164,11 @@ const DIAS = {
     {id: 'abre-1209', tipo: 'abre', post: '05-frutas-vermelhas', n: 1, sabor: 'frutas-vermelhas', olho: 'Muita gente acha que é marca', titulo: 'Kombucha é o nome da bebida.', frase: 'É um chá fermentado. A Kombú é a kombucha que fazemos em Manaus.'},
     {id: 'ensina-1209', tipo: 'ensina', sabor: 'manga-jasmim', olho: 'Ingrediente', titulo: 'O jasmim perfuma o chá há cerca de mil anos.', tam: 86, frase: 'A tradição vem de Fuzhou, na China. A flor também está na nossa Manga & Jasmim.', h: 740},
     {id: 'kit-1209', tipo: 'kit', sabor: 'maca-canela', ...KIT, titulo: 'Um kit com os seus sabores.', frase: 'Peça no site, a partir de 5 garrafas, com entrega em Manaus.', garrafas: ['hibisco-anis', 'flor-fada-blueberry', 'pera-alecrim']},
+  ],
+  '2026-12-10': [
+    {id: 'abre-1210', tipo: 'abre', post: '08-revenda', n: 1, desce: -150, sabor: 'goiaba', olho: 'Por que está sempre gelada', titulo: 'A Kombú não tem conservante.', dado: 'É chá fermentado por uma cultura viva. Por isso fica entre 0 e 5 °C, da produção ao seu copo.'},
+    {id: 'ensina-1210', tipo: 'ensina', comparar: true, outro: ['Suco de laranja', 70], sabor: 'hibisco-anis', olho: 'Muita gente acha que é suco', titulo: 'O suco de laranja tem mais que o dobro das calorias da Kombú.', tam: 76, fonte: 'Fonte: tabelas nutricionais da Kombú e Tabela TACO, por copo de 200 ml.'},
+    {id: 'kit-1210', tipo: 'kit', sabor: 'lavanda-limao', ...KIT, titulo: 'Tenha a Kombú sempre na geladeira.', frase: 'Monte o kit com cinco garrafas ou mais.', garrafas: ['rosas-cardamomo', 'maracuja', 'pera-alecrim']},
   ],
 };
 

@@ -2449,6 +2449,44 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "frames": [
+        {
+          "id": "abre-1210",
+          "type": "art",
+          "formato": "abre",
+          "title": "Por que está sempre gelada A Kombú não tem conservante.",
+          "body": "É chá fermentado por uma cultura viva. Por isso fica entre 0 e 5 °C, da produção ao seu copo.",
+          "flavor": "goiaba",
+          "imageSource": "assets/stories-art/2026-12-10-abre-1210.jpg",
+          "image": "stories/2026-12-10/abre-1210.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "ensina-1210",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Muita gente acha que é suco O suco de laranja tem mais que o dobro das calorias da Kombú.",
+          "body": "Fonte: tabelas nutricionais da Kombú e Tabela TACO, por copo de 200 ml.",
+          "flavor": "hibisco-anis",
+          "imageSource": "assets/stories-art/2026-12-10-ensina-1210.jpg",
+          "image": "stories/2026-12-10/ensina-1210.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1210",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Tenha a Kombú sempre na geladeira.",
+          "body": "Monte o kit com cinco garrafas ou mais.",
+          "flavor": "lavanda-limao",
+          "imageSource": "assets/stories-art/2026-12-10-kit-1210.jpg",
+          "image": "stories/2026-12-10/kit-1210.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }
