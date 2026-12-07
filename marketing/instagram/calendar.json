@@ -975,7 +975,7 @@
         }
       ],
       "caption": "A Kombú é uma kombucha probiótica e não leva conservante, corante nem aromatizante artificial.\nEla vai da produção em Manaus até o seu copo entre 0 e 5 °C ❄️\n\n#kombucha #manaus #kombuchaartesanal",
-      "source": "claude-propostas/2026-12-02-lote-53"
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
       "id": "56-alecrim",
@@ -992,7 +992,7 @@
         }
       ],
       "caption": "O alecrim é nativo do Mediterrâneo, e o nome em latim, ros marinus, quer dizer orvalho do mar.\nNa Kombú, ele entra numa kombucha probiótica feita em Manaus desde 2017 🌿\n\n#kombucha #manaus #alecrim",
-      "source": "claude-propostas/2026-12-02-lote-53"
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
       "id": "58-parcerias-yoga",
@@ -1016,7 +1016,7 @@
         }
       ],
       "caption": "Professores de yoga, pilates e meditação de Manaus, a Kombú quer conhecer o seu trabalho.\nConte a sua ideia de parceria no formulário de kombukombucha.com.br/parcerias, com link na bio 🧘\n\n#kombucha #manaus #yogamanaus #pilatesmanaus",
-      "source": "claude-propostas/2026-12-02-lote-53"
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
       "id": "55-quem-corre",
@@ -1033,7 +1033,7 @@
         }
       ],
       "caption": "Depois da corrida no fim da tarde, um copo de 200 ml de Kombú tem cerca de 30 kcal.\nO mesmo copo de refrigerante de cola tem 85, e a Kombú não leva conservante nem corante artificial 🏃‍♀️\n\n#kombucha #manaus #corrida",
-      "source": "claude-propostas/2026-12-02-lote-53"
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
       "id": "53-acha-que-e-suco",
@@ -1062,7 +1062,7 @@
         }
       ],
       "caption": "Muita gente em Manaus acha que kombucha é suco.\nÉ chá fermentado por uma cultura viva, ácido e refrescante, com o gás que se forma na própria fermentação 🌿\n\n#kombucha #manaus #kombuchaartesanal",
-      "source": "claude-propostas/2026-12-02-lote-53"
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
       "id": "57-casa-agridoce",
@@ -1082,7 +1082,85 @@
       "collaborators": [
         "@casaagridoceam"
       ],
-      "source": "claude-propostas/2026-12-02-lote-53"
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "60-dois-rotulos",
+      "family": "laranja",
+      "format": "imagem",
+      "heroFlavor": "maracuja",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-60-dois-rotulos-1.jpg",
+          "bg": "arte-1",
+          "title": "Quem treina também lê o rótulo da bebida.",
+          "body": "Refrigerante de cola zero: corante caramelo IV, ácido fosfórico, ciclamato, acessulfame de potássio, aspartame, benzoato de sódio. Kombú: chá fermentado por uma cultura viva, fruta de verdade, sem conservantes, sem aditivos, bebida probiótica."
+        }
+      ],
+      "caption": "O rótulo de um refrigerante de cola zero lista corante, acidulante, três adoçantes e conservante.\n\nA Kombú é chá fermentado por uma cultura viva, com fruta de verdade e sem conservantes nem aditivos 🏃‍♀️\n\n#kombucha #manaus #kombuchaartesanal #treino",
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "63-revenda",
+      "family": "magenta",
+      "format": "carrossel",
+      "heroFlavor": "hibisco-anis",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-63-revenda-1.jpg",
+          "bg": "arte-1",
+          "title": "A Kombú está na Gelateria Dolce Vita.",
+          "body": "Ela também está na Divina Terra, na Casa Agridoce e na Cafeteria Garden."
+        },
+        {
+          "type": "art",
+          "image": "feed-63-revenda-2.jpg",
+          "bg": "arte-2",
+          "title": "Você quer vender a Kombú no seu café, empório ou studio?",
+          "body": "Os parceiros recebem o cardápio de mesa com o próprio logo e treinamento da equipe. Conheça a revenda em kombukombucha.com.br/revenda."
+        }
+      ],
+      "caption": "A Kombú, feita em Manaus desde 2017, está na Gelateria Dolce Vita, na Divina Terra, na Casa Agridoce e na Cafeteria Garden.\n\nO seu café, empório ou studio pode ser o próximo, pela revenda em kombukombucha.com.br/revenda 🤝\n\n#kombucha #manaus #revenda",
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "61-nome-da-bebida",
+      "family": "rosa-claro",
+      "format": "imagem",
+      "heroFlavor": "rosas-cardamomo",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-61-nome-da-bebida-1.jpg",
+          "bg": "arte-1",
+          "title": "Kombucha é o nome da bebida. Kombú é a nossa.",
+          "body": "É um chá fermentado por uma cultura viva, ácido, refrescante e com gás natural da fermentação. A Kombú é feita em Manaus desde 2017, em pequenos lotes."
+        }
+      ],
+      "caption": "Kombucha é o nome de uma bebida: chá fermentado por uma cultura viva, ácido, refrescante e com gás natural.\n\nA Kombú é a kombucha que fazemos em Manaus desde 2017, em pequenos lotes 🌿\n\n#kombucha #manaus #kombuchaartesanal",
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "62-divina-terra",
+      "family": "azul",
+      "format": "imagem",
+      "heroFlavor": "flor-fada-blueberry",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-62-divina-terra-1.jpg",
+          "bg": "arte-1",
+          "title": "Divina Terra",
+          "body": "@divinaterramanaus\nAv. Djalma Batista, 935\nA Kombú, chá fermentado por uma cultura viva, está no São Geraldo."
+        }
+      ],
+      "caption": "A Kombú está na Divina Terra, na Av. Djalma Batista, 935, no São Geraldo.\n\nÉ uma kombucha probiótica feita em Manaus desde 2017 🌿\n\n@divinaterramanaus\n\n#kombucha #manaus #saogeraldo",
+      "collaborators": [
+        "@divinaterramanaus"
+      ],
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
     }
   ]
 }

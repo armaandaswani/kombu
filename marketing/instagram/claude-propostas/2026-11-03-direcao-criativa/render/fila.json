@@ -823,6 +823,205 @@
     }
    ],
    "family": "cardapio"
+  },
+  {
+   "id": "53-acha-que-e-suco",
+   "hero": "goiaba",
+   "slides": [
+    {
+     "title": "Muita gente acha que kombucha é suuuuuuuco.",
+     "bottles": [
+      {
+       "slug": "goiaba"
+      }
+     ]
+    },
+    {
+     "title": "Kombucha não é suco nem chá gelado."
+    },
+    {
+     "title": "Kombucha é chá fermentado por uma cultura viva.",
+     "body": "É ácida, refrescante e gaseificada naturalmente na fermentação.",
+     "bottles": [
+      {
+       "slug": "goiaba"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-02-lote-53"
+  },
+  {
+   "id": "54-sempre-gelada",
+   "hero": "uva",
+   "slides": [
+    {
+     "title": "A Kombú não tem conservante.",
+     "body": "Kombucha é chá fermentado por uma cultura viva. Por isso a Kombú fica sempre gelada: 0 a 5 °C.",
+     "bottles": [
+      {
+       "slug": "uva"
+      }
+     ]
+    },
+    {
+     "title": "A Kombú também não leva corante nem aromatizante artificial.",
+     "body": "Ela é gaseificada naturalmente: o gás se forma na fermentação.",
+     "bottles": [
+      {
+       "slug": "uva"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-02-lote-53"
+  },
+  {
+   "id": "55-quem-corre",
+   "hero": "frutas-vermelhas",
+   "slides": [
+    {
+     "title": "Um copo de Kombú tem cerca de 30 kcal.",
+     "body": "O mesmo copo de refrigerante de cola tem 85 kcal.",
+     "bottles": [
+      {
+       "slug": "frutas-vermelhas"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-02-lote-53"
+  },
+  {
+   "id": "56-alecrim",
+   "hero": "pera-alecrim",
+   "slides": [
+    {
+     "title": "Alecrim do Mediterrâneo numa kombucha de Manaus.",
+     "body": "O nome vem do latim ros marinus, orvalho do mar. Na Kombú, ele entra num chá fermentado por uma cultura viva.",
+     "bottles": [
+      {
+       "slug": "pera-alecrim"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-02-lote-53"
+  },
+  {
+   "id": "57-casa-agridoce",
+   "hero": "maca-canela",
+   "collaborators": [
+    "@casaagridoceam"
+   ],
+   "slides": [
+    {
+     "title": "Casa Agridoce",
+     "body": "@casaagridoceam\nR. Selma Acioly, 296\nUm café em Adrianópolis onde você prova a Kombú.",
+     "bottles": [
+      {
+       "slug": "maca-canela"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-02-lote-53"
+  },
+  {
+   "id": "58-parcerias-yoga",
+   "hero": "lavanda-limao",
+   "slides": [
+    {
+     "title": "Você dá aula de yoga, pilates ou meditação em Manaus?",
+     "body": "A Kombú quer conhecer o seu trabalho. Conte a sua ideia em kombukombucha.com.br/parcerias.",
+     "bottles": [
+      {
+       "slug": "lavanda-limao"
+      }
+     ]
+    },
+    {
+     "title": "Como funciona a parceria com a Kombú.",
+     "body": "1 Você conta a sua ideia em kombukombucha.com.br/parcerias.\n2 Conversamos sobre o seu trabalho.\n3 Definimos o formato da parceria.",
+     "bottles": [
+      {
+       "slug": "lavanda-limao"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-02-lote-53"
+  },
+  {
+   "id": "60-dois-rotulos",
+   "hero": "maracuja",
+   "slides": [
+    {
+     "title": "Quem treina também lê o rótulo da bebida.",
+     "body": "Refrigerante de cola zero: corante caramelo IV, ácido fosfórico, ciclamato, acessulfame de potássio, aspartame, benzoato de sódio. Kombú: chá fermentado por uma cultura viva, fruta de verdade, sem conservantes, sem aditivos, bebida probiótica.",
+     "bottles": [
+      {
+       "slug": "maracuja"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-06-lote-60"
+  },
+  {
+   "id": "61-nome-da-bebida",
+   "hero": "rosas-cardamomo",
+   "slides": [
+    {
+     "title": "Kombucha é o nome da bebida. Kombú é a nossa.",
+     "body": "É um chá fermentado por uma cultura viva, ácido, refrescante e com gás natural da fermentação. A Kombú é feita em Manaus desde 2017, em pequenos lotes.",
+     "bottles": [
+      {
+       "slug": "rosas-cardamomo"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-06-lote-60"
+  },
+  {
+   "id": "62-divina-terra",
+   "hero": "flor-fada-blueberry",
+   "collaborators": [
+    "@divinaterramanaus"
+   ],
+   "slides": [
+    {
+     "title": "Divina Terra",
+     "body": "@divinaterramanaus\nAv. Djalma Batista, 935\nA Kombú, chá fermentado por uma cultura viva, está no São Geraldo.",
+     "bottles": [
+      {
+       "slug": "flor-fada-blueberry"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-06-lote-60"
+  },
+  {
+   "id": "63-revenda",
+   "hero": "hibisco-anis",
+   "slides": [
+    {
+     "title": "A Kombú está na Gelateria Dolce Vita.",
+     "body": "Ela também está na Divina Terra, na Casa Agridoce e na Cafeteria Garden."
+    },
+    {
+     "title": "Você quer vender a Kombú no seu café, empório ou studio?",
+     "body": "Os parceiros recebem o cardápio de mesa com o próprio logo e treinamento da equipe. Conheça a revenda em kombukombucha.com.br/revenda.",
+     "bottles": [
+      {
+       "slug": "hibisco-anis"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-06-lote-60"
   }
  ]
 }
