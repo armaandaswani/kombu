@@ -17,17 +17,22 @@ A tabela que os geradores usam está em `garrafas-reais.mjs`, com `produtoReal()
    - garrafa em pé, de frente, inteira, com margem;
    - texto do rótulo ditado palavra por palavra.
 4. Conferir o rótulo contra a foto real, palavra por palavra.
-5. Medir a cor da bebida na foto real com o branco corrigido pela tampa (`wb.py`).
-   - O ChatGPT satura a bebida (90% ou mais).
-   - Se passar de uns 75%, pedir no mesmo chat "Edite a última imagem e mude só a cor da bebida…", com o hex da foto real.
+5. Medir a cor da bebida e a cor de fundo do rótulo na foto real com o branco corrigido pela tampa (`ferramentas/wb.py` e `ferramentas/rotcor.py`; `ferramentas/rotulo-cmp.py` mostra real | antes | depois).
+   - O ChatGPT satura a bebida (90% ou mais) e também o fundo do rótulo. O revisor recusou Maçã, Maracujá e Uva em 07/12 só pelo rótulo, de 17 a 23 pontos acima do real.
+   - Se passar de uns 5 pontos, pedir a edição com o hex da foto real.
+   - A edição vai pelo botão Edit da imagem de estúdio, no painel "Describe edits", sem anexo. Com foto anexada, o ChatGPT editou a foto real em vez da garrafa (Uva, 07/12).
+   - Remedir a bebida depois de cada edição do rótulo: na Maracujá ela saturou 11 pontos e precisou de outra edição.
    - Não recolorir por código (dono: "parecendo fake").
 6. Recortar com `matte.py <png> <saída> <linha da base> croma 0.5 <fim da tampa> 150 reto`:
    - para bebida escura, usar `roxo` no lugar de `croma`;
    - o 6º argumento deixa a tampa opaca (as linhas do mapa apareciam através dela);
    - o 7º argumento deixa só a sombra de contato perto da base (a textura do fundo do ChatGPT virava névoa cinza em volta da tampa);
    - o 8º argumento, `reto`, deixa os lados da tampa retos e tira o degrau do ombro transparente (riscos horizontais na Maçã). Sem ele, os recortes antigos saem byte a byte iguais.
-   - Linha da base e fim da tampa: `base.py` e `perfil.py` (scratch); a tampa acaba onde a luminosidade cai abaixo de uns 200.
+   - No topo arredondado da tampa, o `reto` segue a curva real e só alarga de cima para baixo. Antes da correção de 07/12, o fundo cinza do ChatGPT virava uma cunha opaca nos dois cantos de cima.
+   - Linha da base e fim da tampa: `ferramentas/base.py` e `ferramentas/perfil.py`; a tampa acaba onde a luminosidade cai abaixo de uns 200.
    - Conferir o recorte sobre fundo escuro e sobre fundo claro, de perto, antes de usar.
+   - Tampa com fenda ou canto comido: `ferramentas/tampa.py <estúdio.png> <recorte.png> <dx> <dy> <saída.png>` deixa opaco o vão branco da tampa, linha a linha, com o RGB da própria imagem de estúdio.
+   - Garrafa que já está na tabela e foi só editada: recortar com os mesmos argumentos e pôr o recorte na tela antiga com `ferramentas/alinhar.py`. O topo, a base e o centro ficam iguais (±1 px), e a tabela não muda.
 7. Medir a largura do corpo ÷ a altura da garrafa. Referência: 0,336 no Blueberry aprovado. Se passar disso, ajustar `sx`.
 8. Passar pela autocrítica e pelo revisor. Só então a peça vai para a fila.
 
@@ -39,9 +44,11 @@ A tabela que os geradores usam está em `garrafas-reais.mjs`, com `produtoReal()
 - Chat: projeto Kombú.
 - Recorte: `uva-gpt-recorte.png`, 509×1303 px. Garrafa de 1241 px, com centro em x 230 e base em y 1266.
 - Rótulo: o real, refeito em 07/12 (500 ml sem serifa, rodapé sem a barra).
-- Matte: linha da base 1336, sem modo de cor.
+- Matte: `1336 coral 0 106`, com o recorte posto na tela antiga (o recorte antigo só sai byte a byte igual com esses argumentos).
 - Largura do corpo ÷ altura: 0,322. `sx` 1.
-- Situação: aprovada. Usada nos posts 54 e 33/6 (publicado em 07/12).
+- Fundo do rótulo: o revisor recusou na rodada 7 (#8D3198, 68%, escuro demais). Versão nova editada no ChatGPT: #D078D1 (43%). Na foto real é #D47DDA (43%). Bebida sem mudança (62% e 73%).
+- O revisor achou uma fenda transparente no canto de cima da tampa (linhas 43 a 45 do recorte): no 33/6 a linha do mapa aparecia por ela. A opacidade da tampa foi refeita com `ferramentas/tampa.py`, a partir dos pixels brancos da própria imagem de estúdio, sem mudar cor.
+- Situação: rótulo novo aprovado (rodada 8, média 4,6) e publicado em 07/12 (Pages fd973cd9). Posts 33/6, 54/1 e 54/2.
 
 ### Blueberry & Flor Fada Azul
 
@@ -79,10 +86,15 @@ A tabela que os geradores usam está em `garrafas-reais.mjs`, com `produtoReal()
   - Bebida #edb355 (64%) em cima e #e19535 (76%) embaixo.
   - Na foto real (branco corrigido) é #F1BB5A (63%) e #DC8C38 (75%).
 - Recorte: `maracuja-gpt-recorte.png`, 554×1413 px. Garrafa de 1342 px, com centro em x 263,5 e base em y 1366.
-- Matte: `1442 croma 0.5 120 150`.
 - Largura do corpo ÷ altura: 0,335. `sx` 1.
 - Rótulo: conferido (500 ml; rodapé com a barra).
-- Situação: v5 aprovada (6ª rodada) e publicada em 07/12. Posts 33/1, 50/3, 51/1 e 60.
+- v5 aprovada na 6ª rodada e publicada em 07/12. Na rodada 7 o revisor recusou o fundo do rótulo: #F9B43D (76%).
+- Versão 6: rótulo corrigido, mas a bebida acima do rótulo foi de 61% a 72%.
+- Versão 7 (2ª edição, só a bebida):
+  - Rótulo #FDD06B (58%). Na real é #F3C461 (60%).
+  - Bebida #F0B557 (64%) em cima e #E79632 (78%) embaixo. Na real é 63% e 75%.
+- Matte da v7: `1441 croma 0.5 120 150 reto` (sem o `reto` aparecia o degrau do ombro). Recorte posto na tela antiga com `alinhar.py`.
+- Situação: v7 aprovada (rodada 8, médias 4,6 a 4,8) e publicada em 07/12 (Pages fd973cd9). Posts 33/1, 50/3, 51/1 e 60/1.
 
 ### Rosas & Cardamomo
 
@@ -121,10 +133,17 @@ A tabela que os geradores usam está em `garrafas-reais.mjs`, com `produtoReal()
 
 - Data: 07/12.
 - Chat: `6b1704f1…`.
-- Recorte: `pera-gpt-recorte.png`, 613×1486 px. Matte `1484 croma 0.5 122 150`. Razão 0,329, `sx` 1.
 - Versão 2: recusada pelo revisor no 56/1 (média 4,4). Abaixo do rótulo a bebida ficou apagada: 37–38°/54–56%, contra 33–34°/59–64% na real.
-- Pedida no ChatGPT a versão 3: só a bebida abaixo do rótulo, perto de #D69C50; em cima fica #EECC84.
-- Post: 56.
+- Versão 3: 73–77%, passou do ponto (o texto "mais quente e mais saturado" pesou mais que o hex).
+- Versão 4: 52–54%, o ChatGPT seguiu o hex #DBA764 ao pé da letra.
+- Versão 5 ("perto de #D69C50, um pouco mais quente que agora, sem exagerar"):
+  - #fdd37a (41°/52%) em cima.
+  - #d4a057 (35°/59%) logo abaixo do rótulo.
+  - #dcac61 (37°/56%) no corpo.
+- Recorte: `pera-gpt-recorte.png`, 624×1477 px. Garrafa de 1420 px, com centro em x 298,5 e base em y 1444.
+- Matte: `1483 croma 0.5 120 150 reto`. Razão 0,330, `sx` 1.
+- O recorte é anterior à correção do canto da tampa no `reto` (07/12 à tarde). O revisor viu os cantos limpos neste.
+- Situação: v5 aprovada (rodada 7, média 4,6) e publicada em 07/12. Post 56.
 
 ### Maçã & Canela
 
@@ -134,9 +153,13 @@ A tabela que os geradores usam está em `garrafas-reais.mjs`, com `produtoReal()
 - Versão 1: #e6a332 (78%) e #e59a1e (87%). Saturada demais.
 - Versão 2 (cor editada no ChatGPT): #eaac5b (61%) e #e3983b (74%). Na real: #EDB361 (59%) e #EA9B3F (73%).
 - Recorte: `maca-gpt-recorte.png`, 569×1460 px. Garrafa de 1372 px, com centro em x 241 e base em y 1396.
-- Matte: `1453 croma 0.5 124 150 reto`.
 - Largura do corpo ÷ altura: 0,316. `sx` 1,06.
-- Situação: em revisão (7ª rodada). Post 57.
+- Rodada 7: recusada só pelo fundo do rótulo (o revisor pediu cerca de #EB553C).
+- Versão 4 (editada no ChatGPT):
+  - Rótulo #E65331 (79%). Na real é #EB553B (75%).
+  - Bebida 66% em cima e 69% embaixo.
+- Matte da v4: `1454 croma 0.5 124 150 reto`. Recorte posto na tela antiga com `alinhar.py` (dx -3, dy -1).
+- Situação: v4 aprovada (rodada 8, média 4,8) e publicada em 07/12 (Pages fd973cd9). Post 57, que até então estava na fila com o render.
 
 ### Hibisco & Anis Estrelado
 
@@ -150,7 +173,8 @@ A tabela que os geradores usam está em `garrafas-reais.mjs`, com `produtoReal()
 - Recorte: `hibisco-gpt-recorte.png`, 561×1500 px. Garrafa de 1426 px, com centro em x 263 e base em y 1450.
 - Matte: `1486 croma 0.5 132 150 reto`.
 - Largura do corpo ÷ altura: 0,335. `sx` 1.
-- Situação: em revisão (7ª rodada). Post 63/2.
+- O revisor achou uma cunha cinza nos cantos de cima da tampa, que vinha do `reto`. O recorte foi refeito com o `reto` corrigido.
+- Situação: aprovada (rodada 7, média 4,6) e publicada em 07/12. Post 63/2.
 
 ## Faltam
 

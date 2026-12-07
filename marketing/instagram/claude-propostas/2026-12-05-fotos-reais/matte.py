@@ -101,15 +101,26 @@ if len(sys.argv) > 6:
     linhas = [y for y in range(y0, y0 + N + 1) if forte[y].any()]
     L = int(np.median([np.where(forte[y])[0].min() for y in linhas]))
     R = int(np.median([np.where(forte[y])[0].max() for y in linhas]))
+    topo = None
     for y in range(y0, y0 + N + 1):
         xs_ = np.where(forte[y])[0]
         if reto:
             # com "reto": a tampa é um cilindro; abaixo do topo arredondado os lados são retos (a sombra à direita
             # entrava na silhueta e a lateral iluminada sumia, riscos horizontais); no topo arredondado, a linha real,
-            # sem passar de L–R
+            # sem passar de L–R. O topo só alarga de cima para baixo (linha que encolhe é falha de detecção). Antes de
+            # 07/12 à tarde, linha com 90% da largura já ia até L–R e o fundo cinza do ChatGPT virava uma cunha opaca
+            # nos cantos de cima (revisor, rodada 7: Maçã 57/1 e Hibisco 63/2); o recorte da Pêra v5 é dessa versão.
             l, r = L, R
-            if len(xs_) and y < y0 + 0.3 * N and min(xs_.max(), R) - max(xs_.min(), L) < 0.9 * (R - L):
-                l, r = max(xs_.min(), L), min(xs_.max(), R)
+            if y < y0 + 0.3 * N:
+                if len(xs_):
+                    l, r = max(xs_.min(), L), min(xs_.max(), R)
+                elif topo is None:
+                    continue
+                else:
+                    l, r = topo
+                if topo is not None:
+                    l, r = min(l, topo[0]), max(r, topo[1])
+                topo = (l, r)
         elif len(xs_) and (xs_.max() - xs_.min() >= 0.8 * (R - L) or y < y0 + 0.3 * N):
             l, r = xs_.min(), xs_.max()
         else:
