@@ -39,6 +39,11 @@
         { id: "geladeira", kind: "single", group: "espaco", label: "Geladeira", t: "Seu espaço tem geladeira para bebidas?", s: "A Kombú fica sempre gelada, entre 0 e 5 °C.",
           options: ["Sim, tenho geladeira ou expositor", "Ainda não tenho", "Quero conversar sobre isso"] },
         { id: "sabores", kind: "flavors", max: 4, group: "interesse", label: "Sabores", t: "Quais sabores chamam sua atenção?", s: "Escolha até 4. Se preferir, a gente sugere na conversa.", optional: true },
+        // Pedido personalizado (dono, 07/12/2026): rótulo do parceiro ou outro tamanho, como os
+        // 300 ml da Casa Agridoce. Mínimo e preço mudam e são combinados na conversa.
+        { id: "personalizado", kind: "single", group: "interesse", label: "Pedido personalizado", t: "Você tem interesse em um pedido personalizado?",
+          s: "Com o rótulo do seu espaço ou em outro tamanho, como 300 ml. A quantidade mínima e o preço são combinados na conversa.",
+          options: ["Sim, quero conversar sobre isso", "Talvez mais para frente", "Não, só a Kombú de 500 ml"] },
         { id: "quando", kind: "single", group: "interesse", label: "Quer começar", t: "Quando você gostaria de começar?",
           options: ["Assim que possível", "Nas próximas semanas", "Ainda estou conhecendo"] },
         { id: "dados", kind: "fields", t: "Sobre o seu espaço", s: "Seu WhatsApp não é necessário: a conversa já começa por ele.",
