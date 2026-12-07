@@ -78,6 +78,7 @@
 .pc-foot[hidden] { display: none; }
 .pc-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .pc-counter { font-size: 14px; color: #4d5a48; }
+.pc-foot-alert { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #eef7d6; color: var(--green-deep); font-size: 14px; line-height: 1.45; font-weight: 600; }
 .pc-next, .pc-send { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; min-height: 52px; padding: 0 22px 0 26px; font: 700 16px var(--sans); cursor: pointer; transition: background-color .15s, transform .15s, color .15s; }
 .pc-next { background: var(--green); color: var(--cream); margin-left: auto; }
 .pc-next:hover { background: var(--green-deep); }

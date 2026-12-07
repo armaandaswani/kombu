@@ -38,7 +38,9 @@
           options: ["Até R$ 8", "De R$ 8 a R$ 15", "De R$ 15 a R$ 25", "Acima de R$ 25", "Ainda não vendo bebidas"] },
         { id: "geladeira", kind: "single", group: "espaco", label: "Geladeira", t: "Seu espaço tem geladeira para bebidas?", s: "A Kombú fica sempre gelada, entre 0 e 5 °C.",
           options: ["Sim, tenho geladeira ou expositor", "Ainda não tenho", "Quero conversar sobre isso"] },
-        { id: "sabores", kind: "flavors", max: 4, group: "interesse", label: "Sabores", t: "Quais sabores chamam sua atenção?", s: "Escolha até 4. Se preferir, a gente sugere na conversa.", optional: true },
+        // Sem limite de sabores (dono, 07/12/2026). O pedido mínimo é de 20 garrafas, com 5 de cada
+        // sabor: a partir do 5º sabor o mínimo sobe, e o rodapé avisa (perFlavor, minOrder).
+        { id: "sabores", kind: "flavors", perFlavor: 5, minOrder: 20, group: "interesse", label: "Sabores", t: "Quais sabores chamam sua atenção?", s: "Escolha quantos quiser. O mínimo é de 5 garrafas por sabor. Se preferir, a gente sugere na conversa.", optional: true },
         // Pedido personalizado (dono, 07/12/2026): rótulo do parceiro ou outro tamanho, como os
         // 300 ml da Casa Agridoce. Mínimo e preço mudam e são combinados na conversa.
         { id: "personalizado", kind: "single", group: "interesse", label: "Pedido personalizado", t: "Você tem interesse em um pedido personalizado?",
@@ -245,7 +247,7 @@
       const picked = value(s.id) || [];
       return `<div class="pc-flavors" role="group" aria-label="${esc(s.t)}">${flavors().map((f, k) => {
         const on = picked.includes(f.name);
-        const full = !on && picked.length >= s.max;
+        const full = !!s.max && !on && picked.length >= s.max;
         return `<button type="button" class="pc-flavor" role="checkbox" aria-checked="${on}" aria-disabled="${full}" data-value="${esc(f.name)}" style="--i:${k}">
           <span class="pc-flavor-art"><img src="${esc(f.image)}" alt="" width="533" height="1600" loading="lazy" decoding="async">${on ? `<i class="pc-tick">${icon.check}</i>` : ""}</span>
           <span class="pc-flavor-name">${esc(f.name)}</span></button>`;
@@ -278,11 +280,16 @@
     const auto = s.kind === "single" && value(s.id) !== s.other;
     if (auto) { foot.hidden = true; foot.innerHTML = ""; return; }
     const picked = Array.isArray(value(s.id)) ? value(s.id).length : 0;
-    const counter = s.max && picked ? `${picked} de ${s.max}` : "";
+    const minimo = s.perFlavor && picked ? Math.max(s.minOrder || 0, picked * s.perFlavor) : 0;
+    const counter = minimo ? `${picked} ${picked === 1 ? "sabor" : "sabores"}` : s.max && picked ? `${picked} de ${s.max}` : "";
+    // Aviso quando o número de sabores sobe o pedido mínimo (5 garrafas de cada sabor).
+    const alerta = minimo > (s.minOrder || 0)
+      ? `<p class="pc-foot-alert" role="status">Com ${picked} sabores, o pedido mínimo passa a ser de ${minimo} garrafas, ${s.perFlavor} de cada sabor.</p>`
+      : "";
     const ok = stepDone(s);
     const skip = s.optional && !picked;
     foot.hidden = false;
-    foot.innerHTML = `<div class="pc-foot-row"><span class="pc-counter" aria-live="polite">${counter}</span>
+    foot.innerHTML = `${alerta}<div class="pc-foot-row"><span class="pc-counter" aria-live="polite">${counter}</span>
       <button type="button" class="pc-next" data-pc-next ${ok ? "" : "disabled"}>${skip ? "Pular" : "Continuar"}${icon.next}</button></div>`;
     foot.querySelector("[data-pc-next]").addEventListener("click", () => go(index + 1));
   }
@@ -317,7 +324,7 @@
         const v = b.dataset.value;
         const at = list.indexOf(v);
         if (at >= 0) list.splice(at, 1);
-        else if (list.length < s.max) list.push(v);
+        else if (!s.max || list.length < s.max) list.push(v);
         else return;
         answers[s.id] = list;
         const keep = body.scrollTop;
