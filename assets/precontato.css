@@ -90,6 +90,8 @@
 .pc-send:active { transform: scale(.98); }
 .pc-foot-note { margin: 9px 0 0; text-align: center; font-size: 13px; color: #4d5a48; }
 .pc :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+/* O título recebe foco a cada tela (leitor de tela); a moldura confundia quem toca. */
+.pc .pc-step h2:focus, .pc .pc-step h2:focus-visible { outline: none; }
 
 .pc-in-next { animation: pcNext .3s var(--ease) both; }
 .pc-in-back { animation: pcBack .3s var(--ease) both; }
