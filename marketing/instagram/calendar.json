@@ -1126,23 +1126,6 @@
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
-      "id": "61-nome-da-bebida",
-      "family": "rosa-claro",
-      "format": "imagem",
-      "heroFlavor": "rosas-cardamomo",
-      "slides": [
-        {
-          "type": "art",
-          "image": "feed-61-nome-da-bebida-1.jpg",
-          "bg": "arte-1",
-          "title": "Kombucha é o nome da bebida. Kombú é a nossa.",
-          "body": "É um chá fermentado por uma cultura viva, ácido, refrescante e com gás natural da fermentação. A Kombú é feita em Manaus desde 2017, em pequenos lotes."
-        }
-      ],
-      "caption": "Kombucha é o nome de uma bebida: chá fermentado por uma cultura viva, ácido, refrescante e com gás natural.\n\nA Kombú é a kombucha que fazemos em Manaus desde 2017, em pequenos lotes 🌿\n\n#kombucha #manaus #kombuchaartesanal",
-      "source": "claude-propostas/2026-11-03-direcao-criativa"
-    },
-    {
       "id": "62-divina-terra",
       "family": "azul",
       "format": "imagem",

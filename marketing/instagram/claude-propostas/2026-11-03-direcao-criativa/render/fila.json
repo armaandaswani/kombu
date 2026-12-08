@@ -969,22 +969,6 @@
    "fonte": "claude-propostas/2026-12-06-lote-60"
   },
   {
-   "id": "61-nome-da-bebida",
-   "hero": "rosas-cardamomo",
-   "slides": [
-    {
-     "title": "Kombucha é o nome da bebida. Kombú é a nossa.",
-     "body": "É um chá fermentado por uma cultura viva, ácido, refrescante e com gás natural da fermentação. A Kombú é feita em Manaus desde 2017, em pequenos lotes.",
-     "bottles": [
-      {
-       "slug": "rosas-cardamomo"
-      }
-     ]
-    }
-   ],
-   "fonte": "claude-propostas/2026-12-06-lote-60"
-  },
-  {
    "id": "62-divina-terra",
    "hero": "flor-fada-blueberry",
    "collaborators": [
