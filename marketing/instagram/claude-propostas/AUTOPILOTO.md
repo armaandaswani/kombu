@@ -199,6 +199,14 @@ Regras do dono que não negociam:
 ### VOICE PROFILE (dono, 30/11/2026)
 Pedido do dono: "um posicionamento que seja mais premium, e mais elegante, só que faça sentido". Ele chamou de "toddler" os Stories de 20/11 a 03/12, que repetiam três fórmulas. A regra antiga "prefira pergunta direta" virou fórmula e saiu.
 
+**Perfil de voz (dono, 08/12/2026: "Sim, montar").** A versão completa, com as fontes, está no vault, em `02 Marca/Voz e tom.md`, seção "Perfil de voz". Tudo nela vem de frase do dono ou de legenda aprovada. Use como molde, sem copiar frase pronta:
+- **Soa** "objetivo e literal, com tom profissional e elegante, sem abrir brechas para interpretações" (dono, 02/12). A elegância vem da clareza, não do adjetivo.
+- **Formas:** fato com sujeito claro ("A Kombú é gaseificada naturalmente: o gás se forma durante a fermentação."); crença comum e resposta ("Muita gente em Manaus acha que kombucha é suco. É chá fermentado por uma cultura viva…"); número ao lado de número; momento, lugar e Kombú ("Depois da caminhada na Ponta Negra, a pausa na Anntipastti pode ser…"); origem do ingrediente. No máximo duas frases por ideia, e a segunda continua a primeira.
+- **Expressões da casa:** "um refrigerante natural saudável"; "fermentação do chá com uma cultura viva de bactérias do bem"; "refrescante, naturalmente gaseificada e probiótica"; "fruta de verdade"; "100% natural e do bem"; "feita em Manaus desde 2017"; "em pequenos lotes"; "suave e com sabor intenso"; "a única kombucha artesanal premium de Manaus", só nessa forma.
+- **Abre** com a crença, com a definição do dono, com o momento ou o lugar, com a origem do ingrediente ou com uma ordem curta ("Leia os dois rótulos."). Pergunta só se for real e a resposta vier logo.
+- **Fecha** com o fato da marca (Manaus, 2017, pequenos lotes) ou com uma chamada só (parceiro, link na bio ou kit no site), e até dois emojis no fim.
+- **Nunca:** texto forçado (o post 61, "Kombucha é o nome da bebida. Kombú é a nossa.", saiu por isso), frase-rótulo, três fatos soltos, marca que parece pequena, e tudo da lista de proibidos abaixo.
+
 **Tom:** calmo, seguro e adulto, como a Kombucha Artesanal Premium de Manaus. Fala de sabor, ingrediente, lugar, momento e de como servir. Trata por "você"; "a Kombú" como sujeito; "a gente" só de vez em quando.
 
 **Faz sentido:** cada frase é verdadeira e entendida na primeira leitura. Nada de metáfora vaga ("um pedaço de quem você é", "força natural") nem de detalhe sensorial que o dono não confirmou. Se não há fato, a frase fica simples.
