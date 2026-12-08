@@ -120,7 +120,7 @@ function kit(f, comLink) {
   return `<div style="position:absolute;inset:0;background:${escuro}"></div>${palco('rgba(255,255,255,.06)')}
 <div style="position:absolute;left:84px;right:84px;top:290px;color:${CREME};text-align:center">
  <div class="olho" style="opacity:.85">${f.olho}</div>
- <div class="tit" style="font-size:100px;margin-top:30px">${tp(f.titulo)}</div>
+ <div class="tit" style="font-size:${f.tam || 100}px;margin-top:30px">${tp(f.titulo)}</div>
  <div class="fra" style="margin:30px auto 0;max-width:820px">${tp(f.frase)}</div>
 </div>
 ${comLink ? '' : `<div style="position:absolute;left:0;right:0;top:${f.stickerY - 38}px;text-align:center;color:${CREME}"><span class="url">kombukombucha.com.br</span></div>`}
@@ -169,6 +169,11 @@ const DIAS = {
     {id: 'abre-1210', tipo: 'abre', post: '08-revenda', n: 1, desce: -150, sabor: 'goiaba', olho: 'Por que está sempre gelada', titulo: 'A Kombú não tem conservante.', dado: 'É chá fermentado por uma cultura viva. Por isso fica entre 0 e 5 °C, da produção ao seu copo.'},
     {id: 'ensina-1210', tipo: 'ensina', comparar: true, outro: ['Suco de laranja', 70], sabor: 'hibisco-anis', olho: 'Muita gente acha que é suco', titulo: 'O suco de laranja tem mais que o dobro das calorias da Kombú.', tam: 76, fonte: 'Fonte: tabelas nutricionais da Kombú e Tabela TACO, por copo de 200 ml.'},
     {id: 'kit-1210', tipo: 'kit', sabor: 'lavanda-limao', ...KIT, titulo: 'Tenha a Kombú sempre na geladeira.', frase: 'Monte o kit com cinco garrafas ou mais.', garrafas: ['rosas-cardamomo', 'maracuja', 'pera-alecrim']},
+  ],
+  '2026-12-11': [
+    {id: 'abre-1211', tipo: 'abre', post: '15-maca-canela', n: 1, desce: -150, sabor: 'maca-canela', olho: 'O que é kombucha', titulo: 'Kombucha não é chá gelado.', frase: 'Na fermentação, a cultura viva deixa o chá ácido e com gás natural.'},
+    {id: 'ensina-1211', tipo: 'ensina', sabor: 'flor-fada-blueberry', olho: 'Ingrediente', titulo: 'A flor fada azul muda de cor com a acidez.', tam: 86, frase: 'É azul na água e fica roxa com limão. Na Kombú, ela encontra a acidez da fermentação e o blueberry.', h: 800},
+    {id: 'kit-1211', tipo: 'kit', sabor: 'frutas-vermelhas', ...KIT, stickerY: 930, titulo: 'Peça a Kombú da sua semana de treino.', tam: 88, frase: 'Cerca de 30 kcal por copo de 200 ml. Kits a partir de cinco garrafas de 500 ml, com entrega em Manaus.', garrafas: ['maracuja', 'pera-alecrim', 'rosas-cardamomo']},
   ],
 };
 

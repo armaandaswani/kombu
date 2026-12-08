@@ -2487,6 +2487,44 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "frames": [
+        {
+          "id": "abre-1211",
+          "type": "art",
+          "formato": "abre",
+          "title": "O que é kombucha Kombucha não é chá gelado.",
+          "body": "Na fermentação, a cultura viva deixa o chá ácido e com gás natural.",
+          "flavor": "maca-canela",
+          "imageSource": "assets/stories-art/2026-12-11-abre-1211.jpg",
+          "image": "stories/2026-12-11/abre-1211.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "ensina-1211",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Ingrediente A flor fada azul muda de cor com a acidez.",
+          "body": "É azul na água e fica roxa com limão. Na Kombú, ela encontra a acidez da fermentação e o blueberry.",
+          "flavor": "flor-fada-blueberry",
+          "imageSource": "assets/stories-art/2026-12-11-ensina-1211.jpg",
+          "image": "stories/2026-12-11/ensina-1211.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1211",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Peça a Kombú da sua semana de treino.",
+          "body": "Cerca de 30 kcal por copo de 200 ml. Kits a partir de cinco garrafas de 500 ml, com entrega em Manaus.",
+          "flavor": "frutas-vermelhas",
+          "imageSource": "assets/stories-art/2026-12-11-kit-1211.jpg",
+          "image": "stories/2026-12-11/kit-1211.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }
