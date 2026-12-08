@@ -47,7 +47,7 @@ A tabela que os geradores usam está em `garrafas-reais.mjs`, com `produtoReal()
 - Matte: `1336 coral 0 106`, com o recorte posto na tela antiga (o recorte antigo só sai byte a byte igual com esses argumentos).
 - Largura do corpo ÷ altura: 0,322. `sx` 1.
 - Fundo do rótulo: o revisor recusou na rodada 7 (#8D3198, 68%, escuro demais). Versão nova editada no ChatGPT: #D078D1 (43%). Na foto real é #D47DDA (43%). Bebida sem mudança (62% e 73%).
-- O revisor achou uma fenda transparente no canto de cima da tampa (linhas 43 a 45 do recorte): no 33/6 a linha do mapa aparecia por ela. A opacidade da tampa foi refeita com `ferramentas/tampa.py`, a partir dos pixels brancos da própria imagem de estúdio, sem mudar cor.
+- O revisor achou uma fenda transparente no canto de cima da tampa (linhas 43 a 45 do recorte): no 33/6 a linha do mapa aparecia por ela. A opacidade da tampa foi refeita com `ferramentas/tampa.py`, a partir dos pixels brancos da própria imagem de estúdio, sem mudar cor. O revisor aprovou o conserto na mesma noite.
 - Situação: rótulo novo aprovado (rodada 8, média 4,6) e publicado em 07/12 (Pages fd973cd9). Posts 33/6, 54/1 e 54/2.
 
 ### Blueberry & Flor Fada Azul
@@ -176,7 +176,37 @@ A tabela que os geradores usam está em `garrafas-reais.mjs`, com `produtoReal()
 - O revisor achou uma cunha cinza nos cantos de cima da tampa, que vinha do `reto`. O recorte foi refeito com o `reto` corrigido.
 - Situação: aprovada (rodada 7, média 4,6) e publicada em 07/12. Post 63/2.
 
+## Cenas do ChatGPT (Stories e Natal)
+
+A cena é a garrafa real dentro de um ambiente, gerada pelo ChatGPT com a foto de estúdio como referência. Ela fica em `2026-12-02-stories/cenas/` (Stories) ou `2026-12-07-natal/cenas/`. As regras de cor são as mesmas da garrafa: rótulo e bebida até cerca de 5 pontos da foto real.
+
+- **abre-1208 (Blueberry):** aprovada e publicada em 07/12 (Pages fcca624c).
+- **abre-1209 (Hibisco no café):**
+  - Job A, versão 4.
+  - O ChatGPT tirou o fio "—•—" que fica sob o "500 ml" no rótulo impresso. O fio foi redesenhado por código, só ele, com a geometria da foto de estúdio (`/private/tmp/claude-501/s/444728792862/scratchpad/fio.py`, creme #f7c5c4). A cor do rótulo não foi mexida.
+  - Revisor: 49/55 antes do fio. Publicada em 07/12 (Pages 18b1cb0b) para 09/12, com `desce: 80`.
+- **abre-1210 (geladeira com Maçã, Goiaba e Manga):**
+  - Job B, versão 3. Passou depois de gerar a cena de novo, do zero, com as três fotos de estúdio anexadas.
+  - Revisor: 50/55. Publicada em 07/12 para 10/12.
+- **abre-1211 (Maçã ao lado do chá gelado):**
+  - Job E, versão 2: `cenas/candidatas/abre-1211-maca-v2.png`. Rótulo a cerca de 3 pontos do real, bebida cerca de 7 acima.
+  - A garrafa ocupa 81% da altura e não cabe no modelo abre.
+  - Versão 3 (nova geração, com a garrafa menor): tampa a 18% do topo, garrafa com 58% da altura. Rótulo 79% (o real tem 75%); bebida 66% em cima e 78% embaixo (na real, 59% e 73%). O revisor recusou com 49/55: Produto 3 por causa da bebida e a faixa creme de 40 px no topo.
+  - Versão 4 (Edit no ChatGPT, só a bebida, sem anexo): bebida #E7B955 (63%) em cima e #E6A944 (70%) embaixo. O rótulo seguiu igual, conferido letra por letra. Foram cortados 31 px de cada lado (só geometria) para a foto sangrar até o topo com `desce: 0`; a tampa fica em y 258 no Story.
+  - A frase passou a ser "Na fermentação, a cultura viva deixa o chá ácido e naturalmente gaseificado.", porque "gás natural" também quer dizer combustível.
+  - Situação: aprovada pelo revisor com 50/55 e publicada em 07/12 (Pages 0824cc08) para 11/12. Arquivos: `cenas/abre-1211-maca.png`, com a v2, a v3 e a v4 em `cenas/candidatas/` (só no checkout da Mesa, fora do git).
+  - O revisor sugeriu, sem bloquear: condensação na garrafa e a maçã e a canela ao lado dela, não do copo. Vale para a próxima cena com chá gelado.
+  - Conta do modelo abre: a foto começa em y = `desce`; o texto acaba em 1580; a foto acaba 40 px antes do texto. Com título de 2 linhas e frase de 2 linhas, a garrafa precisa ter no máximo uns 65% da altura da imagem 4:5, com a tampa a pelo menos 19% do topo (com `desce` 0).
+- **Natal (capa e véspera):** não aprovadas.
+  - Capa: rótulos e bebidas de 17 a 29 pontos acima.
+  - Véspera: o Edit escreveu "CARIAMOMO" e depois "CARLAMOMO" no rótulo, e a bebida chegou a 86%.
+
+Lições das cenas:
+- O Edit do ChatGPT muda o texto do rótulo. Na Goiaba pôs uma barra "|" no rodapé e serifa no "500 ml"; na Rosas trocou "CARDAMOMO". Reler o rótulo letra por letra depois de cada edição.
+- Depois de duas edições ruins, gerar de novo do zero com as fotos de estúdio anexadas, em vez de editar mais uma vez.
+- Pedir no primeiro pedido o tamanho da garrafa no quadro: tampa a cerca de 20% do topo e garrafa com 55 a 60% da altura.
+
 ## Faltam
 
 - Frutas Vermelhas e Imunidade: não há foto legível. Pedir as fotos ao dono.
-- Cardápio (posts 38 a 41): o gerador ainda usa os renders.
+- Cardápio: as capas 39, 40 e 41 usam as garrafas reais desde 07/12 (Pages 18b1cb0b). A 38 sai em 08/12 com os renders. Frutas Vermelhas e Imunidade seguem em render em todas.

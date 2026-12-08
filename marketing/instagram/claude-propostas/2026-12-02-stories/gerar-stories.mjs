@@ -183,7 +183,8 @@ const DIAS = {
     {id: 'kit-1210', tipo: 'kit', sabor: 'lavanda-limao', ...KIT, titulo: 'Tenha a Kombú sempre na geladeira.', frase: 'Monte o kit com cinco garrafas ou mais.', garrafas: ['rosas-cardamomo', 'maracuja', 'pera-alecrim']},
   ],
   '2026-12-11': [
-    {id: 'abre-1211', tipo: 'abre', post: '15-maca-canela', n: 1, desce: -150, sabor: 'maca-canela', olho: 'O que é kombucha', titulo: 'Chá gelado e kombucha são bebidas diferentes.', frase: 'Na fermentação, a cultura viva deixa o chá ácido e com gás natural.'},
+    // 07/12: cena antiga (garrafa em render, chá gelado da cor da garrafa) levou 37/55; entra a cena do ChatGPT com a garrafa real (Job E v4, bebida editada no ChatGPT, 31 px cortados de cada lado para a foto sangrar até o topo com a tampa em y 259).
+    {id: 'abre-1211', tipo: 'abre', post: '15-maca-canela', n: 1, foto: 'cenas/abre-1211-maca.png', desce: 0, sabor: 'maca-canela', olho: 'O que é kombucha', titulo: 'Chá gelado e kombucha são bebidas diferentes.', frase: 'Na fermentação, a cultura viva deixa o chá ácido e naturalmente gaseificado.'},
     {id: 'ensina-1211', tipo: 'ensina', sabor: 'flor-fada-blueberry', olho: 'Ingrediente', titulo: 'A flor fada azul muda de cor com a acidez.', tam: 86, frase: 'É azul na água e fica roxa com limão. Na Kombú, ela encontra a acidez da fermentação e o blueberry.', h: 800},
     {id: 'kit-1211', tipo: 'kit', sabor: 'frutas-vermelhas', ...KIT, stickerY: 930, titulo: 'Peça a Kombú da sua semana de treino.', tam: 88, frase: 'Cerca de 30 kcal por copo de 200 ml. Kits a partir de cinco garrafas de 500 ml, com entrega em Manaus.', garrafas: ['maracuja', 'pera-alecrim', 'rosas-cardamomo']},
   ],
