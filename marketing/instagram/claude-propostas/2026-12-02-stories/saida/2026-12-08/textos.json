@@ -1,0 +1,26 @@
+[
+ {
+  "id": "abre-1208",
+  "tipo": "abre",
+  "olho": "O que é kombucha",
+  "titulo": "O gás nasce na fermentação.",
+  "frase": "Ele se forma enquanto a cultura viva fermenta o chá. Nenhum gás é adicionado.",
+  "sabor": "flor-fada-blueberry"
+ },
+ {
+  "id": "ensina-1208",
+  "tipo": "ensina",
+  "olho": "Para quem treina",
+  "titulo": "Cerca de 30 kcal por copo de 200 ml.",
+  "frase": "Valor das tabelas nutricionais da Kombú, nos oito sabores medidos.",
+  "sabor": "maracuja"
+ },
+ {
+  "id": "kit-1208",
+  "tipo": "kit",
+  "olho": "Onde comprar",
+  "titulo": "Misture sabores no mesmo kit.",
+  "frase": "São 5 garrafas ou mais, com entrega em Manaus.",
+  "sabor": "pera-alecrim"
+ }
+]

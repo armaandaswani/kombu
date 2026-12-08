@@ -1,0 +1,26 @@
+[
+ {
+  "id": "abre-1209",
+  "tipo": "abre",
+  "olho": "Em poucas palavras",
+  "titulo": "A kombucha é um refrigerante natural saudável.",
+  "frase": "Ela é feita a partir da fermentação do chá com uma cultura de bactérias do bem.",
+  "sabor": "hibisco-anis"
+ },
+ {
+  "id": "ensina-1209",
+  "tipo": "ensina",
+  "olho": "Ingrediente",
+  "titulo": "O jasmim perfuma o chá há cerca de mil anos.",
+  "frase": "A tradição vem de Fuzhou, na China. A flor também está na nossa Manga & Jasmim.",
+  "sabor": "manga-jasmim"
+ },
+ {
+  "id": "kit-1209",
+  "tipo": "kit",
+  "olho": "Para provar em casa",
+  "titulo": "Um kit com os seus sabores.",
+  "frase": "Peça no site, a partir de 5 garrafas, com entrega em Manaus.",
+  "sabor": "maca-canela"
+ }
+]

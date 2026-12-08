@@ -120,6 +120,13 @@ Dê mais espaço no lote ao assunto, formato e tipo de cena que funcionaram melh
 
 **VISUAL DO FEED (dono, 01/12/2026, noite):** aprovado o "recorte claro + mapa" do post 44 (`claude-propostas/2026-12-01-rota/gerar-mapa.mjs`): fundo claro chapado na cor do sabor, mapa real com a terra num tom mais fundo da mesma cor (nunca cinza), título Plus Jakarta 800, uma frase em Radley itálico, pin vermelho com etiqueta branca, uma linha que segue a geografia de verdade, garrafa limpa com sombra de contato. O `gerar.mjs` antigo (fundo escuro em degradê) está proibido: o dono o chamou de sujo. **Até existir um gerador de lote nesse visual, a rodada automática não produz feed novo**: registra no diário "feed em espera de gerador no visual aprovado" e segue com os Stories.
 
+**VARIEDADE E TOKENS (dono, 07/12/2026).** O dono achou que o feed estava "caindo na mesmice de sempre - mesmo estilo, sem grandes variações" e pediu o ChatGPT no fluxo. Também pediu para poupar os tokens dele, usando um subagente num modelo mais barato.
+- A partir da rodada de 08/12, cada lote tem pelo menos uma peça com cena do ChatGPT (cena real com a garrafa de verdade), além das peças no "recorte claro + mapa". Exemplos: mesa, quadra, geladeira de café, ceia.
+- A garrafa de referência é a imagem de estúdio aprovada em `2026-12-05-fotos-reais/imagens/kombu-gpt-<sabor>-estudio.png`. Frutas Vermelhas e Imunidade ficam fora, porque não têm garrafa real.
+- Quem pilota o ChatGPT no Chrome é um `Agent` com `model: "sonnet"`, com o brief fechado: prompt, referências, alvos de cor (`2026-12-05-fotos-reais/ferramentas/rotcor.py`), texto do rótulo palavra por palavra e no máximo 3 edições.
+- A direção criativa, a autocrítica e o revisor independente continuam no modelo principal.
+- Cena com visual novo, que o dono ainda não aprovou, vai a ele como opção antes da fila.
+
 Mistura de cada lote (SISTEMA EDITORIAL de 01/12). Antes, abra o `Banco de referências.md` do vault e escolha 1 ou 2 mecânicas para o lote (dono, 01/12: "quero que você também pegue e estude o que está dando certo para os outros"):
 - **2 que explicam o que é kombucha**, cada um por um ângulo diferente: não é suco; de onde vem o gás; a cultura viva; por que fica gelada; o que tem no copo, com número.
 - **1 para quem treina**, com cena de esporte e o número de calorias lado a lado. Sem promessa de efeito no corpo.

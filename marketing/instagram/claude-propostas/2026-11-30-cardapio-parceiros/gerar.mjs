@@ -7,6 +7,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { produtoReal } from '../2026-12-05-fotos-reais/garrafas-reais.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ig = path.resolve(here, '../..');
@@ -60,6 +61,18 @@ const LEMA = 'Kombucha é um chá fermentado: levemente ácido, refrescante e co
 
 const ramo = (w = 300) => `<svg class="ramo" width="${w}" viewBox="0 0 230 24" aria-hidden="true"><g fill="none" stroke="#B8913F" stroke-width="1.1" stroke-linecap="round"><path d="M4 12H92M138 12H226"/></g><rect x="111.5" y="8.5" width="7" height="7" transform="rotate(45 115 12)" fill="#B8913F"/><circle cx="101" cy="12" r="1.6" fill="#B8913F"/><circle cx="129" cy="12" r="1.6" fill="#B8913F"/></svg>`;
 const garrafa = (s, agridoce) => (agridoce ? img(`t-${s[0]}.png`) : oficial(s[1]));
+// 07/12/2026 (dono: "faz outras garrafas pelo chatgpt para ficarem realisticas"): na prateleira das garrafas oficiais entra o
+// recorte real do ChatGPT (garrafas-reais.mjs), do mesmo tamanho e na mesma base do render; Frutas Vermelhas e Imunidade
+// seguem com o render (sem garrafa real aprovada). O slot tem a largura do render (1/3 da altura), para o espaçamento não mudar.
+const naPrateleira = (s, agridoce, uma) => {
+  if (agridoce) return `<img src="${garrafa(s, true)}" alt="">`;
+  // Garrafa única (Anntipastti): revisor 07/12 recusou a de 265 px ("a marca parece pequena", rótulo ilegível). Agora
+  // 400 px, sem o ornamento, com avatar menor e o bloco de texto mais alto (.capa.uma).
+  const h = uma ? 400 : 225;
+  const w = Math.round(h / 3);
+  const real = produtoReal(s[1], h, w / 2, h, { sombra: false });
+  return real ? `<div class="slot" style="width:${w}px;height:${h}px">${real}</div>` : `<img src="${oficial(s[1])}" alt="">`;
+};
 
 const CSS = `${fonts}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -79,7 +92,10 @@ body{color:var(--tinta);background:#EADED8 url(${img('papel.jpg')}) center/cover
 .capa .prateleira{position:absolute;left:60px;right:60px;bottom:235px;height:240px;display:flex;justify-content:space-between;align-items:flex-end}
 .capa .prateleira img{height:220px;filter:drop-shadow(0 5px 4px rgba(60,40,30,.28))}
 .capa .prateleira.of img{height:225px}
-.capa .prateleira.uma{justify-content:center;left:390px;right:390px;height:300px}.capa .prateleira.uma img{height:290px}
+.capa.uma{padding-top:40px}.capa.uma .avatar{width:180px;height:180px}
+.capa .prateleira.uma{justify-content:center;left:422px;right:422px;height:410px;bottom:180px}.capa .prateleira.uma img{height:400px}
+.capa .sob.uma{bottom:44px;padding:0 150px}.capa .sob.uma h2{line-height:1.25;text-wrap:balance}
+.capa .prateleira .slot{position:relative;flex:none}
 .capa .prateleira::after{content:'';position:absolute;left:-12px;right:-12px;bottom:-1px;height:2px;background:var(--ouro)}
 .capa .sob{position:absolute;left:0;right:0;bottom:112px;text-align:center}
 .capa .sob h2{font-family:'Playfair Display',serif;font-weight:700;font-size:38px}
@@ -108,10 +124,10 @@ const capa = (p) => {
   const topo = p.logo ? `<img class="agri" src="${img(p.logo)}" alt="${p.nome}">`
     : p.avatar ? `<div class="avatar"><img src="${img(p.avatar)}" alt=""></div><h1 class="nome curto">${p.nome}</h1>`
     : `<h1 class="nome">${p.nome}</h1>`;
-  return `<section class="capa">${topo}<p class="apresenta">apresenta</p><img class="kombu" src="${img('k-assinatura.png')}" alt="Kombú">
-<h2 class="tag">${TAG}</h2><p class="lema">${LEMA}</p>${ramo(330)}
-<div class="prateleira${p.agridoce ? '' : ' of'}${p.so ? ' uma' : ''}">${(p.so ? SABORES.filter((s) => p.so.includes(s[1])) : SABORES).map((s) => `<img src="${garrafa(s, p.agridoce)}" alt="">`).join('')}</div>
-<div class="sob"><h2>${p.so ? `${SABORES.find((s) => s[1] === p.so[0])[2]}, em garrafa de ${ml} ml.` : `Doze sabores, em garrafas de ${ml} ml.`}</h2>${process.env.POST === '1' ? '' : '<p>Pergunte quais sabores estão disponíveis no dia.</p>'}</div></section>`;
+  return `<section class="capa${p.so ? ' uma' : ''}">${topo}<p class="apresenta">apresenta</p><img class="kombu" src="${img('k-assinatura.png')}" alt="Kombú">
+<h2 class="tag">${TAG}</h2><p class="lema">${LEMA}</p>${p.so ? '' : ramo(330)}
+<div class="prateleira${p.agridoce ? '' : ' of'}${p.so ? ' uma' : ''}">${(p.so ? SABORES.filter((s) => p.so.includes(s[1])) : SABORES).map((s) => naPrateleira(s, p.agridoce, p.so)).join('')}</div>
+<div class="sob${p.so ? ' uma' : ''}"><h2>${p.so ? `A escolha da casa é a ${SABORES.find((s) => s[1] === p.so[0])[2].replace(/ /g, ' ')}, em garrafa de ${ml} ml.` : `Doze sabores, em garrafas de ${ml} ml.`}</h2>${process.env.POST === '1' ? '' : '<p>Pergunte quais sabores estão disponíveis no dia.</p>'}</div></section>`;
 };
 
 const sabores = () => {

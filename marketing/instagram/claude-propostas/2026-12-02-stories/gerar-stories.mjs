@@ -10,6 +10,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { GPT, produtoReal } from '../2026-12-05-fotos-reais/garrafas-reais.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const site = path.resolve(here, '../../../..');
@@ -49,9 +50,19 @@ body{position:relative;font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-s
 const tp = (s) => String(s).replace(/([^\s<>])([.,;:?])(?=\s|$)/g, '$1<span class="p">$2</span>');
 
 // Garrafa apoiada: sombra de contato e reflexo curto no palco.
+// Desde 07/12/2026 (dono: "faz outras garrafas pelo chatgpt para ficarem realisticas"), o sabor que tem garrafa real
+// aprovada usa o recorte do ChatGPT (garrafas-reais.mjs); h continua sendo a altura da tampa à base. Frutas Vermelhas e
+// Imunidade, ainda sem foto, ficam com o render oficial.
 const produto = (sabor, h, cx, base, escuro = false) => {
   const w = h / 3;
   const sombra = `<div style="position:absolute;left:${cx - w * 0.8}px;top:${base - 22}px;width:${w * 1.6}px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,${escuro ? .55 : .28}),rgba(0,0,0,0))"></div>`;
+  const k = GPT[sabor];
+  if (k) {
+    // Reflexo: o mesmo recorte espelhado na linha da base (o recorte tem a sombra de contato abaixo da base).
+    const e = h / k.alt;
+    const reflexoReal = `<img src="${k.src}" style="position:absolute;left:${cx - k.cx * e * k.sx}px;top:${base - 2 - (k.h - k.base) * e}px;width:${k.w * e * k.sx}px;height:${k.h * e}px;transform:scaleY(-1);opacity:${escuro ? .16 : .12};-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 18%)">`;
+    return reflexoReal + sombra + produtoReal(sabor, h, cx, base, { sombra: false });
+  }
   const reflexo = `<img src="${garrafa(sabor)}" style="position:absolute;left:${cx - w / 2}px;top:${base - 2}px;height:${h}px;transform:scaleY(-1);opacity:${escuro ? .16 : .12};-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 18%)">`;
   return reflexo + sombra + `<img src="${garrafa(sabor)}" style="position:absolute;left:${cx - w / 2}px;top:${base - h}px;height:${h}px">`;
 };
@@ -64,7 +75,7 @@ const palco = (cor, topo = 1560) => `<div style="position:absolute;left:0;right:
 function abre(f) {
   const [claro, escuro] = TOM[f.sabor];
   return `<div style="position:absolute;inset:0;background:${claro}"></div>
-<img data-foto data-desce="${f.desce || 0}" src="${cena(f.post, f.n)}" style="position:absolute;left:0;top:${f.desce || 0}px;width:${W}px;height:1350px;object-fit:cover;object-position:50% 0%">
+<img data-foto data-desce="${f.desce || 0}" src="${f.foto ? url(path.join(here, f.foto)) : cena(f.post, f.n)}" style="position:absolute;left:0;top:${f.desce || 0}px;width:${W}px;height:1350px;object-fit:cover;object-position:50% 0%">
 <div data-bloco style="position:absolute;left:84px;right:84px;top:1388px;color:${escuro}">
  <div class="olho">${f.olho}</div>
  <div class="tit" style="font-size:${f.tam || 78}px;margin-top:22px">${tp(f.titulo)}</div>
@@ -156,22 +167,23 @@ const DIAS = {
     {id: 'kit-1207', tipo: 'kit', sabor: 'lavanda-limao', ...KIT, titulo: 'Do site para a sua geladeira.', frase: 'Escolha os sabores e receba em Manaus.', garrafas: ['manga-jasmim', 'maca-canela', 'goiaba']},
   ],
   '2026-12-08': [
-    {id: 'abre-1208', tipo: 'abre', post: '07-flor-fada-azul', n: 1, sabor: 'flor-fada-blueberry', olho: 'O que é kombucha', titulo: 'O gás nasce na fermentação.', frase: 'Ele se forma enquanto a cultura viva fermenta o chá. Nenhum gás é adicionado.'},
+    {id: 'abre-1208', tipo: 'abre', post: '07-flor-fada-azul', n: 1, foto: 'cenas/abre-1208-blueberry.png', sabor: 'flor-fada-blueberry', olho: 'O que é kombucha', titulo: 'O gás nasce na fermentação.', frase: 'Ele se forma enquanto a cultura viva fermenta o chá. Nenhum gás é adicionado.'},
     {id: 'ensina-1208', tipo: 'ensina', sabor: 'maracuja', olho: 'Para quem treina', titulo: 'Cerca de 30 kcal por copo de 200 ml.', tam: 90, frase: 'Valor das tabelas nutricionais da Kombú, nos oito sabores medidos.', h: 760},
-    {id: 'kit-1208', tipo: 'kit', sabor: 'pera-alecrim', ...KIT, olho: 'Onde comprar', titulo: 'Misture sabores no mesmo kit.', frase: 'São 5 garrafas ou mais, com entrega em Manaus.', garrafas: ['maracuja', 'frutas-vermelhas', 'manga-jasmim']},
+    {id: 'kit-1208', tipo: 'kit', sabor: 'pera-alecrim', ...KIT, olho: 'Onde comprar', titulo: 'Misture sabores no mesmo kit.', frase: 'São 5 garrafas ou mais, com entrega em Manaus.', garrafas: ['maracuja', 'hibisco-anis', 'manga-jasmim']},
   ],
   '2026-12-09': [
-    {id: 'abre-1209', tipo: 'abre', post: '05-frutas-vermelhas', n: 1, sabor: 'frutas-vermelhas', olho: 'Muita gente acha que é marca', titulo: 'Kombucha é o nome da bebida.', frase: 'É um chá fermentado. A Kombú é a kombucha que fazemos em Manaus.'},
+    // 07/12: o texto antigo ("Kombucha é o nome da bebida") saiu com o post 61, que o dono achou forçado; entra a definição dele no 53/3.
+    {id: 'abre-1209', tipo: 'abre', post: '05-frutas-vermelhas', n: 1, foto: 'cenas/abre-1209-hibisco.png', desce: 80, sabor: 'hibisco-anis', olho: 'Em poucas palavras', titulo: 'A kombucha é um refrigerante natural saudável.', frase: 'Ela é feita a partir da fermentação do chá com uma cultura de bactérias do bem.'},
     {id: 'ensina-1209', tipo: 'ensina', sabor: 'manga-jasmim', olho: 'Ingrediente', titulo: 'O jasmim perfuma o chá há cerca de mil anos.', tam: 86, frase: 'A tradição vem de Fuzhou, na China. A flor também está na nossa Manga & Jasmim.', h: 740},
     {id: 'kit-1209', tipo: 'kit', sabor: 'maca-canela', ...KIT, titulo: 'Um kit com os seus sabores.', frase: 'Peça no site, a partir de 5 garrafas, com entrega em Manaus.', garrafas: ['hibisco-anis', 'flor-fada-blueberry', 'pera-alecrim']},
   ],
   '2026-12-10': [
-    {id: 'abre-1210', tipo: 'abre', post: '08-revenda', n: 1, desce: -150, sabor: 'goiaba', olho: 'Por que está sempre gelada', titulo: 'A Kombú não tem conservante.', dado: 'É chá fermentado por uma cultura viva. Por isso fica entre 0 e 5 °C, da produção ao seu copo.'},
+    {id: 'abre-1210', tipo: 'abre', post: '08-revenda', n: 1, foto: 'cenas/abre-1210-revenda.png', desce: -150, sabor: 'goiaba', olho: 'Por que está sempre gelada', titulo: 'A Kombú não tem conservante.', dado: 'Por isso ela fica entre 0 e 5 °C, da produção ao seu copo.'},
     {id: 'ensina-1210', tipo: 'ensina', comparar: true, outro: ['Suco de laranja', 70], sabor: 'hibisco-anis', olho: 'Muita gente acha que é suco', titulo: 'O suco de laranja tem mais que o dobro das calorias da Kombú.', tam: 76, fonte: 'Fonte: tabelas nutricionais da Kombú e Tabela TACO, por copo de 200 ml.'},
     {id: 'kit-1210', tipo: 'kit', sabor: 'lavanda-limao', ...KIT, titulo: 'Tenha a Kombú sempre na geladeira.', frase: 'Monte o kit com cinco garrafas ou mais.', garrafas: ['rosas-cardamomo', 'maracuja', 'pera-alecrim']},
   ],
   '2026-12-11': [
-    {id: 'abre-1211', tipo: 'abre', post: '15-maca-canela', n: 1, desce: -150, sabor: 'maca-canela', olho: 'O que é kombucha', titulo: 'Kombucha não é chá gelado.', frase: 'Na fermentação, a cultura viva deixa o chá ácido e com gás natural.'},
+    {id: 'abre-1211', tipo: 'abre', post: '15-maca-canela', n: 1, desce: -150, sabor: 'maca-canela', olho: 'O que é kombucha', titulo: 'Chá gelado e kombucha são bebidas diferentes.', frase: 'Na fermentação, a cultura viva deixa o chá ácido e com gás natural.'},
     {id: 'ensina-1211', tipo: 'ensina', sabor: 'flor-fada-blueberry', olho: 'Ingrediente', titulo: 'A flor fada azul muda de cor com a acidez.', tam: 86, frase: 'É azul na água e fica roxa com limão. Na Kombú, ela encontra a acidez da fermentação e o blueberry.', h: 800},
     {id: 'kit-1211', tipo: 'kit', sabor: 'frutas-vermelhas', ...KIT, stickerY: 930, titulo: 'Peça a Kombú da sua semana de treino.', tam: 88, frase: 'Cerca de 30 kcal por copo de 200 ml. Kits a partir de cinco garrafas de 500 ml, com entrega em Manaus.', garrafas: ['maracuja', 'pera-alecrim', 'rosas-cardamomo']},
   ],
