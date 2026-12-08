@@ -195,6 +195,7 @@ A cena é a garrafa real dentro de um ambiente, gerada pelo ChatGPT com a foto d
     - o "500 ml" saiu com serifa, e no impresso é sem serifa;
     - com 6× de zoom, o acento de "AMAZÔNIA" fica ambíguo e "GASEIFICADA" sai um pouco deformada (no celular não se vê).
     - Corrigir na próxima geração.
+    - Dono, 08/12/2026: "Deixar como está". O Story de 09/12 sai com o "500 ml" serifado; na próxima cena do Hibisco, pedir o "500 ml" sem serifa já no 1º pedido.
   - Publicada em 07/12 (Pages c4eec52e). Arquivo: `cenas/abre-1209-hibisco.png`. A v4 com o fio, a v5, a v6 e a v7 estão em `cenas/candidatas/`.
 - **abre-1210 (geladeira com Maçã, Goiaba e Manga):**
   - Job B, versão 3. Passou depois de gerar a cena de novo, do zero, com as três fotos de estúdio anexadas.

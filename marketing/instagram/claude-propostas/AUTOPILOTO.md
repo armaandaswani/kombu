@@ -124,7 +124,11 @@ Dê mais espaço no lote ao assunto, formato e tipo de cena que funcionaram melh
 - A partir da rodada de 08/12, cada lote tem pelo menos uma peça com cena do ChatGPT (cena real com a garrafa de verdade), além das peças no "recorte claro + mapa". Exemplos: mesa, quadra, geladeira de café, ceia.
 - A garrafa de referência é a imagem de estúdio aprovada em `2026-12-05-fotos-reais/imagens/kombu-gpt-<sabor>-estudio.png`. Frutas Vermelhas e Imunidade ficam fora, porque não têm garrafa real.
 - Quem pilota o ChatGPT no Chrome é um `Agent` com `model: "sonnet"`, com o brief fechado: prompt, referências, alvos de cor (`2026-12-05-fotos-reais/ferramentas/rotcor.py`), texto do rótulo palavra por palavra e no máximo 3 edições.
-- A direção criativa, a autocrítica e o revisor independente continuam no modelo principal.
+- **Divisão de modelos (dono, 08/12/2026):** "Conseguimos usar o opus como a cabeça e revisor e os executores (trabalho manual) seja por um outro mais barato".
+  - **Cabeça** (modelo principal, Opus): plano do lote, direção criativa, todo texto (inclusive o passe de texto), `autocritica-criativa`, decisões, diário e relatório.
+  - **Revisor independente:** `Agent` com `model: "opus"`.
+  - **Executores:** `Agent` com `model: "sonnet"` e brief fechado (o que fazer, os comandos, o que conferir, o que devolver). São trabalho de executor: pilotar o ChatGPT; rodar geradores, `integrar.mjs`, `render-stories.mjs` e `prepare-publish.mjs`; fazer os deploys do Pages e do Worker com a conferência de md5; medir cor e tamanho da garrafa. O executor não muda texto nem decide arte: devolve o resultado e os caminhos, e a cabeça olha antes de seguir.
+  - Um `Agent` novo para cada tarefa, em vez de retomar um que já está longo.
 - Antes de pedir uma cena, leia a seção "Cenas do ChatGPT" de `2026-12-05-fotos-reais/GARRAFAS.md`. Ela traz a conta do modelo abre e as lições de 07/12:
   - no primeiro pedido, diga o tamanho da garrafa: tampa a cerca de 20% do topo e garrafa com 55 a 60% da altura;
   - corrija a cor só com o Edit e releia o rótulo letra por letra depois;
