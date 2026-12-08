@@ -183,6 +183,14 @@ Regras do dono que não negociam:
     - fragmento de efeito: "Nenhum corante.";
     - "X ou Y?" seco: "Herbal ou frutado?".
   - Frases que se completam, sem soar robótico.
+  - **Passe de texto completo (desde 08/12/2026, a pedido do dono: "improve the way our content is").** Títulos, legendas e Stories, nesta ordem:
+    1. `viral-hooks` audita a abertura (1ª linha da legenda, lâmina 1, quadro 1 do Story);
+    2. `dumbify`, só quando a peça explica o que é kombucha ou a fermentação;
+    3. `anti-ai-writing` audita;
+    4. `humanizer` reescreve por último;
+    5. o leitor sem contexto revisa.
+    - Sequência de Stories ou de lâminas: a Dança ("mas/por isso") e o Ritmo do `storytelling`. Reel com fala: `storytelling` dentro do `editor-de-video`. Respostas por mensagem: só o `humanizer`.
+    - As quatro skills têm "Regras da casa" no topo: este arquivo manda, palavra do dono e frase do "Escreva assim" não se reescrevem, e todo relatório traz a linha "Alegação de marca". Se uma correção sugerida bater numa regra daqui, vale a regra daqui.
 
 ### VOICE PROFILE (dono, 30/11/2026)
 Pedido do dono: "um posicionamento que seja mais premium, e mais elegante, só que faça sentido". Ele chamou de "toddler" os Stories de 20/11 a 03/12, que repetiam três fórmulas. A regra antiga "prefira pergunta direta" virou fórmula e saiu.
@@ -292,7 +300,7 @@ Mantenha sempre **5 dias de Stories prontos**. Em 06/11 uma rodada falhou e quas
 1. `cd claude-propostas/stories && node stories.mjs biblioteca`. Atualiza a lista de cenas: entra toda cena nova do feed.
 2. `node stories.mjs planejar <dia> <n>`. Salve cada dia em `dias/<data>.json`.
 3. Escreva os textos de cada arte (`title`, `body`, e também `kicker`, `cta`, `itens`, `opcoes` quando o formato usar).
-   - Escreva no VOICE PROFILE do passo 4 (os exemplos de 01 a 03/12 estão lá) e passe os textos pela skill `humanizer`. As fórmulas banidas valem aqui também.
+   - Escreva no VOICE PROFILE do passo 4 (os exemplos de 01 a 03/12 estão lá) e faça o passe de texto completo do passo 4: `viral-hooks` no quadro 1, `dumbify` se o quadro explica, `anti-ai-writing`, `humanizer` por último; no dia, o Ritmo do `storytelling` entre os 3 quadros. As fórmulas banidas valem aqui também.
    - Varie as chamadas de interação ("Mande a sua escolha por mensagem.", "Conte por mensagem..."). Nunca "Responda este Story".
    - Nos formatos parceiro e pergunta, siga `2026-11-03-direcao-criativa/STORIES-INTERACAO.md`, mas com a voz nova.
    - Em parceiro, nunca afirme que um sabor está disponível; endereço só se estiver no vault. Nunca escreva "vegano" (vale só como parte do nome ou do @ do parceiro).
