@@ -129,7 +129,7 @@ Dê mais espaço no lote ao assunto, formato e tipo de cena que funcionaram melh
   - no primeiro pedido, diga o tamanho da garrafa: tampa a cerca de 20% do topo e garrafa com 55 a 60% da altura;
   - corrija a cor só com o Edit e releia o rótulo letra por letra depois;
   - se a tampa passar dos 250 px, corte os lados em vez de usar `desce` positivo;
-  - ao revisor, dê a foto real como referência de cor.
+  - ao revisor, dê como referência de cor os números da garrafa real que estão no `GARRAFAS.md`. A foto crua do dono só serve onde o `Sabores.md` confia na luz dela (no Hibisco e no Blueberry, não). A imagem de estúdio serve só para o desenho do rótulo.
 - Cena com visual novo, que o dono ainda não aprovou, vai a ele como opção antes da fila.
 
 Mistura de cada lote (SISTEMA EDITORIAL de 01/12). Antes, abra o `Banco de referências.md` do vault e escolha 1 ou 2 mecânicas para o lote (dono, 01/12: "quero que você também pegue e estude o que está dando certo para os outros"):

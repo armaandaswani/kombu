@@ -191,7 +191,10 @@ A cena é a garrafa real dentro de um ambiente, gerada pelo ChatGPT com a foto d
   - Versão 7 (Edit só de cor na v6): rótulo #E85568 (62–63%, o real tem 66%); bebida #AE2E32 (73%) em cima e #A1272E (75%) embaixo (o real tem cerca de 75%). Texto conferido.
   - Usada com `desce: 0`, sem faixa no topo; a tampa fica em y 321 no Story. A frase quebra depois de "chá" (espaços fixos em "com uma cultura").
   - Revisor: 50/55 com Produto 3, porque achou que as linhas pequenas do rótulo impresso eram sem serifa. Na referência de estúdio elas têm serifa; ele reconferiu e deu 52/55, APROVA.
-  - Desvio que ficou: o "500 ml" saiu com serifa, e no impresso é sem serifa. Corrigir na próxima geração.
+  - Desvios que ficaram:
+    - o "500 ml" saiu com serifa, e no impresso é sem serifa;
+    - com 6× de zoom, o acento de "AMAZÔNIA" fica ambíguo e "GASEIFICADA" sai um pouco deformada (no celular não se vê).
+    - Corrigir na próxima geração.
   - Publicada em 07/12 (Pages c4eec52e). Arquivo: `cenas/abre-1209-hibisco.png`. A v4 com o fio, a v5, a v6 e a v7 estão em `cenas/candidatas/`.
 - **abre-1210 (geladeira com Maçã, Goiaba e Manga):**
   - Job B, versão 3. Passou depois de gerar a cena de novo, do zero, com as três fotos de estúdio anexadas.
