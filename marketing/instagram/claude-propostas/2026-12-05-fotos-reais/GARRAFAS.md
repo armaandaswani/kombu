@@ -185,6 +185,14 @@ A cena é a garrafa real dentro de um ambiente, gerada pelo ChatGPT com a foto d
   - Job A, versão 4.
   - O ChatGPT tirou o fio "—•—" que fica sob o "500 ml" no rótulo impresso. O fio foi redesenhado por código, só ele, com a geometria da foto de estúdio (`/private/tmp/claude-501/s/444728792862/scratchpad/fio.py`, creme #f7c5c4). A cor do rótulo não foi mexida.
   - Revisor: 49/55 antes do fio. Publicada em 07/12 (Pages 18b1cb0b) para 09/12, com `desce: 80`.
+  - Um revisor novo recusou a versão com o fio: 48/55. Os motivos foram a faixa creme de 80 px no topo, o emblema com uma fatia no lugar da flor de 8 pétalas, as folhas cáqui e o "500 ml" branco e grosso. Saiu da fila.
+  - Versão 5 (cena nova, com a foto de estúdio anexada): rótulo certo, mas a garrafa ocupava 79% da altura.
+  - Versão 6 (mesmo chat, "afastar a câmera"): garrafa com 50% da altura e tampa a 24% do topo. Rótulo com 73–79% e bebida com 88%, acima da regra.
+  - Versão 7 (Edit só de cor na v6): rótulo #E85568 (62–63%, o real tem 66%); bebida #AE2E32 (73%) em cima e #A1272E (75%) embaixo (o real tem cerca de 75%). Texto conferido.
+  - Usada com `desce: 0`, sem faixa no topo; a tampa fica em y 321 no Story. A frase quebra depois de "chá" (espaços fixos em "com uma cultura").
+  - Revisor: 50/55 com Produto 3, porque achou que as linhas pequenas do rótulo impresso eram sem serifa. Na referência de estúdio elas têm serifa; ele reconferiu e deu 52/55, APROVA.
+  - Desvio que ficou: o "500 ml" saiu com serifa, e no impresso é sem serifa. Corrigir na próxima geração.
+  - Publicada em 07/12 (Pages c4eec52e). Arquivo: `cenas/abre-1209-hibisco.png`. A v4 com o fio, a v5, a v6 e a v7 estão em `cenas/candidatas/`.
 - **abre-1210 (geladeira com Maçã, Goiaba e Manga):**
   - Job B, versão 3. Passou depois de gerar a cena de novo, do zero, com as três fotos de estúdio anexadas.
   - Revisor: 50/55. Publicada em 07/12 para 10/12.
@@ -204,7 +212,8 @@ A cena é a garrafa real dentro de um ambiente, gerada pelo ChatGPT com a foto d
 Lições das cenas:
 - O Edit do ChatGPT muda o texto do rótulo. Na Goiaba pôs uma barra "|" no rodapé e serifa no "500 ml"; na Rosas trocou "CARDAMOMO". Reler o rótulo letra por letra depois de cada edição.
 - Depois de duas edições ruins, gerar de novo do zero com as fotos de estúdio anexadas, em vez de editar mais uma vez.
-- Pedir no primeiro pedido o tamanho da garrafa no quadro: tampa a cerca de 20% do topo e garrafa com 55 a 60% da altura.
+- Pedir no primeiro pedido o tamanho da garrafa no quadro: tampa a cerca de 20% do topo e garrafa com 55 a 60% da altura. Com a foto de estúdio anexada, o ChatGPT faz a garrafa enorme (79–81% da altura) mesmo assim. O que funcionou, nas duas vezes, foi um segundo pedido no mesmo chat: "afastar a câmera".
+- A cena gerada do zero vem saturada (bebida com 88% no Hibisco). A correção é um Edit só de cor, com o hex atual e o hex alvo no pedido.
 
 ## Faltam
 

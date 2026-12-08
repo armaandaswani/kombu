@@ -173,7 +173,7 @@ const DIAS = {
   ],
   '2026-12-09': [
     // 07/12: o texto antigo ("Kombucha é o nome da bebida") saiu com o post 61, que o dono achou forçado; entra a definição dele no 53/3.
-    {id: 'abre-1209', tipo: 'abre', post: '05-frutas-vermelhas', n: 1, foto: 'cenas/abre-1209-hibisco.png', desce: 80, sabor: 'hibisco-anis', olho: 'Em poucas palavras', titulo: 'A kombucha é um refrigerante natural saudável.', frase: 'Ela é feita a partir da fermentação do chá com uma cultura de bactérias do bem.'},
+    {id: 'abre-1209', tipo: 'abre', post: '05-frutas-vermelhas', n: 1, foto: 'cenas/abre-1209-hibisco.png', desce: 0, sabor: 'hibisco-anis', olho: 'Em poucas palavras', titulo: 'A kombucha é um refrigerante natural saudável.', frase: 'Ela é feita a partir da fermentação do chá com\u00a0uma\u00a0cultura de bactérias do bem.'},
     {id: 'ensina-1209', tipo: 'ensina', sabor: 'manga-jasmim', olho: 'Ingrediente', titulo: 'O jasmim perfuma o chá há cerca de mil anos.', tam: 86, frase: 'A tradição vem de Fuzhou, na China. A flor também está na nossa Manga & Jasmim.', h: 740},
     {id: 'kit-1209', tipo: 'kit', sabor: 'maca-canela', ...KIT, titulo: 'Um kit com os seus sabores.', frase: 'Peça no site, a partir de 5 garrafas, com entrega em Manaus.', garrafas: ['hibisco-anis', 'flor-fada-blueberry', 'pera-alecrim']},
   ],

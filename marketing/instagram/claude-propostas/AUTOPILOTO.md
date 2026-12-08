@@ -125,6 +125,11 @@ Dê mais espaço no lote ao assunto, formato e tipo de cena que funcionaram melh
 - A garrafa de referência é a imagem de estúdio aprovada em `2026-12-05-fotos-reais/imagens/kombu-gpt-<sabor>-estudio.png`. Frutas Vermelhas e Imunidade ficam fora, porque não têm garrafa real.
 - Quem pilota o ChatGPT no Chrome é um `Agent` com `model: "sonnet"`, com o brief fechado: prompt, referências, alvos de cor (`2026-12-05-fotos-reais/ferramentas/rotcor.py`), texto do rótulo palavra por palavra e no máximo 3 edições.
 - A direção criativa, a autocrítica e o revisor independente continuam no modelo principal.
+- Antes de pedir uma cena, leia a seção "Cenas do ChatGPT" de `2026-12-05-fotos-reais/GARRAFAS.md`. Ela traz a conta do modelo abre e as lições de 07/12:
+  - no primeiro pedido, diga o tamanho da garrafa: tampa a cerca de 20% do topo e garrafa com 55 a 60% da altura;
+  - corrija a cor só com o Edit e releia o rótulo letra por letra depois;
+  - se a tampa passar dos 250 px, corte os lados em vez de usar `desce` positivo;
+  - ao revisor, dê a foto real como referência de cor.
 - Cena com visual novo, que o dono ainda não aprovou, vai a ele como opção antes da fila.
 
 Mistura de cada lote (SISTEMA EDITORIAL de 01/12). Antes, abra o `Banco de referências.md` do vault e escolha 1 ou 2 mecânicas para o lote (dono, 01/12: "quero que você também pegue e estude o que está dando certo para os outros"):
