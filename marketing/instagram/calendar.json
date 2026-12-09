@@ -1144,6 +1144,58 @@
         "@divinaterramanaus"
       ],
       "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "64-como-servir",
+      "family": "lilas",
+      "format": "carrossel",
+      "heroFlavor": "lavanda-limao",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-64-como-servir-1.jpg",
+          "bg": "arte-1",
+          "title": "Como servir a Kombú em quatro passos.",
+          "body": "Ela não tem conservante, e isso muda o jeito de guardar e de servir.",
+          "video": true
+        },
+        {
+          "type": "art",
+          "image": "feed-64-como-servir-2.jpg",
+          "bg": "arte-2",
+          "title": "Passo 1\nGuarde a Kombú na geladeira.",
+          "body": "Da compra até a hora de servir, ela não sai do frio. 0 a 5 °C"
+        },
+        {
+          "type": "art",
+          "image": "feed-64-como-servir-3.jpg",
+          "bg": "arte-3",
+          "title": "Passo 2\nNão agite a garrafa.",
+          "body": "O aviso vem impresso no rótulo."
+        },
+        {
+          "type": "art",
+          "image": "feed-64-como-servir-4.jpg",
+          "bg": "arte-4",
+          "title": "Passo 3\nSirva gelada, na garrafa ou em um copo."
+        },
+        {
+          "type": "art",
+          "image": "feed-64-como-servir-5.jpg",
+          "bg": "arte-5",
+          "title": "Passo 4\nCombine com brunch, doces ou gelato.",
+          "body": "Lavanda & Limão e Pêra & Alecrim vão bem com saladas e pratos leves."
+        },
+        {
+          "type": "art",
+          "image": "feed-64-como-servir-6.jpg",
+          "bg": "arte-6",
+          "title": "Salve para a próxima Kombú.",
+          "body": "Mande para quem também tem uma na geladeira."
+        }
+      ],
+      "caption": "Kombucha é chá fermentado por uma cultura viva, e a Kombú não leva conservante.\n\nPor isso ela fica na geladeira, da compra até o copo 🍋\n\n#kombucha #manaus #kombuchaartesanal",
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
     }
   ]
 }

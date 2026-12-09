@@ -19,10 +19,15 @@ for (const post of calendar.posts) {
     const filename = `${i}.jpg`;
     await fs.copyFile(path.join(source, filename), path.join(dest, filename));
     images++;
-    // Animated slide (worker/carousel-video.mjs): out/<post>/<n>.mp4 goes next to its still <n>.jpg.
+    // Animated slide (worker/carousel-video.mjs): <n>.mp4 goes next to its still <n>.jpg.
+    // render.mjs wipes out/<post>/ every run, so an `art` slide keeps its video in assets/partners/feed-<post>-<n>.mp4
+    // (integrar.mjs copies it there); out/<post>/<n>.mp4 still wins when present.
     if (post.slides[i - 1]?.video) {
       if (post.slides.length < 2) throw new Error(`${post.id}: vídeo só entra em carrossel; post de um vídeo é Reel`);
-      const video = path.join(source, `${i}.mp4`);
+      const own = path.join(source, `${i}.mp4`);
+      const art = post.slides[i - 1].type === 'art' && /^[a-z0-9-]+\.jpg$/.test(post.slides[i - 1].image || '')
+        ? path.join(root, 'assets/partners', post.slides[i - 1].image.replace(/\.jpg$/, '.mp4')) : null;
+      const video = await fs.access(own).then(() => own, () => art || own);
       const probe = JSON.parse(execFileSync('/opt/homebrew/bin/ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', video], {encoding: 'utf8'}));
       const v = probe.streams.find(s => s.codec_type === 'video'), a = probe.streams.find(s => s.codec_type === 'audio');
       if (v?.codec_name !== 'h264' || v.width !== 1080 || v.height !== 1350 || v.pix_fmt !== 'yuv420p' || a?.codec_name !== 'aac' || Number(probe.format.duration) < 3 || Number(probe.format.duration) > 60 || Number(probe.format.size) > 25 * 1024 * 1024)

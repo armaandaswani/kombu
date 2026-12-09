@@ -1006,6 +1006,47 @@
     }
    ],
    "fonte": "claude-propostas/2026-12-06-lote-60"
+  },
+  {
+   "id": "64-como-servir",
+   "hero": "lavanda-limao",
+   "family": "lilas",
+   "slides": [
+    {
+     "title": "Como servir a Kombú em quatro passos.",
+     "body": "Ela não tem conservante, e isso muda o jeito de guardar e de servir.",
+     "bottles": [
+      {
+       "slug": "lavanda-limao"
+      }
+     ],
+     "video": true
+    },
+    {
+     "small": "Passo 1",
+     "title": "Guarde a Kombú na geladeira.",
+     "body": "Da compra até a hora de servir, ela não sai do frio. 0 a 5 °C"
+    },
+    {
+     "small": "Passo 2",
+     "title": "Não agite a garrafa.",
+     "body": "O aviso vem impresso no rótulo."
+    },
+    {
+     "small": "Passo 3",
+     "title": "Sirva gelada, na garrafa ou em um copo."
+    },
+    {
+     "small": "Passo 4",
+     "title": "Combine com brunch, doces ou gelato.",
+     "body": "Lavanda & Limão e Pêra & Alecrim vão bem com saladas e pratos leves."
+    },
+    {
+     "title": "Salve para a próxima Kombú.",
+     "body": "Mande para quem também tem uma na geladeira."
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-09-carrossel-animado"
   }
  ]
 }

@@ -53,12 +53,19 @@ for (const item of fila) {
     const jpg = path.join(here, '../saida', item.id, n + '.jpg');
     try { await fs.access(jpg); } catch { problemas.push(`${item.id}: falta saida/${item.id}/${n}.jpg`); }
     const s = slides[n - 1];
+    // Lâmina animada (09/12/2026): saida/<post>/<n>.mp4 ao lado do <n>.jpg, que vira a miniatura.
+    if (s.video) {
+      if (slides.length < 2) problemas.push(`${item.id}: vídeo só entra em carrossel; post de um vídeo é Reel`);
+      try { await fs.access(path.join(here, '../saida', item.id, n + '.mp4')); } catch { problemas.push(`${item.id}: falta saida/${item.id}/${n}.mp4`); }
+    }
     arte.push({
       type: 'art', image: `feed-${item.id}-${n}.jpg`,
       // Só para a revisão de texto do render.mjs e para variar o fundo entre slides.
       bg: (s.scene || s.color || 'arte').replace(/\.png$/, '') + `-${n}`,
       title: [s.small, s.title].filter(Boolean).join('\n').replace(/\*/g, '') || undefined,
       body: [s.body, s.text && typeof s.text === 'string' && s.text.length > 12 ? s.text : null].filter(Boolean).join('\n') || undefined,
+      // O Worker (carousel-video.mjs) e o prepare-publish.mjs leem este campo; sem ele a capa sai parada.
+      ...(s.video ? { video: true } : {}),
     });
   }
   // Regras de palavras, inclusive as que só valem para conteúdo novo (FORBIDDEN_NEW).
@@ -79,8 +86,12 @@ if (seco) { console.log(`Seco: ${novos.length} posts prontos, ${ficam.length} ma
 
 const backup = path.join(here, `../calendar-antes-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}.json`);
 await fs.writeFile(backup, original);
-for (const p of novos) for (let n = 1; n <= p.slides.length; n++)
+for (const p of novos) for (let n = 1; n <= p.slides.length; n++) {
   await fs.copyFile(path.join(here, '../saida', p.id, n + '.jpg'), path.join(ig, 'assets/partners', p.slides[n - 1].image));
+  // O render.mjs apaga out/<post>/ a cada rodada; o vídeo mora em assets/partners e o prepare-publish.mjs o busca lá.
+  if (p.slides[n - 1].video)
+    await fs.copyFile(path.join(here, '../saida', p.id, n + '.mp4'), path.join(ig, 'assets/partners', p.slides[n - 1].image.replace(/\.jpg$/, '.mp4')));
+}
 // Ordem (05/12/2026): o que já está no calendário e ainda não saiu mantém a ordem, porque ela pode ter sido
 // decidida à mão (o 59 na frente em 06/12; a cauda de 15 a 21/12 espaçando temas). Antes, cada rodada
 // reembaralhava todos os pendentes. Os que vêm desta fila entram com a versão nova (arte e legenda), no mesmo lugar.
