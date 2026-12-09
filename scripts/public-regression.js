@@ -260,6 +260,9 @@ async function run() {
     assert.equal(await sheet.locator('.pc-flavor').count(), 11, 'CMS-hidden flavour stays out of the pre-contact');
     await pick('Maracujá');
     await sheet.locator('[data-pc-next]').click();
+    await sheet.locator('h2', { hasText: 'pedido personalizado' }).waitFor();
+    assert.equal(await sheet.locator('.pc-option').count(), 2, 'the personalised order offers two answers only (dono, 07/12/2026)');
+    await pick('Não, só a Kombú de 500 ml');
     await pick('Assim que possível');
     await sheet.locator('[name="negocio"]').waitFor();
     assert.ok(await sheet.locator('[data-pc-next]').isDisabled(), 'business details are required');
@@ -306,53 +309,59 @@ async function run() {
     assert.ok(lead.message.includes('*Interesse*'), 'CRM keeps the same organised summary');
     assert.deepStrictEqual(b.errors, [], 'no script errors on /revenda');
 
-    // Referral survives navigation to a tasting kit, and can be changed or removed.
+    // Referral survives navigation to a tasting kit; the order journey (09/12/2026) ends in
+    // WhatsApp with kit, flavours, stock, value, address and the confirmed coupon.
     const referral = await newPage(browser, leads);
     await referral.page.goto(`${baseUrl}/?cupom=amazonia10#comprar`);
     await referral.page.waitForFunction(() => sessionStorage.getItem("kombuReferral") === "AMAZONIA10");
     await referral.page.goto(`${baseUrl}/experimente`);
-    await referral.page.waitForFunction(() => document.querySelector("input[name='couponCode']")?.value === "AMAZONIA10");
     await referral.page.click('[data-kit="kit-10"]');
-    assert.strictEqual(await referral.page.inputValue("#kit-choice"), "kit-10");
-    assert.equal(await referral.page.locator("#customQuantityField").isVisible(), false, "normal kits hide custom quantity");
-    await referral.page.fill('#kitForm [name="couponCode"]', "INVALID");
-    await referral.page.locator('#kitForm [name="couponCode"]').blur();
-    await referral.page.waitForSelector('#couponStatus[data-state="error"]');
-    assert.ok(await referral.page.locator('#kitForm button[type="submit"]').isDisabled(), "invalid code blocks a discounted order");
-    await referral.page.fill('#kitForm [name="couponCode"]', "AMAZONIA10");
-    await referral.page.locator('#kitForm [name="couponCode"]').blur();
-    await referral.page.fill('#kitForm [name="nome"]', "Cliente Kit");
-    await referral.page.fill('#kitForm [name="whatsapp"]', "92999990000");
-    await referral.page.fill('#kitForm [name="bairro"]', "Centro");
-    await referral.page.fill('#kitForm [name="cep"]', "69057-002");
-    await referral.page.fill('#kitForm [name="address"]', "Rua Teste, 100");
-    await referral.page.fill('#stockProducts input[data-product-id="p1"]', "5");
-    await referral.page.fill('#stockProducts input[data-product-id="p2"]', "5");
-    await referral.page.waitForFunction(() => !document.querySelector('#kitForm button[type="submit"]').disabled);
-    assert.ok((await referral.page.locator("#kitQuote").innerText()).includes("223,25"), "the approved 5% discount is shown on the ten-bottle kit");
-    await referral.page.click('#kitForm button[type="submit"]');
-    await referral.page.waitForSelector("#kitForm .form-status[data-state='ok']");
-    assert.strictEqual(kitOrders.at(-1).kitId, "kit-10");
-    assert.strictEqual(kitOrders.at(-1).couponCode, "AMAZONIA10");
-    assert.deepStrictEqual(kitOrders.at(-1).items, [{ productId: "p1", qty: 5 }, { productId: "p2", qty: 5 }]);
-    await referral.page.selectOption('#kitForm [name="kitId"]', 'kit-15');
-    await referral.page.selectOption('#kitForm [name="orderMode"]', 'reservation');
-    await referral.page.fill('#stockProducts input[data-product-id="p1"]', '4');
-    await referral.page.fill('#stockProducts input[data-product-id="p2"]', '11');
-    assert.ok(await referral.page.locator('#kitForm button[type="submit"]').isDisabled(), 'minimum 5 per flavour blocks 4+8');
-    await referral.page.fill('#stockProducts input[data-product-id="p1"]', '5');
-    await referral.page.fill('#stockProducts input[data-product-id="p2"]', '10');
-    await referral.page.waitForFunction(() => !document.querySelector('#kitForm button[type="submit"]').disabled);
-    assert.strictEqual(await referral.page.locator('#kitForm button[type="submit"]').textContent(), 'Reservar lote sem pagamento');
-    await referral.page.selectOption('#kitForm [name="kitId"]', 'kit-10');
-    assert.ok(await referral.page.locator('#kitForm button[type="submit"]').isDisabled(), 'small kits cannot reserve production');
-
-    assert.strictEqual(kitOrders.at(-1).deliveryCents, undefined, "customer does not choose a delivery fee");
-    await referral.page.fill('input[name="couponCode"]', "");
-    await referral.page.locator('input[name="couponCode"]').blur();
-    await referral.page.reload();
-    await referral.page.waitForFunction(() => Boolean(window.KombuKits && document.querySelector("#kitForm")));
-    assert.strictEqual(await referral.page.inputValue('input[name="couponCode"]'), "");
+    await referral.page.waitForSelector('.pc:not([hidden]) .pc-mix');
+    assert.strictEqual(await referral.page.locator('.pc-counter').innerText(), '0 de 10 garrafas', 'the kit chosen on the page opens the flavour step');
+    assert.ok(await referral.page.locator('[data-pc-next]').isDisabled(), 'an incomplete kit cannot continue');
+    await referral.page.click('.pc-flavor[data-add="Maracujá"]');
+    await referral.page.click('.pc-flavor[data-add="Maracujá"]');
+    assert.equal(await referral.page.locator('.pc-flavor[data-add="Uva"]').count(), 0, 'a CMS-hidden flavour is not offered');
+    assert.equal(await referral.page.locator('.pc-upsell').count(), 0, 'no upgrade offer while the kit is being filled');
+    await referral.page.click('[data-pc-next]');
+    await referral.page.waitForFunction(() => document.querySelector('#pc-title').textContent === 'Seu pedido está em pronta entrega.');
+    await referral.page.click('[data-pc-next]');
+    assert.strictEqual(await referral.page.inputValue('.pc [name="cupom"]'), 'AMAZONIA10', 'the referral code is carried into the order');
+    await referral.page.fill('.pc [name="nome"]', 'Cliente Kit');
+    await referral.page.fill('.pc [name="endereco"]', 'Rua Teste, 100');
+    await referral.page.fill('.pc [name="bairro"]', 'Centro');
+    await referral.page.click('[data-pc-next]');
+    await referral.page.click('.pc-option[data-value="Instagram"]');
+    await referral.page.waitForSelector('[data-pc-send]');
+    await referral.page.waitForFunction(() => window.KombuPrecontato.message().includes('223,25'));
+    const order = (await referral.page.evaluate(() => window.KombuPrecontato.message())).replace(/\u00a0/g, ' ');
+    assert.ok(order.includes('• Kit: 10 garrafas de 500 ml') && order.includes('• Sabores: 10 Maracujá'), 'kit and flavours reach the message');
+    assert.ok(order.includes('R$ 235,00 com 5% de desconto do cupom: R$ 223,25'), 'the approved 5% discount is shown on the ten-bottle kit');
+    assert.ok(order.includes('• Frete: A combinar na conversa'), 'delivery is agreed in the conversation, never chosen by the customer');
+    assert.ok(order.includes('• Pronta entrega: 10 Maracujá'), 'stock coverage reaches the message');
+    assert.ok(order.includes('• Endereço: Rua Teste, 100') && order.includes('• Como conheceu a Kombú: Instagram'));
+    assert.ok((await referral.page.getAttribute('[data-pc-send]', 'href')).startsWith('https://wa.me/5592992097165?text='));
+    await referral.page.evaluate(() => document.addEventListener('click', (e) => { if (e.target.closest('[data-pc-send]')) e.preventDefault(); }, true));
+    await referral.page.click('[data-pc-send]');
+    await referral.page.waitForFunction(() => document.querySelector('.pc').hidden);
+    for (let i = 0; i < 40 && leads.at(-1)?.source !== 'site-kits'; i++) await referral.page.waitForTimeout(50);
+    assert.equal(leads.at(-1).source, 'site-kits');
+    assert.equal(leads.at(-1).couponCode, 'AMAZONIA10', 'creator attribution reaches the CRM');
+    assert.ok(leads.at(-1).message.includes('*Pedido*'), 'CRM keeps the same organised order');
+    // An unknown code never discounts: the order still goes, without the discount.
+    await referral.page.click('[data-kit="kit-5"]');
+    await referral.page.click('.pc-flavor[data-add="Goiaba"]');
+    await referral.page.click('[data-pc-next]');
+    await referral.page.click('[data-pc-next]');
+    await referral.page.fill('.pc [name="nome"]', 'Cliente Kit');
+    await referral.page.fill('.pc [name="endereco"]', 'Rua Teste, 100');
+    await referral.page.fill('.pc [name="bairro"]', 'Centro');
+    await referral.page.fill('.pc [name="cupom"]', 'INVALID');
+    await referral.page.click('[data-pc-next]');
+    await referral.page.click('.pc-option[data-value="Instagram"]');
+    await referral.page.waitForFunction(() => window.KombuPrecontato.message().includes('INVALID (não encontrado, sem desconto)'));
+    assert.ok((await referral.page.evaluate(() => window.KombuPrecontato.message())).replace(/\u00a0/g, ' ').includes('• Produtos: R$ 125,00'), 'no discount without a valid code');
+    await referral.page.click('.pc-top [data-pc-close]');
     await referral.page.goto(`${baseUrl}/?ref=%3Cscript%3E#comprar`);
     await referral.page.waitForFunction(() => document.querySelectorAll(".walk-step").length > 0);
     assert.strictEqual(await referral.page.locator('#comprar input[name="couponCode"]').count(), 0);
@@ -419,28 +428,66 @@ async function run() {
     assert.equal(leads.at(-1).instagram, '@profissionalteste', 'Instagram reaches the CRM');
     assert.deepStrictEqual(referral.errors, []);
 
-    // Stock errors offer retry, and empty ready-stock leads to an unpaid production request.
+    // No ready stock never blocks an order (dono, 09/12/2026): a kit of 10 with zero stock
+    // reaches WhatsApp with the value and the small-batch notice; a consultant confirms.
     const empty = await newPage(browser, leads);
-    let firstStockAttempt = true;
     await empty.page.route('**/api/checkout', async route => {
       if (route.request().method() !== 'GET') return route.fallback();
-      if (firstStockAttempt) { firstStockAttempt = false; return route.fulfill({status:503,json:{ok:false}}); }
-      return route.fulfill({json:{ok:true,products:[],reservationProducts:[{productId:'p1',flavor:'Maracujá'},{productId:'p2',flavor:'Uva'}]}});
+      return route.fulfill({ json: { ok: true, products: [], reservationProducts: [] } });
     });
-    await empty.page.goto(`${baseUrl}/experimente?kit=kit-15#consultar`);
-    await empty.page.waitForSelector('#retryStock:not([hidden])');
-    await empty.page.locator('#retryStock').click();
-    await empty.page.waitForSelector('#reserveInstead:not([hidden])');
-    assert.ok(await empty.page.locator('#customQuantityField').isHidden());
-    await empty.page.locator('#reserveInstead').click();
-    assert.equal(await empty.page.locator('[name=orderMode]').inputValue(), 'reservation');
-    await empty.page.locator('#stockProducts input[data-product-id=p1]').fill('5');
-    await empty.page.locator('#stockProducts input[data-product-id=p2]').fill('10');
-    for (const [name,value] of Object.entries({nome:'Reserva Teste',whatsapp:'92999990000',bairro:'Centro',cep:'69057002',address:'Rua Teste, 1'})) await empty.page.locator(`[name=${name}]`).fill(value);
-    await empty.page.locator('#kitForm button[type=submit]').click();
-    await empty.page.waitForSelector('#kitForm .form-status[data-state=ok]');
-    assert.equal(kitOrders.at(-1).orderMode, 'reservation');
-    assert.ok((await empty.page.locator('#kitForm .form-status').innerText()).includes('sem pagamento'));
+    await empty.page.goto(`${baseUrl}/experimente?kit=kit-10#consultar`);
+    await empty.page.waitForSelector('.pc:not([hidden]) .pc-mix');
+    await empty.page.click('.pc-flavor[data-add="Maracujá"]');
+    await empty.page.click('.pc-flavor[data-add="Imunidade"]');
+    await empty.page.click('[data-pc-next]');
+    await empty.page.waitForFunction(() => document.querySelector('#pc-title').textContent === 'Nem todo o seu pedido está em pronta entrega.');
+    assert.ok((await empty.page.locator('.pc-sub').innerText()).includes('lotes pequenos e exclusivos'), 'the small-batch explanation is shown');
+    await empty.page.click('[data-pc-next]');
+    for (const [name, value] of Object.entries({ nome: 'Pedido Teste', endereco: 'Rua Teste, 1', bairro: 'Centro' })) await empty.page.fill(`.pc [name=${name}]`, value);
+    await empty.page.click('[data-pc-next]');
+    await empty.page.click('.pc-option[data-value="Amigo ou conhecido"]');
+    await empty.page.waitForSelector('[data-pc-send]');
+    const pending = (await empty.page.evaluate(() => window.KombuPrecontato.message())).replace(/\u00a0/g, ' ');
+    assert.ok(pending.includes('• Produtos: R$ 235,00'), 'the kit value is in the message');
+    assert.ok(pending.includes('• Lote novo, a confirmar: 5 Maracujá; 5 Imunidade'), 'a small kit without stock still reaches the WhatsApp');
+
+    // The stock service failing is not a dead end either, and "Pedir este sabor" keeps the flavour.
+    const down = await newPage(browser, leads);
+    await down.page.route('**/api/checkout', route => (route.request().method() === 'GET' ? route.fulfill({ status: 503, json: { ok: false } }) : route.fallback()));
+    await down.page.goto(`${baseUrl}/experimente?kit=kit-5&sabor=Goiaba`);
+    await down.page.waitForSelector('.pc:not([hidden]) .pc-mix');
+    assert.strictEqual(await down.page.locator('.pc-counter').innerText(), '5 de 5 garrafas', '"Pedir este sabor" arrives with the flavour chosen');
+    assert.strictEqual(await down.page.locator('#pc-title').innerText(), 'Escolha um sabor.', 'the five-bottle kit asks for one flavour');
+    // A second flavour on a full kit offers the next kit instead of blocking (dono, 09/12/2026).
+    await down.page.click('.pc-flavor[data-add="Maracujá"]');
+    const offer = (await down.page.locator('.pc-upsell').innerText()).replace(/ /g, ' ');
+    assert.ok(offer.includes('Quer levar Maracujá também?') && offer.includes('Mínimo de 5 garrafas por sabor. No kit de 10, a garrafa sai mais barata.') && !offer.includes('R$'), 'the upgrade is short: the minimum and the cheaper bottle, no price (dono, 09/12/2026)');
+    assert.strictEqual(await down.page.locator('[data-pc-next]').count(), 0, 'while the offer is open it is the only choice on screen');
+    await down.page.click('[data-upsell-no]');
+    assert.strictEqual(await down.page.locator('.pc-counter').innerText(), '5 de 5 garrafas', '"Agora não" keeps the five-bottle kit');
+    assert.ok(await down.page.locator('[data-pc-next]').isEnabled(), '"Agora não" brings back Continuar');
+    await down.page.click('.pc-flavor[data-add="Maracujá"]');
+    await down.page.click('[data-upgrade]');
+    await down.page.waitForFunction(() => document.querySelector('.pc-counter')?.textContent === '10 de 10 garrafas');
+    assert.strictEqual(await down.page.locator('#pc-title').innerText(), 'Escolha até 2 sabores.', 'the title follows the new kit');
+    await down.page.click('[data-pc-next]');
+    await down.page.waitForFunction(() => document.querySelector('#pc-title').textContent === 'Um consultor confirma a disponibilidade.');
+    // The journey can open before the admin flavours arrive: a flavour hidden there leaves the kit when they do,
+    // and the focus stays inside the dialog through the redraw.
+    const slow = await newPage(browser, leads);
+    let releaseState;
+    const stateGate = new Promise(resolve => { releaseState = resolve; });
+    await slow.page.route('**/api/public-state', async route => { await stateGate; await route.fallback(); });
+    await slow.page.goto(`${baseUrl}/experimente?kit=kit-5`, { waitUntil: 'domcontentloaded' });
+    await slow.page.waitForSelector('.pc:not([hidden]) .pc-flavor[data-add="Uva"]');
+    await slow.page.click('.pc-flavor[data-add="Uva"]');
+    await slow.page.locator('.pc-step-btn[data-sub="Uva"]').focus();
+    assert.strictEqual(await slow.page.locator('.pc-counter').innerText(), '5 de 5 garrafas');
+    releaseState();
+    await slow.page.waitForFunction(() => !document.querySelector('.pc-flavor[data-add="Uva"]'));
+    assert.strictEqual(await slow.page.locator('.pc-counter').innerText(), '0 de 5 garrafas', 'a flavour hidden in the admin leaves the kit');
+    assert.ok(await slow.page.evaluate(() => document.querySelector('.pc').contains(document.activeElement)), 'focus stays in the dialog after a redraw');
+    assert.deepStrictEqual([...empty.errors, ...down.errors, ...slow.errors], [], 'no script errors in the order journey');
 
     // ---------------------------------------------------------------- blog and SEO
     const blog = await newPage(browser, leads);

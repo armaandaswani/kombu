@@ -1,4 +1,4 @@
-// Pré-contato da Kombú: revenda e parcerias.
+// Pré-contato da Kombú: revenda, parcerias e o pedido do cliente (/experimente).
 // Uma pergunta por tela, com barra de progresso, no mesmo desenho do
 // pré-contato da Orbital. Escolha única segue sozinha; escolha múltipla e
 // campos mostram "Continuar". No fim, um resumo editável e o botão abre o
@@ -102,7 +102,259 @@
         ORIGEM,
       ],
     },
+    // Pedido do cliente (dono, 09/12/2026): a página /experimente vira uma jornada.
+    // Kit, sabores, estoque, entrega e origem chegam prontos no WhatsApp, com o valor
+    // dos produtos; o frete é combinado na conversa. Sem pronta entrega, o pedido segue
+    // e um consultor confirma a disponibilidade: nenhum estado do estoque trava o cliente.
+    pedido: {
+      type: "contato",
+      intro: "Olá! Vim pelo site da Kombú e quero fazer um pedido.",
+      groups: { pedido: "Pedido", estoque: "Disponibilidade", entrega: "Entrega", contato: "Contato" },
+      done: "Você ainda não paga nada. O frete e o total são confirmados no WhatsApp.",
+      end: { t: "Tudo pronto. Vamos confirmar?", s: "O pedido vai organizado na mensagem. É só enviar." },
+      steps: [
+        { id: "kit", kind: "kits", group: "pedido", label: "Kit", t: "Quantas garrafas você quer?", s: "Garrafas de 500 ml. Quanto maior o kit, menor o preço por garrafa." },
+        // O título acompanha o kit (dono, 09/12/2026: "se a cliente escolheu um kit de 5, a gente tem que falar, escolha um sabor").
+        { id: "mix", kind: "mix", group: "pedido", label: "Sabores",
+          t: () => (bottles() <= PER_FLAVOR ? "Escolha um sabor." : `Escolha até ${bottles() / PER_FLAVOR} sabores.`),
+          s: () => (bottles() <= PER_FLAVOR ? "Seu kit tem 5 garrafas do mesmo sabor." : "Mínimo de 5 garrafas por sabor. Cada toque soma 5 garrafas.") },
+        { id: "estoque", kind: "stock", group: "estoque", label: "Disponibilidade", t: stockTitle, s: stockText },
+        { id: "dados", kind: "fields", t: "Para onde vai o seu pedido?", s: "Entregamos em Manaus. Seu WhatsApp não é necessário: a conversa já começa por ele.",
+          fields: [
+            { name: "nome", label: "Seu nome", group: "entrega", line: "Nome", required: true, autocomplete: "name", max: 120, first: true },
+            { name: "endereco", label: "Rua, número e complemento", group: "entrega", line: "Endereço", required: true, autocomplete: "street-address", max: 300 },
+            { name: "bairro", label: "Bairro", group: "entrega", line: "Bairro", required: true, autocomplete: "address-level3", max: 120 },
+            { name: "cupom", label: "Cupom de criador", group: "pedido", line: "Cupom", max: 40, placeholder: "Se você tiver um" },
+          ] },
+        ORIGEM,
+      ],
+    },
   };
+
+  // ---- Pedido: kits, sabores e estoque -------------------------------------
+  const PER_FLAVOR = 5;
+  const CUSTOM_MIN = 25;
+  const kitList = () => (window.KombuKits && Array.isArray(window.KombuKits.kits) ? window.KombuKits.kits : []);
+  const kitOf = (id) => kitList().find((k) => k.id === id);
+  const money = (cents) => (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  // Estoque público (/api/checkout): "products" traz só o que está em pronta entrega.
+  let stock = { status: "idle", products: [] };
+
+  function bottles() {
+    const kit = kitOf(answers && answers.kit);
+    if (!kit) return 0;
+    return kit.custom ? Number(answers.qtd) || 0 : kit.bottles;
+  }
+  function mixTotal() { return Object.values((answers && answers.mix) || {}).reduce((sum, q) => sum + q, 0); }
+  function quote() {
+    try { return window.KombuKits.quote(answers.kit, null, 0, bottles()); } catch { return null; }
+  }
+
+  // Os nomes do admin ("Pêra c/Alecrim") e os do site ("Pêra & Alecrim") não são
+  // iguais: o sabor é o produto com mais palavras em comum.
+  // Só conta quando um nome está todo contido no outro: "Maçã Verde" não vira "Maçã & Canela".
+  const STOP = new Set(["c", "com", "e", "de", "da", "do", "ml", "kombu", "kombucha"]);
+  const words = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+    .split(/[^a-z0-9]+/).filter((w) => w && !STOP.has(w) && !/\d/.test(w));
+  function available(name) {
+    if (stock.status !== "ok") return 0;
+    const mine = new Set(words(name));
+    let best = null, score = 0;
+    for (const p of stock.products) {
+      const theirs = words(p.flavor);
+      const n = theirs.filter((w) => mine.has(w)).length;
+      if (n && n === Math.min(theirs.length, mine.size) && n > score) { best = p; score = n; }
+    }
+    return best ? Math.max(0, Number(best.available) || 0) : 0;
+  }
+  function coverage() {
+    return Object.entries(answers.mix || {}).filter(([, q]) => q > 0).map(([name, q]) => {
+      const ready = Math.min(q, available(name));
+      return { name, q, ready, later: q - ready };
+    });
+  }
+  const listOf = (items, key) => items.filter((i) => i[key] > 0).map((i) => `${i[key]} ${i.name}`).join("; ");
+
+  function stockTitle() {
+    if (stock.status === "idle" || stock.status === "loading") return "Consultando o nosso estoque.";
+    if (stock.status === "error") return "Um consultor confirma a disponibilidade.";
+    return coverage().every((i) => !i.later) ? "Seu pedido está em pronta entrega." : "Nem todo o seu pedido está em pronta entrega.";
+  }
+  function stockText() {
+    if (stock.status === "idle" || stock.status === "loading") return "";
+    if (stock.status === "error") return "Não conseguimos consultar o estoque agora. Envie o pedido e um consultor fala com você sobre a disponibilidade e o prazo.";
+    if (coverage().every((i) => !i.later)) return "Os seus sabores estão no nosso estoque. Depois de enviar, confirmamos o frete e a entrega pelo WhatsApp.";
+    return "Somos produtores de kombucha premium e fazemos lotes pequenos e exclusivos, para cuidar de perto da qualidade. Envie o pedido e um consultor fala com você sobre a disponibilidade e o prazo.";
+  }
+
+  function loadStock() {
+    if (stock.status === "loading" || stock.status === "ok") return;
+    stock = { status: "loading", products: [] };
+    fetch("/api/checkout", { cache: "no-store" })
+      .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+      .then(({ ok, d }) => {
+        if (!ok || !d || !d.ok || !Array.isArray(d.products)) throw new Error("stock");
+        stock = { status: "ok", products: d.products };
+      })
+      .catch(() => { stock = { status: "error", products: [] }; })
+      .finally(() => {
+        // Atualiza a tela aberta (selos de pronta entrega ou o resultado do estoque).
+        if (root && !root.hidden && flow === FLOWS.pedido && ["mix", "stock", "summary"].includes(step().kind)) { dir = 0; render(); }
+      });
+  }
+
+  // Cupom de criador: vem do link de indicação (?cupom= ou ?ref=) e só vale depois
+  // que o servidor confirma. O desconto aparece no resumo e na mensagem.
+  let coupon = { code: "", status: "none", quote: null };
+  function storedCoupon() {
+    try { return String(sessionStorage.getItem("kombuReferral") || "").trim().toUpperCase(); } catch { return ""; }
+  }
+  function checkCoupon() {
+    const code = String(answers.cupom || "").trim().toUpperCase();
+    if (!code) { coupon = { code: "", status: "none", quote: null }; return; }
+    const key = `${code}|${answers.kit}|${bottles()}`;
+    if (coupon.key === key) return;
+    coupon = { key, code, status: "checking", quote: null };
+    fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "quote", kitId: answers.kit, quantity: bottles(), couponCode: code }) })
+      .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+      .then(({ ok, d }) => {
+        if (coupon.key !== key) return;
+        coupon = ok && d && d.ok && d.quote ? { key, code, status: "ok", quote: d.quote }
+          : { key, code, status: d && d.error === "invalid_creator_code" ? "invalid" : "error", quote: null };
+      })
+      .catch(() => { if (coupon.key === key) coupon = { key, code, status: "error", quote: null }; })
+      .finally(() => { if (coupon.key === key && root && !root.hidden && step().kind === "summary") { dir = 0; render(); } });
+  }
+
+  function priceLine() {
+    const base = quote();
+    if (!base) return "";
+    if (coupon.status === "ok" && coupon.quote && coupon.quote.discountCents) {
+      return `${money(coupon.quote.subtotalCents)} com 5% de desconto do cupom: ${money(coupon.quote.productsCents)}`;
+    }
+    return money(base.subtotalCents);
+  }
+  function couponLine() {
+    if (!coupon.code) return "";
+    if (coupon.status === "ok") return `${coupon.code} (5% de desconto nos produtos)`;
+    if (coupon.status === "invalid") return `${coupon.code} (não encontrado, sem desconto)`;
+    if (coupon.status === "checking") return `${coupon.code} (conferindo)`;
+    return `${coupon.code} (a conferir na conversa)`;
+  }
+
+  // Linhas do pedido, na ordem do resumo e da mensagem.
+  function pedidoLines(s) {
+    if (s.kind === "kits") {
+      const n = bottles();
+      if (!n) return [];
+      const kit = kitOf(answers.kit);
+      return [
+        { group: "pedido", label: "Kit", value: `${n} garrafas de 500 ml${kit && kit.custom ? ", montado por você" : ""}`, step: s.id },
+      ];
+    }
+    if (s.kind === "mix") {
+      const v = Object.entries(answers.mix || {}).filter(([, q]) => q > 0).map(([name, q]) => `${q} ${name}`).join("; ");
+      const lines = v ? [{ group: "pedido", label: "Sabores", value: v, step: s.id }] : [];
+      const price = priceLine();
+      if (price) lines.push({ group: "pedido", label: "Produtos", value: price, step: "kit" });
+      lines.push({ group: "pedido", label: "Frete", value: "A combinar na conversa", step: s.id, fixed: true });
+      return lines;
+    }
+    if (s.kind === "stock") {
+      if (stock.status !== "ok") return [{ group: "estoque", label: "Disponibilidade", value: "A confirmar com o consultor", step: s.id, fixed: true }];
+      const items = coverage();
+      const ready = listOf(items, "ready");
+      const later = listOf(items, "later");
+      const lines = [];
+      if (ready) lines.push({ group: "estoque", label: "Pronta entrega", value: ready, step: s.id, fixed: true });
+      if (later) lines.push({ group: "estoque", label: "Lote novo, a confirmar", value: later, step: s.id, fixed: true });
+      return lines;
+    }
+    return [];
+  }
+
+  // Upsell (dono, 09/12/2026): com o kit cheio, tocar num sabor a mais mostra o mínimo de
+  // 5 por sabor e oferece o kit seguinte, com o preço por garrafa novo. Depois do 20, o kit
+  // "mais de 20" sobe de 5 em 5 garrafas.
+  let upsell = null;
+  function nextKit() {
+    const n = bottles();
+    const kit = kitOf(answers.kit);
+    if (!kit || !n) return null;
+    const next = !kit.custom && kitList().find((k) => !k.custom && k.bottles === n + PER_FLAVOR);
+    const custom = kitList().find((k) => k.custom);
+    const target = next ? { kit: next.id, n: next.bottles } : custom && n + PER_FLAVOR <= 500 ? { kit: custom.id, n: n + PER_FLAVOR } : null;
+    if (!target) return null;
+    try {
+      const now = window.KombuKits.quote(answers.kit, null, 0, n);
+      const then = window.KombuKits.quote(target.kit, null, 0, target.n);
+      return { ...target, total: then.subtotalCents, unitFrom: Math.round(now.subtotalCents / n), unitTo: Math.round(then.subtotalCents / target.n) };
+    } catch { return null; }
+  }
+  // Aviso curto (dono, 09/12/2026: "ficou muito textão"): uma pergunta, uma linha e dois
+  // botões. O valor não aparece aqui; o preço novo aparece no resumo.
+  function upsellHtml() {
+    if (!upsell) return "";
+    const up = nextKit();
+    const same = Boolean((answers.mix || {})[upsell.name]);
+    const box = (title, line, actions = "") => `<div class="pc-upsell" role="status">
+      <p class="pc-upsell-t">${title}</p><p class="pc-upsell-s">${line}</p>${actions}</div>`;
+    if (!up) return box("Seu kit está cheio.", "Para trocar de sabor, tire um no botão −.");
+    const label = kitOf(up.kit).custom ? `${up.n} garrafas` : `o kit de ${up.n}`;
+    const cheaper = up.unitTo < up.unitFrom ? ` No kit de ${up.n}, a garrafa sai mais barata.` : "";
+    const title = same ? `Quer mais ${esc(upsell.name)}?` : `Quer levar ${esc(upsell.name)} também?`;
+    const line = (same ? "Seu kit está cheio." : "Mínimo de 5 garrafas por sabor.") + cheaper;
+    return box(title, line, `<div class="pc-upsell-actions"><button type="button" class="pc-upsell-yes" data-upgrade>Passar para ${label}</button>
+      <button type="button" class="pc-upsell-no" data-upsell-no>Agora não</button></div>`);
+  }
+  function acceptUpsell() {
+    const up = nextKit();
+    if (!up || !upsell) return;
+    const name = upsell.name;
+    answers.kit = up.kit;
+    if (kitOf(up.kit).custom) answers.qtd = up.n;
+    answers.mix = { ...(answers.mix || {}), [name]: ((answers.mix || {})[name] || 0) + PER_FLAVOR };
+    upsell = null;
+    dir = 0; render();
+    body.querySelector(`.pc-flavor[data-add="${CSS.escape(name)}"]`)?.focus({ preventScroll: true });
+  }
+
+  function presetPedido(trigger) {
+    const params = new URLSearchParams(location.search);
+    const kit = (trigger && trigger.dataset.kit) || params.get("kit");
+    if (kitOf(kit)) {
+      answers.kit = kit;
+      if (kitOf(kit).custom) answers.qtd = CUSTOM_MIN;
+    }
+    // "Pedir este sabor" (home) chega com ?sabor=: o sabor entra com 5 garrafas.
+    answers.mix = {};
+    pendingSabor = params.get("sabor") || "";
+    syncFlavors();
+    answers.cupom = storedCoupon();
+  }
+
+  // Os sabores do admin chegam depois que a jornada pode ter aberto (link com ?kit=).
+  // Quando chegam: o sabor pedido pelo link entra, e um sabor oculto no admin sai do kit.
+  let pendingSabor = "";
+  function syncFlavors() {
+    if (pendingSabor) {
+      const match = flavors().find((f) => f.visible !== false && words(f.name).join(" ") === words(pendingSabor).join(" "));
+      if (match) {
+        if (!mixTotal() && bottles() >= PER_FLAVOR) answers.mix[match.name] = PER_FLAVOR;
+        pendingSabor = "";
+      }
+    }
+    if (!Array.isArray(window.KombuFlavors) || !window.KombuFlavors.length) return;
+    pendingSabor = "";
+    const shown = new Set(flavors().filter((f) => f.visible !== false).map((f) => f.name));
+    for (const name of Object.keys(answers.mix || {})) if (!shown.has(name)) delete answers.mix[name];
+  }
+  window.addEventListener("kombu-flavors", () => {
+    if (!root || root.hidden || flow !== FLOWS.pedido) return;
+    syncFlavors();
+    if (step().kind === "mix") { dir = 0; render(); }
+  });
 
   // Garrafas usadas quando o CMS ainda não carregou (mesmos arquivos do site).
   const FALLBACK_FLAVORS = [
@@ -157,10 +409,19 @@
     if (!FLOWS[kind]) return;
     if (!root) build();
     flow = FLOWS[kind];
-    all = [...flow.steps, { id: "fim", kind: "summary", t: "Tudo pronto. Vamos conversar?", s: "Suas respostas vão organizadas na mensagem. É só enviar." }];
+    const end = flow.end || { t: "Tudo pronto. Vamos conversar?", s: "Suas respostas vão organizadas na mensagem. É só enviar." };
+    all = [...flow.steps, { id: "fim", kind: "summary", ...end }];
     answers = {};
     steps = visible();
     index = 0;
+    if (kind === "pedido") {
+      coupon = { code: "", status: "none", quote: null };
+      upsell = null;
+      presetPedido(trigger);
+      loadStock();
+      // Com o kit já escolhido na página, a jornada começa nos sabores.
+      if (answers.kit && stepDone(steps[0])) index = 1;
+    }
     dir = 1;
     lastFocus = trigger || document.activeElement;
     root.hidden = false;
@@ -193,6 +454,7 @@
 
   function go(n) {
     clearTimeout(autoTimer);
+    upsell = null;
     steps = visible();
     const target = Math.max(0, Math.min(n, steps.length - 1));
     if (target === index) return;
@@ -209,7 +471,27 @@
     if (s.kind === "single") return !!v && (v !== s.other || !!String(answers[`${s.id}Outro`] || "").trim());
     if (s.kind === "multi") return Array.isArray(v) && v.length > 0;
     if (s.kind === "fields") return s.fields.every((f) => !f.required || String(answers[f.name] || "").trim());
+    if (s.kind === "kits") return !!kitOf(v) && (!kitOf(v).custom || bottles() >= CUSTOM_MIN);
+    if (s.kind === "mix") return bottles() > 0 && mixTotal() === bottles();
     return true;
+  }
+  const text = (s, key) => (typeof s[key] === "function" ? s[key](answers) : s[key]);
+
+  // Um redesenho na mesma tela (estoque, cupom ou sabores chegando) troca o HTML: o foco
+  // volta ao mesmo controle, ou ao título, para o teclado não escapar do diálogo.
+  const FOCUS_ATTRS = ["data-sub", "data-add", "data-upgrade", "data-upsell-no", "data-pc-send", "data-pc-next", "data-edit", "data-value", "name"];
+  function focusKey() {
+    const el = document.activeElement;
+    if (!root || !el || !root.contains(el) || el === root) return null;
+    const attr = FOCUS_ATTRS.find((a) => el.hasAttribute(a));
+    if (!attr) return "h2";
+    const cls = el.classList[0] ? `.${CSS.escape(el.classList[0])}` : el.tagName.toLowerCase();
+    return `${cls}[${attr}="${CSS.escape(el.getAttribute(attr))}"]`;
+  }
+  function restoreFocus(key) {
+    if (!key) return;
+    const el = root.querySelector(key);
+    (el && !el.disabled ? el : body.querySelector("h2"))?.focus({ preventScroll: true });
   }
 
   function render() {
@@ -220,15 +502,28 @@
     bar.firstElementChild.style.transform = `scaleX(${(index + 1) / total})`;
     backBtn.style.visibility = index === 0 ? "hidden" : "visible";
 
-    let html = `<div class="pc-step ${dir > 0 ? "pc-in-next" : "pc-in-back"}">`;
+    // dir 0: a mesma tela, atualizada (estoque ou cupom chegaram), sem animar nem rolar.
+    const soft = dir === 0;
+    const keep = body.scrollTop;
+    const refocus = soft ? focusKey() : null;
+    if (flow === FLOWS.pedido && s.kind === "mix") syncFlavors();
+    if (s.kind === "summary" && flow === FLOWS.pedido) {
+      // Ao entrar no resumo de novo, um cupom que deu erro é consultado outra vez.
+      if (!soft && coupon.status === "error") coupon.key = null;
+      checkCoupon();
+    }
+    let html = `<div class="pc-step ${soft ? "" : dir > 0 ? "pc-in-next" : "pc-in-back"}">`;
     html += `<p class="pc-count">${index + 1} de ${total}</p>`;
-    html += `<h2 id="pc-title" tabindex="-1">${esc(s.t)}</h2>`;
-    if (s.s) html += `<p class="pc-sub">${esc(s.s)}</p>`;
+    html += `<h2 id="pc-title" tabindex="-1">${esc(text(s, "t"))}</h2>`;
+    const sub = text(s, "s");
+    if (sub) html += `<p class="pc-sub">${esc(sub)}</p>`;
     html += `<div class="pc-content">${content(s)}</div></div>`;
     body.innerHTML = html;
-    body.scrollTop = 0;
+    if (soft) body.querySelectorAll(".pc-option, .pc-flavor, .pc-mixcard").forEach((el) => el.classList.add("is-static"));
+    body.scrollTop = soft ? keep : 0;
     renderFoot();
     bind(s);
+    if (soft) { restoreFocus(refocus); return; }
     const focusTarget = s.kind === "fields" ? body.querySelector("[data-first]") : body.querySelector("h2");
     focusTarget?.focus({ preventScroll: true });
   }
@@ -261,8 +556,52 @@
           : `<input name="${f.name}" type="text" maxlength="${f.max}" ${f.required ? "required" : ""} autocomplete="${f.autocomplete || "off"}" placeholder="${esc(f.placeholder || "")}" value="${esc(answers[f.name] || "")}" ${f.first ? "data-first" : ""}>`}
       </label>`).join("")}</div>`;
     }
+    if (s.kind === "kits") {
+      const chosen = kitOf(value(s.id));
+      const options = kitList().map((k, i) => {
+        const on = !!chosen && chosen.id === k.id;
+        const per = money(Math.round(k.priceCents / k.bottles));
+        const title = k.custom ? "Mais de 20 garrafas" : `${k.bottles} garrafas`;
+        const sub = k.custom ? `${per} por garrafa, você escolhe quantas` : `${per} por garrafa, ${k.bottles === PER_FLAVOR ? "1 sabor" : `até ${k.bottles / PER_FLAVOR} sabores`}`;
+        return `<button type="button" class="pc-option pc-kit" role="radio" aria-checked="${on}" data-value="${esc(k.id)}" style="--i:${i}">
+          <span class="pc-kit-text"><b>${esc(title)}</b><small>${esc(sub)}</small></span>
+          ${k.custom ? "" : `<strong class="pc-kit-price">${esc(money(k.priceCents))}</strong>`}
+          <i class="pc-mark pc-mark-radio" aria-hidden="true">${on ? "<b></b>" : ""}</i></button>`;
+      }).join("");
+      const custom = chosen && chosen.custom
+        ? `<div class="pc-qty" role="group" aria-label="Quantas garrafas">
+            <button type="button" class="pc-step-btn" data-qty="-5" aria-label="Menos 5 garrafas" ${bottles() <= CUSTOM_MIN ? "disabled" : ""}>−</button>
+            <output aria-live="polite"><b>${bottles()} garrafas</b><small>${esc(money(quote() ? quote().subtotalCents : 0))}</small></output>
+            <button type="button" class="pc-step-btn" data-qty="5" aria-label="Mais 5 garrafas" ${bottles() >= 500 ? "disabled" : ""}>+</button></div>`
+        : "";
+      return `<div class="pc-options" role="radiogroup" aria-label="${esc(text(s, "t"))}">${options}</div>${custom}`;
+    }
+    if (s.kind === "mix") {
+      // Kit cheio: os sabores continuam tocáveis e o toque oferece o kit seguinte (upsell).
+      const mix = answers.mix || {};
+      return `<div class="pc-flavors pc-mix" role="group" aria-label="${esc(text(s, "t"))}">${flavors().filter((f) => f.visible !== false).map((f, k) => {
+        const q = mix[f.name] || 0;
+        const ready = available(f.name) >= PER_FLAVOR;
+        return `<div class="pc-mixcard" style="--i:${k}">
+          <button type="button" class="pc-flavor" aria-pressed="${q > 0}" data-add="${esc(f.name)}" aria-label="Somar 5 garrafas de ${esc(f.name)}">
+            <span class="pc-flavor-art"><img src="${esc(f.image)}" alt="" width="533" height="1600" loading="lazy" decoding="async">${q ? `<i class="pc-qtybadge">${q}</i>` : ""}${ready ? `<i class="pc-ready">Pronta entrega</i>` : ""}</span>
+            <span class="pc-flavor-name">${esc(f.name)}</span></button>
+          ${q ? `<div class="pc-mixrow"><button type="button" class="pc-step-btn" data-sub="${esc(f.name)}" aria-label="Tirar 5 garrafas de ${esc(f.name)}">−</button><span>${q}</span><button type="button" class="pc-step-btn" data-add="${esc(f.name)}" aria-label="Somar 5 garrafas de ${esc(f.name)}">+</button></div>` : ""}
+        </div>`;
+      }).join("")}</div>`;
+    }
+    if (s.kind === "stock") {
+      if (stock.status === "idle" || stock.status === "loading") return `<p class="pc-wait" role="status">Um instante.</p>`;
+      const items = coverage();
+      const block = (title, key, tone) => {
+        const rows = items.filter((i) => i[key] > 0);
+        return rows.length ? `<div class="pc-stockbox pc-stock-${tone}"><h3>${esc(title)}</h3><ul>${rows.map((i) => `<li><b>${i[key]}</b> ${esc(i.name)}</li>`).join("")}</ul></div>` : "";
+      };
+      if (stock.status === "error") return block("Seu pedido", "q", "later");
+      return block("Pronta entrega", "ready", "ready") + block("Lote novo, o consultor confirma o prazo", "later", "later");
+    }
     // Resumo: cada resposta com o atalho para alterar.
-    return `<dl class="pc-summary">${summaryRows().map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd><button type="button" class="pc-edit" data-edit="${r.step}" aria-label="Alterar ${esc(r.label)}">Alterar</button></div>`).join("")}</dl>`;
+    return `<dl class="pc-summary">${summaryRows().map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd>${r.fixed ? "" : `<button type="button" class="pc-edit" data-edit="${r.step}" aria-label="Alterar ${esc(r.label)}">Alterar</button>`}</div>`).join("")}</dl>`;
   }
 
   function option(label, on, role, k, disabled = false) {
@@ -278,11 +617,12 @@
         <p class="pc-foot-note">${esc(flow.done)}</p>`;
       return;
     }
-    const auto = s.kind === "single" && value(s.id) !== s.other;
+    const auto = (s.kind === "single" && value(s.id) !== s.other) || (s.kind === "kits" && !(kitOf(value(s.id)) || {}).custom);
     if (auto) { foot.hidden = true; foot.innerHTML = ""; return; }
     const picked = Array.isArray(value(s.id)) ? value(s.id).length : 0;
     const minimo = s.perFlavor && picked ? Math.max(s.minOrder || 0, picked * s.perFlavor) : 0;
-    const counter = minimo ? `${picked} ${picked === 1 ? "sabor" : "sabores"}` : s.max && picked ? `${picked} de ${s.max}` : "";
+    const counter = s.kind === "mix" ? `${mixTotal()} de ${bottles()} garrafas`
+      : minimo ? `${picked} ${picked === 1 ? "sabor" : "sabores"}` : s.max && picked ? `${picked} de ${s.max}` : "";
     // Aviso quando o número de sabores sobe o pedido mínimo (5 garrafas de cada sabor).
     const alerta = minimo > (s.minOrder || 0)
       ? `<p class="pc-foot-alert" role="status">Com ${picked} sabores, o pedido mínimo passa a ser de ${minimo} garrafas, ${s.perFlavor} de cada sabor.</p>`
@@ -290,6 +630,18 @@
     const ok = stepDone(s);
     const skip = s.optional && !picked;
     foot.hidden = false;
+    // Com o aviso de upgrade aberto, ele é a única decisão na tela: o Continuar volta no "Agora não".
+    if (s.kind === "mix" && upsell) {
+      foot.innerHTML = upsellHtml();
+      foot.querySelector("[data-upgrade]")?.addEventListener("click", acceptUpsell);
+      foot.querySelector("[data-upsell-no]")?.addEventListener("click", () => {
+        const name = upsell && upsell.name;
+        upsell = null;
+        renderFoot();
+        (name && body.querySelector(`.pc-flavor[data-add="${CSS.escape(name)}"]`) || body.querySelector("h2"))?.focus({ preventScroll: true });
+      });
+      return;
+    }
     foot.innerHTML = `${alerta}<div class="pc-foot-row"><span class="pc-counter" aria-live="polite">${counter}</span>
       <button type="button" class="pc-next" data-pc-next ${ok ? "" : "disabled"}>${skip ? "Pular" : "Continuar"}${icon.next}</button></div>`;
     foot.querySelector("[data-pc-next]").addEventListener("click", () => go(index + 1));
@@ -337,6 +689,51 @@
         body.querySelector(`[data-value="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
       }));
     }
+    if (s.kind === "kits") {
+      body.querySelectorAll(".pc-kit").forEach((b) => b.addEventListener("click", () => {
+        const kit = kitOf(b.dataset.value);
+        if (!kit) return;
+        answers.kit = kit.id;
+        if (kit.custom) answers.qtd = Math.max(CUSTOM_MIN, Number(answers.qtd) || 0);
+        // Kit menor que os sabores já escolhidos: a escolha de sabores recomeça.
+        if (mixTotal() > bottles()) answers.mix = {};
+        dir = 0; render();
+        if (!kit.custom) autoTimer = setTimeout(() => { dir = 1; go(index + 1); }, AUTO_DELAY);
+        else body.querySelector(".pc-qty [data-qty='5']")?.focus({ preventScroll: true });
+      }));
+      body.querySelectorAll("[data-qty]").forEach((b) => b.addEventListener("click", () => {
+        answers.qtd = Math.min(500, Math.max(CUSTOM_MIN, bottles() + Number(b.dataset.qty)));
+        if (mixTotal() > bottles()) answers.mix = {};
+        dir = 0; render();
+        body.querySelector(`[data-qty='${b.dataset.qty}']`)?.focus({ preventScroll: true });
+      }));
+    }
+    if (s.kind === "mix") {
+      const change = (name, delta, focusSel) => {
+        const mix = { ...(answers.mix || {}) };
+        const next = (mix[name] || 0) + delta;
+        if (delta > 0 && mixTotal() + delta > bottles()) {
+          // Kit cheio: em vez de travar, avisa o mínimo por sabor e oferece o kit seguinte.
+          upsell = { name };
+          renderFoot();
+          foot.querySelector("[data-upgrade]")?.focus({ preventScroll: true });
+          return;
+        }
+        upsell = null;
+        if (next > 0) mix[name] = next; else delete mix[name];
+        answers.mix = mix;
+        dir = 0; render();
+        body.querySelector(focusSel)?.focus({ preventScroll: true });
+      };
+      body.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
+        if (b.getAttribute("aria-disabled") === "true" || b.disabled) return;
+        const pill = b.classList.contains("pc-step-btn");
+        change(b.dataset.add, PER_FLAVOR, pill ? `.pc-mixrow [data-add="${CSS.escape(b.dataset.add)}"]` : `.pc-flavor[data-add="${CSS.escape(b.dataset.add)}"]`);
+      }));
+      body.querySelectorAll("[data-sub]").forEach((b) => b.addEventListener("click", () => {
+        change(b.dataset.sub, -PER_FLAVOR, `.pc-mixrow [data-sub="${CSS.escape(b.dataset.sub)}"], .pc-flavor[data-add="${CSS.escape(b.dataset.sub)}"]`);
+      }));
+    }
     if (s.kind === "fields") {
       body.querySelectorAll("input, textarea").forEach((input) => {
         input.addEventListener("input", () => {
@@ -374,9 +771,10 @@
     const lines = [];
     for (const s of flow.steps) {
       if (s.when && !s.when(answers)) continue;
+      if (["kits", "mix", "stock"].includes(s.kind)) { lines.push(...pedidoLines(s)); continue; }
       if (s.kind === "fields") {
         s.fields.forEach((f) => {
-          const v = String(answers[f.name] || "").trim();
+          const v = f.name === "cupom" && flow === FLOWS.pedido ? couponLine() : String(answers[f.name] || "").trim();
           if (v) lines.push({ group: f.group, label: f.line, value: v, step: s.id, top: !!f.top });
         });
         continue;
@@ -416,6 +814,10 @@
       origemOutro: origem === "Outro" ? answers.origemOutro || "" : "",
       mensagem: message(),
     };
+    if (flow === FLOWS.pedido) {
+      // Só o cupom confirmado pelo servidor vai como atribuição ao criador.
+      return { ...base, couponCode: coupon.status === "ok" ? coupon.code : "" };
+    }
     if (flow.type === "revenda") {
       return { ...base, negocio: answers.negocio || "", tipo: value("tipo") === "Outro" ? answers.tipoOutro || "Outro" : value("tipo") || "", publicos: value("publicos") || [] };
     }
@@ -424,10 +826,10 @@
 
   function send() {
     try { window.KombuLead?.send(leadData(), flow.type); } catch { /* o WhatsApp segue mesmo assim */ }
-    const kind = flow.type;
+    const kind = flow === FLOWS.pedido ? "pedido" : flow.type;
     close();
-    toast(kind === "revenda"
-      ? "Abrimos o WhatsApp com suas respostas. É só enviar a mensagem."
+    toast(kind === "pedido" ? "Abrimos o WhatsApp com o seu pedido. É só enviar a mensagem."
+      : kind === "revenda" ? "Abrimos o WhatsApp com suas respostas. É só enviar a mensagem."
       : "Abrimos o WhatsApp com sua proposta. É só enviar a mensagem.");
   }
 
@@ -458,8 +860,11 @@
   });
 
   const params = new URLSearchParams(location.search);
-  if (params.has("contato")) {
-    const kind = document.body.dataset.page === "partnerships" ? "parceria" : "revenda";
+  const page = document.body.dataset.page;
+  // /experimente?kit=… (links da home) ou #pedido abre o pedido já no kit escolhido.
+  const pedidoUrl = page === "tasting" && (params.has("kit") || params.has("sabor") || ["#pedido", "#consultar"].includes(location.hash));
+  if (params.has("contato") || pedidoUrl) {
+    const kind = page === "partnerships" ? "parceria" : page === "tasting" ? "pedido" : "revenda";
     requestAnimationFrame(() => open(kind));
   }
 

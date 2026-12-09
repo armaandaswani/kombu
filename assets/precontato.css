@@ -77,7 +77,7 @@
 .pc-foot { flex: none; padding: 12px max(20px, env(safe-area-inset-left, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-right, 0px)); border-top: 1px solid #e6eadb; background: #fffdf8; }
 .pc-foot[hidden] { display: none; }
 .pc-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.pc-counter { font-size: 14px; color: #4d5a48; }
+.pc-counter { font-size: 14px; color: #4d5a48; white-space: nowrap; }
 .pc-foot-alert { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #eef7d6; color: var(--green-deep); font-size: 14px; line-height: 1.45; font-weight: 600; }
 .pc-next, .pc-send { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; min-height: 52px; padding: 0 22px 0 26px; font: 700 16px var(--sans); cursor: pointer; transition: background-color .15s, transform .15s, color .15s; }
 .pc-next { background: var(--green); color: var(--cream); margin-left: auto; }
@@ -92,6 +92,41 @@
 .pc :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 /* O título recebe foco a cada tela (leitor de tela); a moldura confundia quem toca. */
 .pc .pc-step h2:focus, .pc .pc-step h2:focus-visible { outline: none; }
+
+/* Pedido do cliente (/experimente): kit, sabores de 5 em 5 e estoque. */
+.pc-kit-text { flex: 1; display: grid; gap: 3px; min-width: 0; }
+.pc-kit-text b { font-weight: 700; font-size: 17px; }
+.pc-kit-text small { font-size: 13.5px; color: #4d5a48; }
+.pc-kit-price { font: 700 17px var(--sans); white-space: nowrap; }
+.pc-qty { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px; border: 1.5px solid var(--green); border-radius: 14px; background: #eff3e4; animation: pcRise .24s var(--ease) both; }
+.pc-qty output { display: grid; gap: 2px; text-align: center; }
+.pc-qty output b { font-size: 18px; }
+.pc-qty output small { font-size: 14px; color: #4d5a48; }
+.pc-step-btn { flex: none; width: 44px; height: 44px; border: 1.5px solid #b8bfad; border-radius: 50%; background: #fff; color: var(--green-deep); font: 500 22px/1 var(--sans); display: grid; place-items: center; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.pc-step-btn:hover { border-color: var(--green); }
+.pc-step-btn:disabled { opacity: .4; cursor: not-allowed; }
+.pc-mixcard { display: grid; align-content: start; gap: 6px; min-width: 0; animation: pcRise .34s var(--ease) both; animation-delay: calc(40ms + var(--i, 0) * 30ms); }
+.pc-mix .pc-flavor { animation: none; }
+.pc-flavor[aria-pressed="true"] .pc-flavor-art { background: #e3ecd0; box-shadow: inset 0 0 0 2.5px var(--green); }
+.pc-qtybadge { position: absolute; top: 7px; right: 7px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 99px; background: var(--lime); color: var(--green-deep); display: grid; place-items: center; font: 700 13px/1 var(--sans); font-style: normal; animation: pcMark .22s cubic-bezier(.3, 1.5, .6, 1) both; }
+.pc-ready { position: absolute; left: 6px; bottom: 6px; padding: 3px 7px; border-radius: 99px; background: var(--green); color: var(--cream); font: 600 10.5px/1.2 var(--sans); font-style: normal; white-space: nowrap; }
+.pc-mixrow { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.pc-mixrow .pc-step-btn { width: 38px; height: 38px; font-size: 20px; }
+.pc-mixrow span { font-weight: 700; font-size: 16px; }
+.pc-wait { margin: 0; color: #4d5a48; }
+.pc-upsell { margin: 0 0 10px; padding: 12px 14px; border-radius: 14px; background: #eef7d6; color: var(--green-deep); animation: pcRise .24s var(--ease) both; }
+.pc-upsell p { margin: 0; } .pc-upsell-t { font: 700 15.5px/1.35 var(--sans); } .pc-upsell .pc-upsell-s { margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: #4d5a48; }
+.pc-upsell-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; }
+.pc-upsell-yes { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--green-deep); border-radius: 999px; background: var(--green-deep); color: #fff; font: 700 15px var(--sans); cursor: pointer; transition: background-color .15s; }
+.pc-upsell-yes:hover { filter: brightness(1.15); }
+.pc-upsell-no { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--green); font: 600 14px var(--sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pc-upsell:last-child { margin-bottom: 0; }
+.pc-stockbox { margin: 0 0 12px; padding: 16px 18px; border-radius: 14px; animation: pcRise .3s var(--ease) both; }
+.pc-stockbox h3 { margin: 0 0 8px; font: 700 15px/1.4 var(--sans); color: var(--green-deep); }
+.pc-stockbox ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.pc-stockbox li { font-size: 16px; line-height: 1.5; }
+.pc-stock-ready { background: #eef7d6; }
+.pc-stock-later { background: #f4f1e8; border: 1.5px solid #e6dfcb; }
 
 .pc-in-next { animation: pcNext .3s var(--ease) both; }
 .pc-in-back { animation: pcBack .3s var(--ease) both; }

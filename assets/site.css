@@ -703,6 +703,9 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.4rem); line-height: 1.2; }
 .checkout-summary .kit-summary p { font-size: 1rem; line-height: 1.65; }
 .checkout-summary .btn { width: 100%; padding: 14px 16px; line-height: 1.5; min-height: 48px; }
 .checkout-resale { color: var(--green-deep); font-weight: 600; text-underline-offset: 4px; }
+.order-cta .section-head { margin-bottom: 24px; }
+.order-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-bottom: 20px; }
+.order-cta .form-note { margin: 0; color: var(--ink-2); }
 #stockProducts { display: grid; grid-template-columns: 1fr; gap: 10px; }
 #stockProducts .stock-option { display: grid; grid-template-columns: minmax(0, 1fr) 88px; align-items: center; gap: 16px; background: #fff; padding: 12px 16px; border-radius: 12px; }
 #stockProducts .stock-option span { font-size: 1rem; overflow-wrap: anywhere; }

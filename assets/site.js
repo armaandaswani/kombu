@@ -925,6 +925,7 @@
     initLinks();
     const flavors = mergedFlavors();
     window.KombuFlavors = flavors;
+    window.dispatchEvent(new Event("kombu-flavors"));
     if (page === "consumer") {
       initHero(flavors);
       initMarquee(flavors);
