@@ -14,6 +14,7 @@ import {runReel,reelPreparationTime} from './reels.mjs';
 import {isMorningPublicationTime} from './publication-window.mjs';
 import {runStories, isFeedTime, localDate} from './stories.mjs';
 import {handleRequest, finishPending, notifyOwner} from './mentions.mjs';
+import {videoSlides, prepareVideoChildren, videoChildrenReady, forgetVideoChildren, carouselItem} from './carousel-video.mjs';
 
 const api = 'https://graph.instagram.com/v21.0';
 const imageBase = 'https://kombu-social.pages.dev';
@@ -109,7 +110,7 @@ async function postContainer(params, post, user, token, collab) {
   }
 }
 
-async function publish(post, user, token, tags, collab) {
+async function publish(post, user, token, tags, collab, videoChildren = {}) {
   // Tags go on the first image only: the same accounts on every slide reads as spam.
   const tagParam = tags.length ? {user_tags: JSON.stringify(tags)} : {};
   if (post.slides.length === 1) {
@@ -119,8 +120,9 @@ async function publish(post, user, token, tags, collab) {
   }
   const children = [];
   for (let n = 1; n <= post.slides.length; n++) {
-    const c = await call('POST', `/${user.id}/media`, {image_url: `${imageBase}/${post.id}/${n}.jpg`, is_carousel_item: 'true', ...(n === 1 ? tagParam : {})}, token);
-    children.push(c.id);
+    // Animated slides reuse the VIDEO container prepared at 08:50 (carousel-video.mjs).
+    const item = carouselItem(post, n, imageBase, tagParam, videoChildren);
+    children.push(item.reuse || (await call('POST', `/${user.id}/media`, item.params, token)).id);
   }
   for (const id of children) await waitFinished(id, token);
   const container = await postContainer({media_type: 'CAROUSEL', children: children.join(','), caption: post.caption}, post, user, token, collab);
@@ -137,7 +139,8 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
   for (const p of [...reels.posts,...calendar.posts]) if (!(await env.STATE.get('published:' + p.id))) { post = p; break; }
   if (!post) return log(env, 'calendário esgotado: adicione posts e rode wrangler deploy');
 
-  if(!publishAllowed&&post.format!=='reel')return;
+  const animated = post.format !== 'reel' && videoSlides(post).length > 0;
+  if(!publishAllowed&&post.format!=='reel'&&!animated)return;
   const token = await currentToken(env);
   const user = await account(env, token);
 
@@ -156,6 +159,21 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
     try{return await runReel(env,{call,log,user,token,imageBase},post,{publishAllowed,now});}
     catch(e){await log(env,'erro no Reel '+post.id+': '+e.message);throw e;}
   }
+  // Animated carousel: video items are created in the preparation slots; 09:00 waits for them.
+  let videoChildren = {};
+  if (animated) {
+    try {
+      videoChildren = await prepareVideoChildren(env, {call, log, user, token, imageBase}, post);
+      if (!publishAllowed) return log(env, `vídeos do carrossel ${post.id} preparados para 09:00`);
+      if (!(await videoChildrenReady(videoChildren, {call, token}))) return log(env, `vídeos do carrossel ${post.id} ainda em processamento; fica para o próximo dia`);
+    } catch (e) {
+      // A Reel failure only reaches the KV log; an animated carousel also warns the owner, because the
+      // whole feed waits behind it until the video is fixed (a new container is tried the next day).
+      await log(env, `erro nos vídeos do carrossel ${post.id}: ${e.message}`);
+      await notifyOwner(env, 'Kombu: carrossel animado travado', `O post ${post.id} não saiu: ${String(e.message).slice(0, 140)}. O feed espera por ele; amanhã às 08:50 tenta de novo.`).catch(() => {});
+      throw e;
+    }
+  }
   const tags = userTags(post, user.username);
   const collab = (post.collaborators || []).map(h => String(h).replace(/^@/, '').toLowerCase()).filter(h => h !== user.username.toLowerCase()).slice(0, 3);
   let collabOk = collab.length > 0;
@@ -167,7 +185,7 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
   try {
     let mediaId;
     try {
-      mediaId = await publish(post, user, token, tags, collab);
+      mediaId = await publish(post, user, token, tags, collab, videoChildren);
     } catch (e) {
       // A failure after the container was accepted (processing or media_publish) may still come from
       // the collab invite. The retry below goes without it, so a refused collab can never block the queue.
@@ -177,7 +195,7 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
       // user id"), which on 24/10 cost post 01 all four tags over one handle. Nothing was published
       // (publish is the last call), so check each handle on an unpublished container, drop only
       // the ones Instagram refuses, and post with the rest.
-      if (!tags.length) { if (!triedCollab) throw e; mediaId = await publish(post, user, token, tags, []); }
+      if (!tags.length) { if (!triedCollab) throw e; mediaId = await publish(post, user, token, tags, [], videoChildren); }
       else {
       const ok = [];
       for (const t of tags) {
@@ -189,12 +207,13 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
       const dropped = tags.filter(t => !ok.includes(t)).map(t => '@' + t.username);
       await log(env, `marcação recusada em ${post.id} para ${dropped.join(' ') || '?'} (${e.message}); publicando com as demais`);
       tags.splice(0, tags.length, ...ok);
-      mediaId = await publish(post, user, token, tags, []);
+      mediaId = await publish(post, user, token, tags, [], videoChildren);
       }
     }
     const at = new Date().toISOString();
     await env.STATE.put('published:' + post.id, JSON.stringify({mediaId, at}));
     await env.STATE.put('last', JSON.stringify({id: post.id, at}));
+    if (animated) await forgetVideoChildren(env, post);
     await log(env, `publicado ${post.id} (media ${mediaId}) em @${user.username}${tags.length ? `, marcando ${tags.map(t => '@' + t.username).join(' ')}` : ''}${collabOk ? `, collab com ${collab.map(h => '@' + h).join(' ')}` : ''}`);
   } catch (e) {
     await log(env, `erro ao publicar ${post.id}: ${e.message}`);

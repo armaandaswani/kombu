@@ -2,6 +2,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -18,6 +19,16 @@ for (const post of calendar.posts) {
     const filename = `${i}.jpg`;
     await fs.copyFile(path.join(source, filename), path.join(dest, filename));
     images++;
+    // Animated slide (worker/carousel-video.mjs): out/<post>/<n>.mp4 goes next to its still <n>.jpg.
+    if (post.slides[i - 1]?.video) {
+      if (post.slides.length < 2) throw new Error(`${post.id}: vídeo só entra em carrossel; post de um vídeo é Reel`);
+      const video = path.join(source, `${i}.mp4`);
+      const probe = JSON.parse(execFileSync('/opt/homebrew/bin/ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', video], {encoding: 'utf8'}));
+      const v = probe.streams.find(s => s.codec_type === 'video'), a = probe.streams.find(s => s.codec_type === 'audio');
+      if (v?.codec_name !== 'h264' || v.width !== 1080 || v.height !== 1350 || v.pix_fmt !== 'yuv420p' || a?.codec_name !== 'aac' || Number(probe.format.duration) < 3 || Number(probe.format.duration) > 60 || Number(probe.format.size) > 25 * 1024 * 1024)
+        throw new Error(`${post.id}/${i}.mp4 fora das especificações (H.264 1080×1350 yuv420p, AAC, 3 a 60 s, até 25 MiB)`);
+      await fs.copyFile(video, path.join(dest, `${i}.mp4`));
+    }
   }
   await fs.copyFile(path.join(source, 'legenda.txt'), path.join(dest, 'legenda.txt'));
 }
