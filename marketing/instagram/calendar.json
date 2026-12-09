@@ -978,6 +978,37 @@
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
+      "id": "65-o-dia-a-solucao",
+      "family": "laranja",
+      "format": "carrossel",
+      "heroFlavor": "maracuja",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-65-o-dia-a-solucao-1.jpg",
+          "bg": "arte-1",
+          "title": "O dia",
+          "body": "A solução"
+        },
+        {
+          "type": "art",
+          "image": "feed-65-o-dia-a-solucao-2.jpg",
+          "bg": "arte-2",
+          "title": "O dia",
+          "body": "A solução"
+        },
+        {
+          "type": "art",
+          "image": "feed-65-o-dia-a-solucao-3.jpg",
+          "bg": "arte-3",
+          "title": "O dia",
+          "body": "A solução"
+        }
+      ],
+      "caption": "Lá fora, 34 °C. Na geladeira, entre 0 e 5 °C, está a Kombú, um chá fermentado por uma cultura viva 🧊\n\nUm copo de 200 ml tem cerca de 30 kcal. O mesmo copo de refrigerante de cola tem 85.\n\n#kombucha #manaus #corrida #beachtennis #kombuchaartesanal",
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
       "id": "56-alecrim",
       "family": "verde",
       "format": "imagem",
