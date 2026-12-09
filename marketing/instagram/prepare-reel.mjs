@@ -6,8 +6,13 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const file=path.join(root,'reels-calendar.json'),plan=JSON.parse(await fs.readFile(file));
+// Only exports the owner approved by name. Never add the private Rayssa evaluation export here.
+const APPROVED_SOURCES=[
+ '/Kombu-Filme-v6-Sem-Locucao.mp4',          // 22-rosas-cardamomo-filme, aprovado em 30/10/2026
+ '/Kombu-BodyTech-35s-v4-B-SDR.mp4',          // degustação BodyTech + Divina Terra, aprovado pelo dono em 08/12/2026
+];
 for(const post of plan.posts){
- if(!post.approvedAt||post.voice!=='none'||!post.source.endsWith('/Kombu-Filme-v6-Sem-Locucao.mp4'))throw Error('Exportação não liberada');
+ if(!post.approvedAt||post.voice!=='none'||!APPROVED_SOURCES.some(s=>post.source.endsWith(s)))throw Error('Exportação não liberada');
  const tags=post.caption.match(/#[\p{L}\d_]+/gu)||[];
  if(tags.length>5||!tags.includes('#manaus')||post.caption.split('\n')[0].length>125||/ch[aá]\s+verde|green\s+tea|\bfam[ií]lia\b|\bfamiliar\b|\bvitalidade\b|detox|probiótic|intestin|emagre|R\$|sem açúcar/i.test(post.caption))throw Error('Legenda fora das regras da marca');
  const dir=path.join(root,'out',post.id);await fs.mkdir(dir,{recursive:true});
@@ -19,7 +24,8 @@ for(const post of plan.posts){
  const hash=createHash('sha256').update(await fs.readFile(dest)).digest('hex');
  if(post.sha256&&post.sha256!==hash)throw Error('O arquivo mudou desde a aprovação do pipeline');
  post.sha256=hash;post.bytes=Number(probe.format.size);post.durationSeconds=Number(probe.format.duration);
- execFileSync('/opt/homebrew/bin/ffmpeg',['-v','error','-y','-ss','3','-i',dest,'-frames:v','1','-q:v','2',path.join(dir,post.cover)]);
+ const coverAt=Number.isFinite(post.coverAt)?post.coverAt:3; // segundo do quadro de capa; padrão 3 s
+ execFileSync('/opt/homebrew/bin/ffmpeg',['-v','error','-y','-ss',String(coverAt),'-i',dest,'-frames:v','1','-q:v','2',path.join(dir,post.cover)]);
  await fs.writeFile(path.join(dir,'legenda.txt'),post.caption+'\n');
  console.log(post.id+': '+post.durationSeconds+'s, '+Math.round(post.bytes/1024/1024)+' MiB, 1080×1920, H.264/AAC 48kHz');
 }

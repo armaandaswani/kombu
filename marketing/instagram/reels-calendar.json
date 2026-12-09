@@ -17,6 +17,21 @@
       "caption": "Uma pausa bem gelada no calor de Manaus.\n\nRosas & Cardamomo combina a suavidade da Kombú com sabor intenso e o gás da própria fermentação. Produzimos nossa kombucha artesanal premium aqui em Manaus desde 2017.\n\nEncontre sua Kombú nos parceiros. Link na bio.\n\n#kombucha #manaus #kombuchaartesanal #kombu",
       "sha256": "b01c38724f7859f86bb6538b7fb7ea55c612aea4e0c7a55168ac85b99d3f160d",
       "bytes": 13596664
+    },
+    {
+      "id": "reel-2026-12-09-degustacao-bodytech",
+      "format": "reel",
+      "approvedAt": "2026-12-08",
+      "source": "video-studio/output/bodytech-2026-12-08/Kombu-BodyTech-35s-v4-B-SDR.mp4",
+      "video": "video.mp4",
+      "cover": "cover.jpg",
+      "coverAt": 0.9,
+      "voice": "none",
+      "rights": "Brutos da degustação gravados pela Kombú; trilha HeyGen gerada por IA (opção A, escolhida pelo dono em 08/12/2026), licença comercial nos termos do HeyGen; sem narração. v4-B aprovada pelo dono em 08/12/2026; pedido de postar em 09/12.",
+      "caption": "Degustação da Kombú na @bt_pontanegra, em parceria com a @divinaterramanaus.\n\nA Kombú é uma kombucha artesanal premium, feita em Manaus desde 2017. O gás vem da fermentação natural do chá, e cada copo de 200 ml tem cerca de 30 kcal.\n\nVocê encontra a Kombú na Divina Terra.\n\n#kombucha #manaus #kombuchaartesanal #kombu",
+      "sha256": "f27f843e20038462162b795119149a0a11346d04528a5c1ea162f85d5d04d155",
+      "bytes": 20427238,
+      "durationSeconds": 35
     }
   ]
 }
