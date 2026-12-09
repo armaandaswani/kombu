@@ -156,7 +156,7 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
   }
 
   if(post.format==='reel'){
-    try{return await runReel(env,{call,log,user,token,imageBase},post,{publishAllowed,now});}
+    try{return await runReel(env,{call,log,user,token,imageBase,notify:(t,x)=>notifyOwner(env,t,x)},post,{publishAllowed,now});}
     catch(e){await log(env,'erro no Reel '+post.id+': '+e.message);throw e;}
   }
   // Animated carousel: video items are created in the preparation slots; 09:00 waits for them.

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {runReel,reelPreparationTime} from './reels.mjs';
+import {runReel,reelPreparationTime,reelTagHandles,reelCollaborators} from './reels.mjs';
 const post={format:'reel',approvedAt:'2026-10-30',voice:'none',id:'approved-reel',video:'video.mp4',cover:'cover.jpg',caption:'Legenda aprovada'};
 function setup(){
  const map=new Map(),calls=[];let remoteStatus='FINISHED';
@@ -17,3 +17,10 @@ test('Meta processing failures require review without recreation',async()=>{cons
 test('preparation slots do not add evening publication windows',()=>{for(let h=0;h<24;h++)for(let m=0;m<60;m++)assert.equal(reelPreparationTime(new Date(`2026-11-01T${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00Z`)),h===12&&[50,55].includes(m))});
 
 test('private voice exports cannot enter the commercial publisher',async()=>{const s=setup();await assert.rejects(runReel(s.env,s.deps,{...post,voice:'rayssa'}),/não liberado/);assert.equal(s.calls.length,0)});
+
+// Owner, 09/12/2026: partners are tagged and invited on Reels as on static posts.
+const partnerReel={...post,id:'partner-reel',caption:'Degustação na @bt_pontanegra com a @divinaterramanaus e a @kombukombucha.am',collaborators:['@divinaterramanaus']};
+test('Reel tags every @ in the caption (username only) and invites the collaborators',async()=>{const s=setup();s.deps.user={id:'own',username:'kombukombucha.am'};await runReel(s.env,s.deps,partnerReel);const c=s.calls.find(c=>c.method==='POST'&&c.url==='/own/media').params;assert.deepEqual(JSON.parse(c.user_tags),[{username:'bt_pontanegra'},{username:'divinaterramanaus'}]);assert.deepEqual(JSON.parse(c.collaborators),['divinaterramanaus']);assert.equal(c.media_type,'REELS')});
+test('own account is never tagged and a Reel without @ sends no tag field',()=>{assert.deepEqual(reelTagHandles(partnerReel,'kombukombucha.am'),['bt_pontanegra','divinaterramanaus']);assert.deepEqual(reelTagHandles(post,'own'),[]);assert.deepEqual(reelCollaborators({collaborators:['@KombuKombucha.am','@a','@b','@c','@d']},'kombukombucha.am'),['a','b','c'])});
+test('a definitive refusal drops the collab, then the tags, and warns the owner',async()=>{const s=setup(),original=s.deps.call,notes=[];s.deps.user={id:'own',username:'kombukombucha.am'};s.deps.notify=async t=>notes.push(t);let n=0;s.deps.call=async(m,u,p)=>{if(m==='POST'&&u==='/own/media'&&n++<2){const e=Error('Invalid user id');e.definitive=true;throw e}return original(m,u,p)};await runReel(s.env,s.deps,partnerReel);const posts=s.calls.filter(c=>c.method==='POST'&&c.url==='/own/media');assert.equal(posts.length,1);assert.equal(posts[0].params.user_tags,undefined);assert.equal(posts[0].params.collaborators,undefined);assert.equal(notes.length,2);assert.equal(JSON.parse(s.map.get('reel:partner-reel')).tagging,'só a legenda')});
+test('a lost creation response is never retried without tags',async()=>{const s=setup();s.deps.call=async()=>{throw Error('timeout')};await assert.rejects(runReel(s.env,s.deps,partnerReel),/timeout/);await assert.rejects(runReel(s.env,s.deps,partnerReel),/criação incerta/)});

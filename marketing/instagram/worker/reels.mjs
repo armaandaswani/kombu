@@ -19,11 +19,31 @@ export async function runReel(env, deps, post, {publishAllowed=false, now=new Da
    if(!res.ok||!res.headers.get('content-type')?.startsWith(type))throw Error('Arquivo do Reel indisponível: '+file);
   }
   await save({status:'creating'});
-  try{
-   const c=await call('POST',`/${user.id}/media`,{media_type:'REELS',video_url:`${imageBase}/${post.id}/${post.video}`,cover_url:`${imageBase}/${post.id}/${post.cover}`,caption:post.caption,share_to_feed:'true'},token);
-   if(!c.id)throw Error('Meta não retornou container');
-   await save({status:'processing',containerId:c.id});
-  }catch(e){if(e.definitive)await save({status:'failed',message:e.message});throw e;}
+  // Partners are tagged and invited as on static posts (owner, 09/12/2026: "Porque nao marcamos no
+  // video a divina terra e a bt, como fazemos nos estaticos??"). Only a definitive refusal (4xx, so no
+  // container was made) falls back: first without the collab invite, then without tags; the @ stay in
+  // the caption. A timeout keeps the "uncertain creation" guard and is never retried.
+  const base={media_type:'REELS',video_url:`${imageBase}/${post.id}/${post.video}`,cover_url:`${imageBase}/${post.id}/${post.cover}`,caption:post.caption,share_to_feed:'true'};
+  const handles=reelTagHandles(post,user.username),collab=reelCollaborators(post,user.username);
+  const tagged=handles.length?{user_tags:JSON.stringify(handles.map(username=>({username})))}:{};
+  const attempts=[{label:'marcação e collab',params:{...base,...tagged,...(collab.length?{collaborators:JSON.stringify(collab)}:{})}}];
+  if(collab.length)attempts.push({label:'marcação sem collab',params:{...base,...tagged}});
+  if(handles.length)attempts.push({label:'só a legenda',params:base});
+  for(let i=0;i<attempts.length;i++){
+   try{
+    const c=await call('POST',`/${user.id}/media`,attempts[i].params,token);
+    if(!c.id)throw Error('Meta não retornou container');
+    await save({status:'processing',containerId:c.id,tagging:attempts[i].label,tags:handles,collaborators:attempts[i].params.collaborators?collab:[]});
+    break;
+   }catch(e){
+    if(e.definitive&&i<attempts.length-1){
+     await log(env,`Reel ${post.id}: Meta recusou com ${attempts[i].label} (${e.message}); tentando ${attempts[i+1].label}`);
+     await deps.notify?.('Kombu: Reel sem parte da marcacao',`O Reel ${post.id} vai sair com ${attempts[i+1].label}: a Meta recusou (${String(e.message).slice(0,120)}).`);
+     continue;
+    }
+    if(e.definitive)await save({status:'failed',message:e.message});throw e;
+   }
+  }
  }
  const status=await call('GET',`/${state.containerId}`,{fields:'status_code'},token);
  if(status.status_code==='PUBLISHED'){
@@ -45,3 +65,13 @@ export async function runReel(env, deps, post, {publishAllowed=false, now=new Da
  }catch(e){if(e.definitive)await save({status:'ready',message:e.message});throw e;}
 }
 export function reelPreparationTime(now){return now.getUTCHours()===12&&[50,55].includes(now.getUTCMinutes());}
+// Same rule as userTags in index.mjs: `tags` if set, else every @ in the caption, never the account itself.
+// Reels take usernames only (no x/y position on video).
+export function reelTagHandles(post,own){
+ const handles=post.tags||[...new Set([...post.caption.matchAll(/@([A-Za-z0-9._]+[A-Za-z0-9_])/g)].map(m=>m[1].toLowerCase()))];
+ return handles.map(h=>String(h).replace(/^@/,'').toLowerCase()).filter(h=>h!==String(own).toLowerCase()).slice(0,20);
+}
+// Up to 3 partners get a collab invite, as on static posts (`collaborators` in reels-calendar.json).
+export function reelCollaborators(post,own){
+ return (post.collaborators||[]).map(h=>String(h).replace(/^@/,'').toLowerCase()).filter(h=>h!==String(own).toLowerCase()).slice(0,3);
+}
