@@ -1,0 +1,26 @@
+[
+ {
+  "id": "abre-1212",
+  "tipo": "abre",
+  "olho": "Chá fermentado",
+  "titulo": "A kombucha ajuda na ação detox.",
+  "frase": "Refrescante, naturalmente gaseificada e probiótica.",
+  "sabor": "rosas-cardamomo"
+ },
+ {
+  "id": "ensina-1212",
+  "tipo": "ensina",
+  "olho": "Em pequenos lotes",
+  "titulo": "A única kombucha artesanal premium de Manaus.",
+  "frase": "Produzida localmente.",
+  "sabor": "manga-jasmim"
+ },
+ {
+  "id": "kit-1212",
+  "tipo": "kit",
+  "olho": "Kit de 5 garrafas ou mais",
+  "titulo": "Para a geladeira de quem treina.",
+  "frase": "São cerca de 30 kcal em cada copo de 200 ml, sem conservantes.",
+  "sabor": "goiaba"
+ }
+]

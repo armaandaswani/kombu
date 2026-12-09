@@ -188,6 +188,12 @@ const DIAS = {
     {id: 'ensina-1211', tipo: 'ensina', sabor: 'flor-fada-blueberry', olho: 'Ingrediente', titulo: 'A flor fada azul muda de cor com a acidez.', tam: 86, frase: 'É azul na água e fica roxa com limão. Na Kombú, ela encontra a acidez da fermentação e o blueberry.', h: 800},
     {id: 'kit-1211', tipo: 'kit', sabor: 'frutas-vermelhas', ...KIT, stickerY: 930, titulo: 'Peça a Kombú da sua semana de treino.', tam: 88, frase: 'Cerca de 30 kcal por copo de 200 ml. Kits a partir de cinco garrafas de 500 ml, com entrega em Manaus.', garrafas: ['maracuja', 'pera-alecrim', 'rosas-cardamomo']},
   ],
+  '2026-12-12': [
+    // 08/12 (rodada do piloto): foto real do dono (05/12) e a frase dele "a kombucha ajuda na ação detox"; a do meio do dia é a frase dele de 02/12.
+    {id: 'abre-1212', tipo: 'abre', foto: 'cenas/abre-1212-rosas.png', desce: 0, sabor: 'rosas-cardamomo', olho: 'Chá fermentado', titulo: 'A kombucha ajuda na ação detox.', frase: 'Refrescante, naturalmente gaseificada e probiótica.'},
+    {id: 'ensina-1212', tipo: 'ensina', sabor: 'manga-jasmim', olho: 'Em pequenos lotes', titulo: 'A única kombucha artesanal premium de Manaus.', tam: 86, frase: 'Produzida localmente.', h: 840},
+    {id: 'kit-1212', tipo: 'kit', sabor: 'goiaba', ...KIT, olho: 'Kit de 5 garrafas ou mais', titulo: 'Para a geladeira de quem treina.', frase: 'São cerca de 30 kcal em cada copo de 200 ml, sem conservantes.', garrafas: ['maca-canela', 'pera-alecrim', 'lavanda-limao']},
+  ],
 };
 
 const html = (f, comLink) => {

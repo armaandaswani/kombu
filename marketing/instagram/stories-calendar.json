@@ -2525,6 +2525,44 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "frames": [
+        {
+          "id": "abre-1212",
+          "type": "art",
+          "formato": "abre",
+          "title": "Chá fermentado A kombucha ajuda na ação detox.",
+          "body": "Refrescante, naturalmente gaseificada e probiótica.",
+          "flavor": "rosas-cardamomo",
+          "imageSource": "assets/stories-art/2026-12-12-abre-1212.jpg",
+          "image": "stories/2026-12-12/abre-1212.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "ensina-1212",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Em pequenos lotes A única kombucha artesanal premium de Manaus.",
+          "body": "Produzida localmente.",
+          "flavor": "manga-jasmim",
+          "imageSource": "assets/stories-art/2026-12-12-ensina-1212.jpg",
+          "image": "stories/2026-12-12/ensina-1212.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1212",
+          "type": "art",
+          "formato": "kit",
+          "title": "Kit de 5 garrafas ou mais Para a geladeira de quem treina.",
+          "body": "São cerca de 30 kcal em cada copo de 200 ml, sem conservantes.",
+          "flavor": "goiaba",
+          "imageSource": "assets/stories-art/2026-12-12-kit-1212.jpg",
+          "image": "stories/2026-12-12/kit-1212.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }
