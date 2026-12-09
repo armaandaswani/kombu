@@ -28,7 +28,7 @@ O dono, depois de pedir isso "pelo menos 10 vezes":
 - Descrever o que a imagem já mostra.
 - Frase de enchimento ("acompanha o almoço", "leva o rótulo da casa", "Pergunte no balcão", "Arraste para ver").
 - Fórmula: "Já provou", "Sabia que", "[dia] pede", "Vai passar".
-- Promessa de efeito no corpo: "melhora a digestão", "intestino", "microbiota", "imunidade" como benefício, "detox", "emagrece", "dá energia", "disposição", "hidrata", "recupera", "estudos comprovam". A IN MAPA 41/2019 proíbe. O dono liberou só o que está em **Probiótico e bem-estar**, logo abaixo.
+- Promessa de efeito no corpo: "melhora a digestão", "intestino", "microbiota", "imunidade" como benefício, "detox" solto ou com outra promessa ("desintoxica", "limpa o corpo"), "emagrece", "dá energia", "disposição", "hidrata", "recupera", "estudos comprovam". A IN MAPA 41/2019 proíbe. O dono liberou só o que está em **Probiótico e bem-estar**, logo abaixo (inclui a frase dele "a kombucha ajuda na ação detox").
 - "Sem açúcar", "a única", "a primeira", "a melhor".
 - Usar "a fermentação consome a maior parte do açúcar": a frase não tem documento de apoio.
 - **Fazer a marca parecer pequena** (dono, 01/12/2026, recusando os posts 46, 47 e 48: "abre espaço para uma interpretação que faz a nossa marca parecer pequena e irrelevante, abre espaço para ambiguidade"). Fora: "não está em todo lugar", "atende poucos lugares", "poucos por bairro", "está em poucos lugares", e qualquer frase que explique ausência. Exclusividade só como desejo e escolha ("feita em pequenos lotes"), nunca como falta.
@@ -36,7 +36,7 @@ O dono, depois de pedir isso "pelo menos 10 vezes":
 - Fibra: as tabelas de nov/2024 dão 0 g em todos os sabores. Nenhuma peça fala de fibra até haver laudo.
 
 **Probiótico e bem-estar (dono, 01/12/2026).** Palavras dele: "Vamos de A, mas também falar sobre ser um probiótico, falar da kombucha (de modo geral) promove bem estar e etc". O dono assumiu esse risco nos posts orgânicos (feed, Stories e legendas).
-- Pode: chamar a kombucha de bebida probiótica, fermentada por uma cultura viva; falar da kombucha, de modo geral, como parte de uma rotina de bem-estar.
+- Pode: chamar a kombucha de bebida probiótica, fermentada por uma cultura viva; falar da kombucha, de modo geral, como parte de uma rotina de bem-estar; e, desde 08/12/2026, usar a frase do dono "a kombucha ajuda na ação detox" (ou "E ajuda na ação detox."), sem variar a promessa ("yes, detox should be added, as I have requested couple of times"; vale em posts, Stories, Reels e vídeos orgânicos; rótulo e anúncio pago continuam sem).
 - Continua fora até o dono ampliar: tudo da lista de efeito no corpo acima, rótulo e anúncio pago.
 - O "A" é o caminho da Tao: vender a bebida pelo que é nosso e se prova (calorias com número, fermentação natural, sem conservante, fruta de verdade), com o bem-estar mostrado pelo contexto (o treino, a pausa).
 
@@ -173,7 +173,7 @@ Regras do dono que não negociam:
   - rótulo oficial restaurado pelo `luz.mjs`, com correlação ≥ 0.7, conferido letra por letra.
 - **Texto:**
   - sem "!" e sem travessão;
-  - sem alegação de efeito no corpo (detox, imunidade como benefício, intestino, emagrecer); "probiótico" e bem-estar só como em **Probiótico e bem-estar** (SISTEMA EDITORIAL);
+  - sem alegação de efeito no corpo (detox solto, imunidade como benefício, intestino, emagrecer); "probiótico", bem-estar e a frase do dono "ajuda na ação detox" só como em **Probiótico e bem-estar** (SISTEMA EDITORIAL);
   - nunca "sem açúcar" e sem preço;
   - "gás", nunca "bolha";
   - nunca "família" nem "nossa família";
