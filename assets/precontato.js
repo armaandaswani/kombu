@@ -178,13 +178,18 @@
   function stockTitle() {
     if (stock.status === "idle" || stock.status === "loading") return "Consultando o nosso estoque.";
     if (stock.status === "error") return "Um consultor confirma a disponibilidade.";
-    return coverage().every((i) => !i.later) ? "Seu pedido está em pronta entrega." : "Nem todo o seu pedido está em pronta entrega.";
+    // Sem pronta entrega, o pedido ganha um lote exclusivo (dono, 09/12/2026: "falar que faríamos
+    // um lote novo exclusivo para atender ao pedido").
+    const items = coverage();
+    if (items.every((i) => !i.later)) return "Seu pedido está em pronta entrega.";
+    return items.every((i) => !i.ready) ? "Vamos fazer um lote exclusivo para o seu pedido." : "Parte do seu pedido sai de um lote exclusivo.";
   }
   function stockText() {
     if (stock.status === "idle" || stock.status === "loading") return "";
     if (stock.status === "error") return "Não conseguimos consultar o estoque agora. Envie o pedido e um consultor fala com você sobre a disponibilidade e o prazo.";
-    if (coverage().every((i) => !i.later)) return "Os seus sabores estão no nosso estoque. Depois de enviar, confirmamos o frete e a entrega pelo WhatsApp.";
-    return "Somos produtores de kombucha premium e fazemos lotes pequenos e exclusivos, para cuidar de perto da qualidade. Envie o pedido e um consultor fala com você sobre a disponibilidade e o prazo.";
+    const items = coverage();
+    if (items.every((i) => !i.later)) return "Os seus sabores estão no nosso estoque. Depois de enviar, confirmamos o frete e a entrega pelo WhatsApp.";
+    return "Somos produtores de kombucha premium e trabalhamos com lotes pequenos, para cuidar de perto da qualidade. Um consultor combina o prazo no WhatsApp.";
   }
 
   function loadStock() {
@@ -268,7 +273,7 @@
       const later = listOf(items, "later");
       const lines = [];
       if (ready) lines.push({ group: "estoque", label: "Pronta entrega", value: ready, step: s.id, fixed: true });
-      if (later) lines.push({ group: "estoque", label: "Lote novo, a confirmar", value: later, step: s.id, fixed: true });
+      if (later) lines.push({ group: "estoque", label: "Lote exclusivo, prazo a combinar", value: later, step: s.id, fixed: true });
       return lines;
     }
     return [];
@@ -598,7 +603,7 @@
         return rows.length ? `<div class="pc-stockbox pc-stock-${tone}"><h3>${esc(title)}</h3><ul>${rows.map((i) => `<li><b>${i[key]}</b> ${esc(i.name)}</li>`).join("")}</ul></div>` : "";
       };
       if (stock.status === "error") return block("Seu pedido", "q", "later");
-      return block("Pronta entrega", "ready", "ready") + block("Lote novo, o consultor confirma o prazo", "later", "later");
+      return block("Pronta entrega", "ready", "ready") + block("Lote exclusivo para você", "later", "later");
     }
     // Resumo: cada resposta com o atalho para alterar.
     return `<dl class="pc-summary">${summaryRows().map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd>${r.fixed ? "" : `<button type="button" class="pc-edit" data-edit="${r.step}" aria-label="Alterar ${esc(r.label)}">Alterar</button>`}</div>`).join("")}</dl>`;

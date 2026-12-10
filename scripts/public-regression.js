@@ -440,8 +440,8 @@ async function run() {
     await empty.page.click('.pc-flavor[data-add="Maracujá"]');
     await empty.page.click('.pc-flavor[data-add="Imunidade"]');
     await empty.page.click('[data-pc-next]');
-    await empty.page.waitForFunction(() => document.querySelector('#pc-title').textContent === 'Nem todo o seu pedido está em pronta entrega.');
-    assert.ok((await empty.page.locator('.pc-sub').innerText()).includes('lotes pequenos e exclusivos'), 'the small-batch explanation is shown');
+    await empty.page.waitForFunction(() => document.querySelector('#pc-title').textContent === 'Vamos fazer um lote exclusivo para o seu pedido.');
+    assert.ok((await empty.page.locator('.pc-sub').innerText()).includes('trabalhamos com lotes pequenos'), 'the exclusive-batch explanation is shown (dono, 09/12/2026)');
     await empty.page.click('[data-pc-next]');
     for (const [name, value] of Object.entries({ nome: 'Pedido Teste', endereco: 'Rua Teste, 1', bairro: 'Centro' })) await empty.page.fill(`.pc [name=${name}]`, value);
     await empty.page.click('[data-pc-next]');
@@ -449,7 +449,7 @@ async function run() {
     await empty.page.waitForSelector('[data-pc-send]');
     const pending = (await empty.page.evaluate(() => window.KombuPrecontato.message())).replace(/\u00a0/g, ' ');
     assert.ok(pending.includes('• Produtos: R$ 235,00'), 'the kit value is in the message');
-    assert.ok(pending.includes('• Lote novo, a confirmar: 5 Maracujá; 5 Imunidade'), 'a small kit without stock still reaches the WhatsApp');
+    assert.ok(pending.includes('• Lote exclusivo, prazo a combinar: 5 Maracujá; 5 Imunidade'), 'a small kit without stock still reaches the WhatsApp');
 
     // The stock service failing is not a dead end either, and "Pedir este sabor" keeps the flavour.
     const down = await newPage(browser, leads);
