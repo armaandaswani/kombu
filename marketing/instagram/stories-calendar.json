@@ -2563,6 +2563,45 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "frames": [
+        {
+          "id": "abre-1213",
+          "type": "art",
+          "formato": "abre",
+          "title": "Para quem nunca provou O primeiro gole é ácido e levemente gaseificado.",
+          "body": "A acidez e o gás vêm do chá fermentado por uma cultura viva.",
+          "flavor": "uva",
+          "imageSource": "assets/stories-art/2026-12-13-abre-1213.jpg",
+          "image": "stories/2026-12-13/abre-1213.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "parceiro-1213",
+          "type": "art",
+          "formato": "abre",
+          "title": "Onde provar Mesa Verde, no Adrianópolis.",
+          "body": "Av. Mário Ypiranga, 54. Domingo a sexta, 11h às 14h30.",
+          "flavor": "pera-alecrim",
+          "partner": "@mesa_verde_restaurante_vegano",
+          "imageSource": "assets/stories-art/2026-12-13-parceiro-1213.jpg",
+          "image": "stories/2026-12-13/parceiro-1213.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1213",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Monte no site um kit de cinco kombuchas.",
+          "body": "Cerca de 30 kcal por copo de 200 ml. O mesmo copo de suco de laranja tem cerca de 70.",
+          "flavor": "imunidade",
+          "imageSource": "assets/stories-art/2026-12-13-kit-1213.jpg",
+          "image": "stories/2026-12-13/kit-1213.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }

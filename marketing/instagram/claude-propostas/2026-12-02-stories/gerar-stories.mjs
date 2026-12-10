@@ -194,6 +194,14 @@ const DIAS = {
     {id: 'ensina-1212', tipo: 'ensina', sabor: 'manga-jasmim', olho: 'Em pequenos lotes', titulo: 'A única kombucha artesanal premium de Manaus.', tam: 86, frase: 'Produzida localmente.', h: 840},
     {id: 'kit-1212', tipo: 'kit', sabor: 'goiaba', ...KIT, olho: 'Kit de 5 garrafas ou mais', titulo: 'Para a geladeira de quem treina.', frase: 'São cerca de 30 kcal em cada copo de 200 ml, sem conservantes.', garrafas: ['maca-canela', 'pera-alecrim', 'lavanda-limao']},
   ],
+  '2026-12-13': [
+    // 09/12 (rodada do piloto): cena nova do ChatGPT (Uva na quadra de beach tennis, garrafa de estúdio como referência);
+    // o quadro do meio é o ingrediente de longe com estrutura nova (sem "está na nossa"); fonte do anis no AUTOPILOTO.
+    {id: 'abre-1213', tipo: 'abre', foto: 'cenas/abre-1213-uva.png', desce: 0, sabor: 'uva', olho: 'Para quem nunca provou', titulo: 'O primeiro gole é ácido e levemente gaseificado.', frase: 'A acidez e o gás vêm do chá fermentado por uma cultura viva.'},
+    // 09/12: o quadro do anis estrelado foi recusado pelo revisor nas 3 voltas (servia a um suco, não explicava kombucha); entra o parceiro, que abre aos domingos.
+    {id: 'parceiro-1213', tipo: 'abre', post: '31-mesa-verde', n: 1, desce: 90, sabor: 'pera-alecrim', partner: '@mesa_verde_restaurante_vegano', olho: 'Onde provar', titulo: 'Mesa Verde, no Adrianópolis.', dado: 'Av. Mário Ypiranga, 54. Domingo a sexta, 11h às 14h30.'},
+    {id: 'kit-1213', tipo: 'kit', sabor: 'imunidade', ...KIT, stickerY: 930, titulo: 'Monte no site um kit de cinco kombuchas.', tam: 92, frase: 'Cerca de 30 kcal por copo de 200 ml. O mesmo copo de suco de laranja tem cerca\u00a0de\u00a070.', garrafas: ['maracuja', 'flor-fada-blueberry', 'pera-alecrim']},
+  ],
 };
 
 const html = (f, comLink) => {
