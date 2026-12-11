@@ -96,6 +96,8 @@ Fica em `claude-propostas/2026-11-03-direcao-criativa/render/`:
 ### 1. Estado
 Rode `node estado.mjs`. Se o KV falhar por autenticação, rode `wrangler whoami` e tente de novo. Se ainda falhar, registre no diário e pare a rodada sem mexer na fila.
 
+**Datas fixas (dono: data especial sai no próprio dia).** O Worker não fixa dia: a cada manhã ele publica o próximo pendente, e um dia que falha empurra a fila inteira (11/12/2026: token invalidado, nada saiu). A cada rodada, conte os pendentes do `calendar.json` a partir do próximo dia de feed e confira: `66-natal` em 25/12/2026. Se a conta não der o dia, mova o post no `calendar.json` para a vaga certa, rode `node render.mjs --check`, publique o Worker e anote no diário. Tire a linha do post depois que ele sair.
+
 ### 2. Precisa de posts novos?
 Se `diasDeFeed < 16` (menos de 16 posts na fila, porque agora é um post por dia), produza um lote de 6 posts. Se não, vá para o passo 6.
 
