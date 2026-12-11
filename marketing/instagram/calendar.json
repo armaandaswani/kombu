@@ -1116,6 +1116,23 @@
       "source": "claude-propostas/2026-11-03-direcao-criativa"
     },
     {
+      "id": "66-natal",
+      "family": "rosa",
+      "format": "imagem",
+      "heroFlavor": "rosas-cardamomo",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-66-natal-1.jpg",
+          "bg": "arte-1",
+          "title": "Feliz Natal.",
+          "body": "Com carinho, equipe Kombú."
+        }
+      ],
+      "caption": "Feliz Natal a todos. Que a sua mesa esteja cheia de gente querida hoje 🎄\n\n#feliznatal #natal #manaus #kombucha",
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
       "id": "60-dois-rotulos",
       "family": "laranja",
       "format": "imagem",

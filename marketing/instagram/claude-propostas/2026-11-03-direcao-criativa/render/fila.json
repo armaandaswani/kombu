@@ -1083,6 +1083,23 @@
    ],
    "fonte": "claude-propostas/2026-12-09-o-dia-a-solucao",
    "frente": true
+  },
+  {
+   "id": "66-natal",
+   "hero": "rosas-cardamomo",
+   "family": "rosa",
+   "slides": [
+    {
+     "title": "Feliz Natal.",
+     "body": "Com carinho, equipe Kombú.",
+     "bottles": [
+      {
+       "slug": "rosas-cardamomo"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-09-natal-humano"
   }
  ]
 }
