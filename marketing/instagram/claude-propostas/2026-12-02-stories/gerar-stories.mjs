@@ -76,7 +76,7 @@ function abre(f) {
   const [claro, escuro] = TOM[f.sabor];
   return `<div style="position:absolute;inset:0;background:${claro}"></div>
 <img data-foto data-desce="${f.desce || 0}" src="${f.foto ? url(path.join(here, f.foto)) : cena(f.post, f.n)}" style="position:absolute;left:0;top:${f.desce || 0}px;width:${W}px;height:1350px;object-fit:cover;object-position:50% 0%">
-<div data-bloco style="position:absolute;left:84px;right:84px;top:1388px;color:${escuro}">
+<div data-bloco style="position:absolute;left:${f.margem || 84}px;right:${f.margem || 84}px;top:1388px;color:${escuro}">
  <div class="olho">${f.olho}</div>
  <div class="tit" style="font-size:${f.tam || 78}px;margin-top:22px">${tp(f.titulo)}</div>
  ${f.frase ? `<div class="fra" style="font-size:40px;margin-top:18px;max-width:900px">${tp(f.frase)}</div>` : ''}
@@ -98,6 +98,7 @@ function foto(f) {
 function ensina(f) {
   const [claro, escuro] = TOM[f.sabor];
   if (f.comparar) return comparar(f);
+  if (f.rotulos) return rotulos(f);
   return `<div style="position:absolute;inset:0;background:${claro}"></div>${palco('rgba(0,0,0,.045)')}
 <div style="position:absolute;left:84px;right:84px;top:290px;color:${escuro}">
  <div class="olho">${f.olho}</div>
@@ -122,6 +123,20 @@ function comparar(f) {
 ${barra(640, 'Kombú', 'cerca de', 30, true)}${barra(850, ...(f.outro || ['Refrigerante de cola', 85]).slice(0, 1), f.outro ? 'cerca de' : '', (f.outro || [0, 85])[1], false)}
 ${f.outro ? produto(f.sabor, 470, W / 2, 1600) : produto(f.sabor, 540, 250, 1600)}
 <div style="position:absolute;${f.outro ? 'left:84px;top:1050px;width:912px;text-align:center;' : 'left:470px;top:1290px;width:526px;'}color:${escuro};font:500 24px/1.45 'Plus Jakarta Sans';opacity:.85">${f.fonte}</div>`;
+}
+
+// rótulos (10/12/2026): lista do rótulo de um refrigerante de cola zero (dono, 02/12) ao lado da Kombú, garrafa inteira no palco.
+function rotulos(f) {
+  const [claro, escuro] = TOM[f.sabor];
+  const item = (t, forte) => `<div style="font:${forte ? 700 : 500} ${forte ? 36 : 33}px/1.22 'Plus Jakarta Sans';margin-top:20px;opacity:${forte ? 1 : .62}">${t}</div>`;
+  const col = (x, nome, itens, forte) => `<div style="position:absolute;left:${x}px;top:${f.topoListas || 540}px;width:426px;color:${escuro}">
+ <div style="font:800 24px/1 'Plus Jakarta Sans';letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;opacity:${forte ? 1 : .62}">${nome}</div>${itens.map((t) => item(t, forte)).join('')}</div>`;
+  return `<div style="position:absolute;inset:0;background:${claro}"></div>${palco('rgba(0,0,0,.045)')}
+<div style="position:absolute;left:84px;right:84px;top:290px;color:${escuro}"><div class="olho">${f.olho}</div>
+ <div class="tit" style="font-size:${f.tam || 96}px;margin-top:28px">${tp(f.titulo)}</div></div>
+${col(84, f.rotulos[0][0], f.rotulos[0][1], false)}${col(570, f.rotulos[1][0], f.rotulos[1][1], true)}
+<div style="position:absolute;left:84px;top:${f.topoFonte || 1250}px;width:520px;color:${escuro};font:500 24px/1.45 'Plus Jakarta Sans';opacity:.85">${f.fonte}</div>
+${produto(f.sabor, f.h || 560, 800, 1600)}`;
 }
 
 // kit: fundo escuro do sabor, texto creme, faixa do sticker, três garrafas no palco (a do meio em cor oposta).
@@ -201,6 +216,16 @@ const DIAS = {
     // 09/12: o quadro do anis estrelado foi recusado pelo revisor nas 3 voltas (servia a um suco, não explicava kombucha); entra o parceiro, que abre aos domingos.
     {id: 'parceiro-1213', tipo: 'abre', post: '31-mesa-verde', n: 1, desce: 90, sabor: 'pera-alecrim', partner: '@mesa_verde_restaurante_vegano', olho: 'Onde provar', titulo: 'Mesa Verde, no Adrianópolis.', dado: 'Av. Mário Ypiranga, 54. Domingo a sexta, 11h às 14h30.'},
     {id: 'kit-1213', tipo: 'kit', sabor: 'imunidade', ...KIT, stickerY: 930, titulo: 'Monte no site um kit de cinco kombuchas.', tam: 92, frase: 'Cerca de 30 kcal por copo de 200 ml. O mesmo copo de suco de laranja tem cerca\u00a0de\u00a070.', garrafas: ['maracuja', 'flor-fada-blueberry', 'pera-alecrim']},
+  ],
+  '2026-12-14': [
+    // 10/12 (rodada do piloto): foto real do dono (Hibisco & Anis, 05/12; a de Maracujá saiu porque as sementes no fundo parecem resíduo de suco) na moldura do 1212 (cenas/moldura.py, fonte y 230, cartão de 820 px);
+    // explica com um alimento que todo mundo conhece; o meio é o comparativo de rótulos do dono (02/12); o kit fecha com a troca.
+    {id: 'abre-1214', tipo: 'abre', foto: 'cenas/abre-1214-hibisco.png', desce: 0, margem: 176, sabor: 'hibisco-anis', olho: 'O que é kombucha', titulo: 'A kombucha é fermentada, como o iogurte.', frase: 'No iogurte, uma cultura viva fermenta o leite. Na\u00a0kombucha, outra cultura viva fermenta o chá.'},
+    {id: 'ensina-1214', tipo: 'ensina', sabor: 'lavanda-limao', olho: 'Para quem treina', titulo: 'Leia os dois rótulos.', rotulos: [
+      ['Refrigerante de cola zero', ['Corante caramelo IV', 'Ácido fosfórico', 'Ciclamato', 'Acessulfame de potássio', 'Aspartame', 'Benzoato de sódio']],
+      ['Kombú', ['Ácida e refrescante', 'Gás natural da fermentação', 'Sem conservantes', 'Sem aditivos', 'Bebida probiótica']]],
+      topoFonte: 1440, fonte: 'Aditivos listados no rótulo de um refrigerante de cola zero vendido no Brasil, conferido em 02/12/2026, e informações da Kombú.'},
+    {id: 'kit-1214', tipo: 'kit', sabor: 'flor-fada-blueberry', ...KIT, titulo: 'Troque o refrigerante da semana por kombucha.', tam: 92, frase: 'Monte a sua seleção de sabores no site e receba em casa, em Manaus.', garrafas: ['goiaba', 'manga-jasmim', 'rosas-cardamomo']},
   ],
 };
 

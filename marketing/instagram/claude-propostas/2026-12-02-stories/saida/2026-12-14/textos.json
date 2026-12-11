@@ -1,0 +1,26 @@
+[
+ {
+  "id": "abre-1214",
+  "tipo": "abre",
+  "olho": "O que é kombucha",
+  "titulo": "A kombucha é fermentada, como o iogurte.",
+  "frase": "No iogurte, uma cultura viva fermenta o leite. Na kombucha, outra cultura viva fermenta o chá.",
+  "sabor": "hibisco-anis"
+ },
+ {
+  "id": "ensina-1214",
+  "tipo": "ensina",
+  "olho": "Para quem treina",
+  "titulo": "Leia os dois rótulos.",
+  "fonte": "Aditivos listados no rótulo de um refrigerante de cola zero vendido no Brasil, conferido em 02/12/2026, e informações da Kombú.",
+  "sabor": "lavanda-limao"
+ },
+ {
+  "id": "kit-1214",
+  "tipo": "kit",
+  "olho": "Para provar em casa",
+  "titulo": "Troque o refrigerante da semana por kombucha.",
+  "frase": "Monte a sua seleção de sabores no site e receba em casa, em Manaus.",
+  "sabor": "flor-fada-blueberry"
+ }
+]

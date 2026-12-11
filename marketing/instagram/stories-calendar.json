@@ -2602,6 +2602,44 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "frames": [
+        {
+          "id": "abre-1214",
+          "type": "art",
+          "formato": "abre",
+          "title": "O que é kombucha A kombucha é fermentada, como o iogurte.",
+          "body": "No iogurte, uma cultura viva fermenta o leite. Na kombucha, outra cultura viva fermenta o chá.",
+          "flavor": "hibisco-anis",
+          "imageSource": "assets/stories-art/2026-12-14-abre-1214.jpg",
+          "image": "stories/2026-12-14/abre-1214.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "ensina-1214",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Para quem treina Leia os dois rótulos.",
+          "body": "Aditivos listados no rótulo de um refrigerante de cola zero vendido no Brasil, conferido em 02/12/2026, e informações da Kombú.",
+          "flavor": "lavanda-limao",
+          "imageSource": "assets/stories-art/2026-12-14-ensina-1214.jpg",
+          "image": "stories/2026-12-14/ensina-1214.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1214",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Troque o refrigerante da semana por kombucha.",
+          "body": "Monte a sua seleção de sabores no site e receba em casa, em Manaus.",
+          "flavor": "flor-fada-blueberry",
+          "imageSource": "assets/stories-art/2026-12-14-kit-1214.jpg",
+          "image": "stories/2026-12-14/kit-1214.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }
