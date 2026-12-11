@@ -1244,6 +1244,38 @@
       ],
       "caption": "Kombucha é chá fermentado por uma cultura viva, e a Kombú não leva conservante.\n\nPor isso ela fica na geladeira, da compra até o copo 🍋\n\n#kombucha #manaus #kombuchaartesanal",
       "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "67-reveillon",
+      "family": "laranja",
+      "format": "imagem",
+      "heroFlavor": "pera-alecrim",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-67-reveillon-1.jpg",
+          "bg": "arte-1",
+          "title": "Bom Réveillon."
+        }
+      ],
+      "caption": "Bom Réveillon a todos. Obrigado pela companhia em 2026 🌅\n\n#reveillon #anonovo #manaus #kombucha",
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
+    },
+    {
+      "id": "68-ano-novo",
+      "family": "verde",
+      "format": "imagem",
+      "heroFlavor": "manga-jasmim",
+      "slides": [
+        {
+          "type": "art",
+          "image": "feed-68-ano-novo-1.jpg",
+          "bg": "arte-1",
+          "title": "Feliz 2027."
+        }
+      ],
+      "caption": "Feliz Ano Novo a todos. Que 2027 comece com descanso e boa conversa ☀️\n\n#anonovo #feliz2027 #manaus #kombucha",
+      "source": "claude-propostas/2026-11-03-direcao-criativa"
     }
   ]
 }

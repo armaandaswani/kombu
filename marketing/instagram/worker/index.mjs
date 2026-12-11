@@ -10,6 +10,8 @@
 //     "user" -> {id, username}; "log" -> last 50 runs.
 import calendar from '../calendar.json';
 import reels from '../reels-calendar.json';
+import fixedDates from '../fixed-dates.json';
+import {pickPost} from './fixed-dates.mjs';
 import {runReel,reelPreparationTime} from './reels.mjs';
 import {isMorningPublicationTime} from './publication-window.mjs';
 import {runStories, isFeedTime, localDate} from './stories.mjs';
@@ -135,9 +137,17 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
   const last = JSON.parse(await env.STATE.get('last') || 'null');
   if (last && (Date.now() - Date.parse(last.at)) / 36e5 < minHours) return log(env, `aguardando intervalo (último: ${last.id})`);
 
-  let post = null;
-  for (const p of [...reels.posts,...calendar.posts]) if (!(await env.STATE.get('published:' + p.id))) { post = p; break; }
-  if (!post) return log(env, 'calendário esgotado: adicione posts e rode wrangler deploy');
+  const queue = [...reels.posts, ...calendar.posts];
+  const published = new Set();
+  for (const p of queue) if (await env.STATE.get('published:' + p.id)) published.add(p.id);
+  const {post, missed, waiting} = pickPost(queue, published, localDate(now), fixedDates);
+  for (const p of missed) {
+    if (await env.STATE.get('fixed-missed:' + p.id)) continue;
+    await env.STATE.put('fixed-missed:' + p.id, new Date().toISOString());
+    await log(env, `data fixa perdida: ${p.id} era para ${fixedDates[p.id]}; não sai atrasado`);
+    await notifyOwner(env, 'Kombu: post de data fixa não saiu', `O post ${p.id} era para ${fixedDates[p.id]} e não saiu no dia. Ele não é publicado atrasado; o feed seguiu normalmente.`).catch(() => {});
+  }
+  if (!post) return log(env, waiting.length ? `aguardando data fixa: ${waiting.map(p => `${p.id} em ${fixedDates[p.id]}`).join(', ')}` : 'calendário esgotado: adicione posts e rode wrangler deploy');
 
   const animated = post.format !== 'reel' && videoSlides(post).length > 0;
   if(!publishAllowed&&post.format!=='reel'&&!animated)return;

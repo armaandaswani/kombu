@@ -1100,6 +1100,38 @@
     }
    ],
    "fonte": "claude-propostas/2026-12-09-natal-humano"
+  },
+  {
+   "id": "67-reveillon",
+   "hero": "pera-alecrim",
+   "family": "laranja",
+   "slides": [
+    {
+     "title": "Bom Réveillon.",
+     "bottles": [
+      {
+       "slug": "pera-alecrim"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-09-reveillon-ano-novo"
+  },
+  {
+   "id": "68-ano-novo",
+   "hero": "manga-jasmim",
+   "family": "verde",
+   "slides": [
+    {
+     "title": "Feliz 2027.",
+     "bottles": [
+      {
+       "slug": "manga-jasmim"
+      }
+     ]
+    }
+   ],
+   "fonte": "claude-propostas/2026-12-09-reveillon-ano-novo"
   }
  ]
 }

@@ -96,7 +96,7 @@ Fica em `claude-propostas/2026-11-03-direcao-criativa/render/`:
 ### 1. Estado
 Rode `node estado.mjs`. Se o KV falhar por autenticação, rode `wrangler whoami` e tente de novo. Se ainda falhar, registre no diário e pare a rodada sem mexer na fila.
 
-**Datas fixas (dono: data especial sai no próprio dia).** O Worker não fixa dia: a cada manhã ele publica o próximo pendente, e um dia que falha empurra a fila inteira (11/12/2026: token invalidado, nada saiu). A cada rodada, conte os pendentes do `calendar.json` a partir do próximo dia de feed e confira: `66-natal` em 25/12/2026. Se a conta não der o dia, mova o post no `calendar.json` para a vaga certa, rode `node render.mjs --check`, publique o Worker e anote no diário. Tire a linha do post depois que ele sair.
+**Datas fixas (dono: data especial sai no próprio dia).** Desde 11/12/2026 o Worker cuida disso sozinho. `fixed-dates.json` (ao lado do `calendar.json`) lista id → dia de Manaus: hoje `66-natal` 25/12, `67-reveillon` 31/12 e `68-ano-novo` 01/01. Esses posts saem só no próprio dia, na frente dos Reels e da fila; os outros seguem a ordem e passam à frente de um post fixo cujo dia ainda não chegou; um dia fixo perdido nunca sai atrasado (o Worker avisa o dono pelo ntfy). Não mova esses posts à mão no `calendar.json` nem conte a fila para eles: a posição deles na fila não importa. Data especial nova: o post entra na fila normal, ganha uma linha no `fixed-dates.json` e o Worker é publicado de novo. A `estado.mjs` e a Agenda contam por posição e não sabem das datas fixas; use as datas do `fixed-dates.json`.
 
 ### 2. Precisa de posts novos?
 Se `diasDeFeed < 16` (menos de 16 posts na fila, porque agora é um post por dia), produza um lote de 6 posts. Se não, vá para o passo 6.
