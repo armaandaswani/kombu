@@ -53,6 +53,25 @@
       "durationSeconds": 36.6
     },
     {
+      "id": "reel-2026-12-23-divina-terra-2",
+      "format": "reel",
+      "approvedAt": "2026-12-12",
+      "source": "video-studio/output/divina-terra-2026-12/Kombu-DivinaTerra-video2-27s-SDR.mp4",
+      "video": "video.mp4",
+      "cover": "cover.jpg",
+      "coverSource": "video-studio/output/divina-terra-2026-12/capa-video2.jpg",
+      "voice": "dono",
+      "rights": "Brutos gravados pela Kombú; fala do próprio dono na câmera, sem voz sintética; música comercial gerada na ElevenLabs (chave da série animada, liberada pelo dono para a Kombú). Aprovado pelo dono em 12/12/2026; um vídeo por semana, à tarde (dono, 12/12/2026).",
+      "caption": "Leve, gelada e naturalmente gaseificada: a kombucha que a Kombú faz em Manaus desde 2017.\n\nKombucha é um refrigerante natural probiótico, resultado da fermentação do chá com uma cultura viva de bactérias do bem. A Kombú é feita em pequenos lotes e combina com uma rotina de bem-estar.\n\nVocê encontra a Kombú na @divinaterramanaus, em São Geraldo.\n\n#kombucha #manaus #kombuchaartesanal #kombu",
+      "collaborators": [
+        "@divinaterramanaus"
+      ],
+      "slot": "2026-12-23T12:00",
+      "sha256": "f517ec2180063b530e04d148e64a6c1f58cde475529b8780e7a4213d00a0d27d",
+      "bytes": 15806530,
+      "durationSeconds": 27.1
+    },
+    {
       "id": "reel-2026-12-30-divina-terra-3",
       "format": "reel",
       "approvedAt": "2026-12-12",
