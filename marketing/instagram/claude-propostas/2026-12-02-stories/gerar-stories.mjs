@@ -227,6 +227,17 @@ const DIAS = {
       topoFonte: 1440, fonte: 'Aditivos listados no rótulo de um refrigerante de cola zero vendido no Brasil, conferido em 02/12/2026, e informações da Kombú.'},
     {id: 'kit-1214', tipo: 'kit', sabor: 'flor-fada-blueberry', ...KIT, titulo: 'Troque o refrigerante da semana por kombucha.', tam: 92, frase: 'Monte a sua seleção de sabores no site e receba em casa, em Manaus.', garrafas: ['goiaba', 'manga-jasmim', 'rosas-cardamomo']},
   ],
+  '2026-12-15': [
+    // 12/12 (rodada do piloto): sem cena nova de foto (cota); abre com o benefício permitido em quadro de garrafa (a cena de hibisco fica para o dia 16, para não repetir o sabor do 14).
+    {id: 'abre-1215', tipo: 'ensina', sabor: 'goiaba', olho: 'Bebida probiótica', titulo: 'Fermentada por uma cultura viva.', frase: 'Sem conservantes, corantes ou aromatizantes artificiais.', h: 800},
+    {id: 'ensina-1215', tipo: 'ensina', sabor: 'pera-alecrim', olho: 'Quando tomar', titulo: 'A qualquer hora do dia.', frase: 'No café da manhã, depois do treino, no almoço ou no jantar. Sempre gelada.', h: 800},
+    {id: 'kit-1215', tipo: 'kit', sabor: 'uva', ...KIT, titulo: 'Cinco garrafas, os sabores que você escolher.', tam: 92, frase: 'Peça no site e receba em Manaus.', garrafas: ['hibisco-anis', 'maracuja', 'maca-canela']},
+  ],
+  '2026-12-16': [
+    {id: 'abre-1216', tipo: 'abre', post: '18-feita-em-manaus', n: 1, sabor: 'hibisco-anis', olho: 'Artesanal', titulo: 'Kombucha de Manaus, em pequenos lotes desde 2017.', tam: 70},
+    {id: 'parceiro-1216', tipo: 'abre', post: '30-salgados-veganos', n: 1, sabor: 'goiaba', partner: '@salgadosveganosmanaus', olho: 'Onde provar', titulo: 'Salgados Veganos Manaus, no Dom Pedro.', dado: 'R. Pedro Álvares Cabral, 5. Segunda a quarta, 9h às 16h30. Quinta a sábado, 9h às 21h30.'},
+    {id: 'kit-1216', tipo: 'kit', sabor: 'rosas-cardamomo', ...KIT, titulo: 'O seu kit chega em Manaus.', frase: 'Escolha no site cinco garrafas ou mais, com os sabores de que mais gosta.', garrafas: ['pera-alecrim', 'flor-fada-blueberry', 'manga-jasmim']},
+  ],
 };
 
 const html = (f, comLink) => {

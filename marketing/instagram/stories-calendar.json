@@ -2640,6 +2640,83 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "frames": [
+        {
+          "id": "abre-1215",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Bebida probiótica Fermentada por uma cultura viva.",
+          "body": "Sem conservantes, corantes ou aromatizantes artificiais.",
+          "flavor": "goiaba",
+          "imageSource": "assets/stories-art/2026-12-15-abre-1215.jpg",
+          "image": "stories/2026-12-15/abre-1215.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "ensina-1215",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Quando tomar A qualquer hora do dia.",
+          "body": "No café da manhã, depois do treino, no almoço ou no jantar. Sempre gelada.",
+          "flavor": "pera-alecrim",
+          "imageSource": "assets/stories-art/2026-12-15-ensina-1215.jpg",
+          "image": "stories/2026-12-15/ensina-1215.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1215",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Cinco garrafas, os sabores que você escolher.",
+          "body": "Peça no site e receba em Manaus.",
+          "flavor": "uva",
+          "imageSource": "assets/stories-art/2026-12-15-kit-1215.jpg",
+          "image": "stories/2026-12-15/kit-1215.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "frames": [
+        {
+          "id": "abre-1216",
+          "type": "art",
+          "formato": "abre",
+          "title": "Artesanal Kombucha de Manaus, em pequenos lotes desde 2017.",
+          "body": "",
+          "flavor": "hibisco-anis",
+          "imageSource": "assets/stories-art/2026-12-16-abre-1216.jpg",
+          "image": "stories/2026-12-16/abre-1216.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "parceiro-1216",
+          "type": "art",
+          "formato": "abre",
+          "title": "Onde provar Salgados Veganos Manaus, no Dom Pedro.",
+          "body": "R. Pedro Álvares Cabral, 5. Segunda a quarta, 9h às 16h30. Quinta a sábado, 9h às 21h30.",
+          "flavor": "goiaba",
+          "partner": "@salgadosveganosmanaus",
+          "imageSource": "assets/stories-art/2026-12-16-parceiro-1216.jpg",
+          "image": "stories/2026-12-16/parceiro-1216.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1216",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa O seu kit chega em Manaus.",
+          "body": "Escolha no site cinco garrafas ou mais, com os sabores de que mais gosta.",
+          "flavor": "rosas-cardamomo",
+          "imageSource": "assets/stories-art/2026-12-16-kit-1216.jpg",
+          "image": "stories/2026-12-16/kit-1216.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }
