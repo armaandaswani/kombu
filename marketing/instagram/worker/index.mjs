@@ -12,6 +12,7 @@ import calendar from '../calendar.json';
 import reels from '../reels-calendar.json';
 import fixedDates from '../fixed-dates.json';
 import {pickPost} from './fixed-dates.mjs';
+import {reelSlotPhase, isSlotCronHour} from './reel-slots.mjs';
 import {runReel,reelPreparationTime} from './reels.mjs';
 import {isMorningPublicationTime} from './publication-window.mjs';
 import {runStories, isFeedTime, localDate} from './stories.mjs';
@@ -24,8 +25,9 @@ const imageBase = 'https://kombu-social.pages.dev';
 // even when the previous post was published manually at a different time.
 const minHours = calendar.everyDays * 24 - 8;
 
-async function call(method, endpoint, params, token) {
-  if(method==='POST'&&endpoint.endsWith('/media_publish')&&!isMorningPublicationTime(new Date()))throw new Error('Publicação bloqueada: fora da manhã de Manaus');
+async function call(method, endpoint, params, token, opts={}) {
+  // The one exception: a Reel inside its own weekly slot hour (reel-slots.mjs, owner 12/12/2026).
+  if(method==='POST'&&endpoint.endsWith('/media_publish')&&!isMorningPublicationTime(new Date())&&!(opts.slotPost&&reelSlotPhase(opts.slotPost,new Date())==='publish'))throw new Error('Publicação bloqueada: fora da manhã de Manaus');
   const url = new URL(api + endpoint);
   const body = new URLSearchParams({...params, access_token: token});
   const res = method === 'GET' ? await fetch(url + '?' + body) : await fetch(url, {method, body});
@@ -137,7 +139,8 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
   const last = JSON.parse(await env.STATE.get('last') || 'null');
   if (last && (Date.now() - Date.parse(last.at)) / 36e5 < minHours) return log(env, `aguardando intervalo (último: ${last.id})`);
 
-  const queue = [...reels.posts, ...calendar.posts];
+  // Reels with a weekly `slot` go out in the afternoon (runReelSlots), never in this queue.
+  const queue = [...reels.posts.filter(p => !p.slot), ...calendar.posts];
   const published = new Set();
   for (const p of queue) if (await env.STATE.get('published:' + p.id)) published.add(p.id);
   const {post, missed, waiting} = pickPost(queue, published, localDate(now), fixedDates);
@@ -231,9 +234,35 @@ async function run(env, {publishAllowed=true, now=new Date()}={}) {
   }
 }
 
+// Weekly afternoon Reels (reel-slots.mjs): container in the 30 minutes before, publish inside the slot hour,
+// a passed slot only warns the owner once. Nothing else runs in these cron hours, and quiet ticks log nothing.
+async function runReelSlots(env, now) {
+  for (const post of reels.posts.filter(p => p.slot)) {
+    if (await env.STATE.get('published:' + post.id)) continue;
+    const phase = reelSlotPhase(post, now);
+    if (phase === 'past') {
+      if (await env.STATE.get('reel-slot-missed:' + post.id)) continue;
+      await env.STATE.put('reel-slot-missed:' + post.id, new Date().toISOString());
+      await log(env, `Reel ${post.id} não saiu no horário ${post.slot}; não sai atrasado`);
+      await notifyOwner(env, 'Kombu: Reel agendado nao saiu', `O Reel ${post.id} era para ${post.slot.replace('T', ' ')} e não saiu. Ele não é publicado atrasado; dá para marcar outro dia no reels-calendar.json.`).catch(() => {});
+      continue;
+    }
+    if (!phase) continue;
+    if (!env.IG_TOKEN) { await log(env, 'Reel agendado ' + post.id + ': aguardando conexão da conta'); continue; }
+    try {
+      const token = await currentToken(env);
+      const user = await account(env, token);
+      const slotCall = (m, e, p, t) => call(m, e, p, t, {slotPost: post});
+      await runReel(env, {call: slotCall, log, user, token, imageBase, notify: (t, x) => notifyOwner(env, t, x)}, post, {publishAllowed: phase === 'publish', now});
+    } catch (e) { await log(env, 'erro no Reel agendado ' + post.id + ': ' + e.message); }
+  }
+}
+
 export default {
   // Await the run itself: waitUntil() tasks are cut off shortly after the event ends (Reveja, 23/10).
   async scheduled(event, env) {
+    const now=new Date(event.scheduledTime);
+    if(isSlotCronHour(now))return runReelSlots(env,now);
     if(!isMorningPublicationTime(new Date()))return log(env,'execução fora da manhã de Manaus: publicação bloqueada, inclusive recuperações');
     // Story videos from mentions that Meta had not finished during the webhook.
     await finishPending(env,{currentToken,account,log}).catch(e=>log(env,'menções pendentes: '+e.message));
@@ -243,7 +272,6 @@ export default {
       await env.STATE.put('stories:health:'+localDate(new Date(event.scheduledTime)),JSON.stringify({status:'error',at:new Date().toISOString(),message:e.message,httpStatus:e.httpStatus,code:e.code,subcode:e.subcode}));
       await log(env, 'erro nos Stories: ' + e.message + (detail?' ('+detail+')':''));
     }
-    const now=new Date(event.scheduledTime);
     if(isFeedTime(now)||reelPreparationTime(now))await run(env,{now,publishAllowed:isFeedTime(now)});
   },
   // Only the Instagram webhook (signed by Meta) and one-time story media links are served; see mentions.mjs.

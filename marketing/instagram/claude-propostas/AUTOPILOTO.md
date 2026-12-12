@@ -3,7 +3,7 @@
 Pedido do dono, 03/11/2026: "Tudo isso tem que ser automatizado. Eu não consigo ficar em cima de você o tempo todo."
 
 Claude cria os posts, confere e coloca na fila. O Worker `kombu-instagram` publica sozinho:
-- feed e Reels às 09:00 de Manaus, todo dia (dono, 01/12/2026; `everyDays` 1);
+- feed e Reels às 09:00 de Manaus, todo dia (dono, 01/12/2026; `everyDays` 1); Reel semanal com `slot` às 12:00 (dono, 12/12/2026; ver "Reels semanais");
 - três Stories por dia, às 07:00, 07:05 e 07:10 (dono, 30/11/2026; antes eram cinco).
 
 O dono não aprova post a post. A garantia de qualidade são as regras abaixo e a revisão independente do passo 4. Post que não passa não entra.
@@ -97,6 +97,8 @@ Fica em `claude-propostas/2026-11-03-direcao-criativa/render/`:
 Rode `node estado.mjs`. Se o KV falhar por autenticação, rode `wrangler whoami` e tente de novo. Se ainda falhar, registre no diário e pare a rodada sem mexer na fila.
 
 **Datas fixas (dono: data especial sai no próprio dia).** Desde 11/12/2026 o Worker cuida disso sozinho. `fixed-dates.json` (ao lado do `calendar.json`) lista id → dia de Manaus: hoje `66-natal` 25/12, `67-reveillon` 31/12 e `68-ano-novo` 01/01. Esses posts saem só no próprio dia, na frente dos Reels e da fila; os outros seguem a ordem e passam à frente de um post fixo cujo dia ainda não chegou; um dia fixo perdido nunca sai atrasado (o Worker avisa o dono pelo ntfy). Não mova esses posts à mão no `calendar.json` nem conte a fila para eles: a posição deles na fila não importa. Data especial nova: o post entra na fila normal, ganha uma linha no `fixed-dates.json` e o Worker é publicado de novo. A `estado.mjs` e a Agenda contam por posição e não sabem das datas fixas; use as datas do `fixed-dates.json`.
+
+**Reels semanais (dono, 12/12/2026: "All the videos should be scheduled, once a week... Study the best times to post and go with that").** Um Reel com `slot` ("AAAA-MM-DDT12:00") no `reels-calendar.json` sai nesse dia às 12:00 de Manaus, fora da fila das 09:00 e sem mexer no `last`; o estático do dia sai às 09:00 normalmente. Hora escolhida: meio-dia de quarta (Buffer e guias brasileiros: dias úteis, 10h–14h para Reels), longe da noite, onde o dono viu engajamento ruim. Divina Terra: vídeo 1 em 16/12, vídeo 2 em 23/12 (entra quando a legenda nova chegar), vídeo 3 em 30/12. Se um slot passar sem publicar, o Worker avisa o dono e não publica atrasado: marque outro dia no `slot`, rode `node prepare-reel.mjs`, o `prepare-publish.mjs` e o deploy do Pages e do Worker. Não conte esses Reels nos dias de feed.
 
 ### 2. Precisa de posts novos?
 Se `diasDeFeed < 16` (menos de 16 posts na fila, porque agora é um post por dia), produza um lote de 6 posts. Se não, vá para o passo 6.

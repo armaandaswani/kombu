@@ -53,7 +53,7 @@ console.log(stories.days.length * 5 + ' Stories incluídos.');
 // Include only explicitly approved exports. Never copy the private evaluation soundtrack.
 const reels=JSON.parse(await fs.readFile(path.join(root,'reels-calendar.json'),'utf8'));
 for(const post of reels.posts){
- if(!/^[a-z0-9-]+$/.test(post.id)||!post.approvedAt||post.voice!=='none')throw Error('Reel não liberado');
+ if(!/^[a-z0-9-]+$/.test(post.id)||!post.approvedAt||!['none','dono'].includes(post.voice))throw Error('Reel não liberado');
  const sourceVideo=await fs.readFile(path.join(root,'out',post.id,post.video));
  if(createHash('sha256').update(sourceVideo).digest('hex')!==post.sha256)throw Error('Reel diverge da versão liberada');
  const dest=path.join(target,post.id);await fs.mkdir(dest,{recursive:true});

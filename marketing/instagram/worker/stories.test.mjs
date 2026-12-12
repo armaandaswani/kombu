@@ -63,7 +63,8 @@ test('incident catch-up exists only on October 30 after 08:30 Manaus',()=>{
 test('feed publishes only at 09:00 Manaus and the deployed cron includes every allowed slot',async()=>{
  const {readFile}=await import('node:fs/promises');
  const config=await readFile(new URL('./wrangler.toml',import.meta.url),'utf8');
- assert.ok(config.includes('crons = ["*/5 11,12,13 * * *"]'));
+ // 15 and 16 UTC are only the weekly 12:00 Reel slot (reel-slots.mjs, owner 12/12/2026).
+  assert.ok(config.includes('crons = ["*/5 11,12,13,15,16 * * *"]'));
  const calendar=JSON.parse(await readFile(new URL('../calendar.json',import.meta.url),'utf8'));
  assert.equal(calendar.postTime,'09:00');
  for(let hour=0;hour<24;hour++)for(let minute=0;minute<60;minute++){

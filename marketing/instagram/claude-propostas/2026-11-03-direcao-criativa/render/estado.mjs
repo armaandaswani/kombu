@@ -32,7 +32,7 @@ const reels = JSON.parse(await fs.readFile(path.join(ig, 'reels-calendar.json'),
 const stories = JSON.parse(await fs.readFile(path.join(ig, 'stories-calendar.json'), 'utf8'));
 const pub = new Set(nomes);
 const pendentes = cal.posts.filter(p => !pub.has(p.id) && !p.publishedAt).map(p => p.id);
-const reelsPend = (reels.reels || reels.posts || []).filter(r => !pub.has(r.id)).map(r => r.id);
+const reelsPend = (reels.reels || reels.posts || []).filter(r => !pub.has(r.id) && !r.slot).map(r => r.id); // Reels com slot (12:00 semanal) não contam como dia de feed
 const hoje = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
 const diasStories = stories.days.map(d => d.date).filter(d => d >= hoje);
 console.log(JSON.stringify({

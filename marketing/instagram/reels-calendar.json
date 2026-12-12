@@ -32,6 +32,44 @@
       "sha256": "f27f843e20038462162b795119149a0a11346d04528a5c1ea162f85d5d04d155",
       "bytes": 20427238,
       "durationSeconds": 35
+    },
+    {
+      "id": "reel-2026-12-16-divina-terra-1",
+      "format": "reel",
+      "approvedAt": "2026-12-12",
+      "source": "video-studio/output/divina-terra-2026-12/Kombu-DivinaTerra-video1-v2-37s-SDR.mp4",
+      "video": "video.mp4",
+      "cover": "cover.jpg",
+      "coverSource": "video-studio/output/divina-terra-2026-12/capa-video1.jpg",
+      "voice": "dono",
+      "rights": "Brutos gravados pela Kombú; fala do próprio dono na câmera, sem voz sintética; música comercial gerada na ElevenLabs (chave da série animada, liberada pelo dono para a Kombú). Aprovado pelo dono em 12/12/2026; um vídeo por semana, à tarde (dono, 12/12/2026).",
+      "caption": "Agora você encontra a Kombú na @divinaterramanaus, em São Geraldo.\n\nA Kombú é uma kombucha artesanal feita em Manaus desde 2017, em pequenos lotes. A cor de cada sabor vem da própria fruta.\n\n#kombucha #manaus #kombuchaartesanal #kombu",
+      "collaborators": [
+        "@divinaterramanaus"
+      ],
+      "slot": "2026-12-16T12:00",
+      "sha256": "94e2b31cb844ad4512249af0472ff9e316707fb9eb06d1f45f6f46ab06be65ed",
+      "bytes": 21114265,
+      "durationSeconds": 36.6
+    },
+    {
+      "id": "reel-2026-12-30-divina-terra-3",
+      "format": "reel",
+      "approvedAt": "2026-12-12",
+      "source": "video-studio/output/divina-terra-2026-12/Kombu-DivinaTerra-video3-31s-SDR.mp4",
+      "video": "video.mp4",
+      "cover": "cover.jpg",
+      "coverSource": "video-studio/output/divina-terra-2026-12/capa-video3.jpg",
+      "voice": "dono",
+      "rights": "Brutos gravados pela Kombú; fala do próprio dono na câmera, sem voz sintética; música comercial gerada na ElevenLabs (chave da série animada, liberada pelo dono para a Kombú). Aprovado pelo dono em 12/12/2026; um vídeo por semana, à tarde (dono, 12/12/2026).",
+      "caption": "A Kombú tem 12 sabores, todos feitos em Manaus desde 2017, em pequenos lotes.\nKombucha é um refrigerante natural probiótico, resultado da fermentação do chá com uma cultura viva de bactérias do bem. Refrescante e naturalmente gaseificada.\n\nVocê encontra a Kombú na @divinaterramanaus, em São Geraldo.\n\n#kombucha #manaus #kombuchaartesanal #kombu",
+      "collaborators": [
+        "@divinaterramanaus"
+      ],
+      "slot": "2026-12-30T12:00",
+      "sha256": "f7908bbd86e870e6194722eb8963202da5d6d5b8f8b209f501b09ce847325859",
+      "bytes": 18691792,
+      "durationSeconds": 30.6
     }
   ]
 }
