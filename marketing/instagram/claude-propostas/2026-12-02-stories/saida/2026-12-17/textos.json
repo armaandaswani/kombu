@@ -1,0 +1,26 @@
+[
+ {
+  "id": "abre-1217",
+  "tipo": "ensina",
+  "olho": "O que é kombucha",
+  "titulo": "Chá, cultura viva e tempo.",
+  "frase": "A cultura fermenta o chá e forma, sozinha, a acidez e o gás.",
+  "sabor": "maracuja"
+ },
+ {
+  "id": "ensina-1217",
+  "tipo": "ensina",
+  "olho": "Pequenos lotes",
+  "titulo": "Especiarias e flores de longe, frutas daqui.",
+  "frase": "Cardamomo, anis-estrelado, jasmim, hibisco, lavanda e alecrim, em Manaus.",
+  "sabor": "hibisco-anis"
+ },
+ {
+  "id": "kit-1217",
+  "tipo": "kit",
+  "olho": "Para provar em casa",
+  "titulo": "Do site até a sua porta.",
+  "frase": "Kits de 5 garrafas ou mais, com os sabores que você escolher.",
+  "sabor": "maca-canela"
+ }
+]

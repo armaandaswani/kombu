@@ -2717,6 +2717,44 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "frames": [
+        {
+          "id": "abre-1217",
+          "type": "art",
+          "formato": "ensina",
+          "title": "O que é kombucha Chá, cultura viva e tempo.",
+          "body": "A cultura fermenta o chá e forma, sozinha, a acidez e o gás.",
+          "flavor": "maracuja",
+          "imageSource": "assets/stories-art/2026-12-17-abre-1217.jpg",
+          "image": "stories/2026-12-17/abre-1217.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "ensina-1217",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Pequenos lotes Especiarias e flores de longe, frutas daqui.",
+          "body": "Cardamomo, anis-estrelado, jasmim, hibisco, lavanda e alecrim, em Manaus.",
+          "flavor": "hibisco-anis",
+          "imageSource": "assets/stories-art/2026-12-17-ensina-1217.jpg",
+          "image": "stories/2026-12-17/ensina-1217.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1217",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Do site até a sua porta.",
+          "body": "Kits de 5 garrafas ou mais, com os sabores que você escolher.",
+          "flavor": "maca-canela",
+          "imageSource": "assets/stories-art/2026-12-17-kit-1217.jpg",
+          "image": "stories/2026-12-17/kit-1217.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }

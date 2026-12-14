@@ -238,9 +238,15 @@ const DIAS = {
     {id: 'parceiro-1216', tipo: 'abre', post: '30-salgados-veganos', n: 1, sabor: 'goiaba', partner: '@salgadosveganosmanaus', olho: 'Onde provar', titulo: 'Salgados Veganos Manaus, no Dom Pedro.', dado: 'R. Pedro Álvares Cabral, 5. Segunda a quarta, 9h às 16h30. Quinta a sábado, 9h às 21h30.'},
     {id: 'kit-1216', tipo: 'kit', sabor: 'rosas-cardamomo', ...KIT, titulo: 'O seu kit chega em Manaus.', frase: 'Escolha no site cinco garrafas ou mais, com os sabores de que mais gosta.', garrafas: ['pera-alecrim', 'flor-fada-blueberry', 'manga-jasmim']},
   ],
+  '2026-12-17': [
+    // 13/12 (rodada do piloto): sem cena nova de foto (cota); explica o processo, mostra os ingredientes de longe e fecha no site. Sem parceiro (Mesa Verde no 13, Salgados Veganos no 16).
+    {id: 'abre-1217', tipo: 'ensina', sabor: 'maracuja', olho: 'O que é kombucha', titulo: 'Chá, cultura viva e tempo.', frase: 'A cultura fermenta o chá e forma, sozinha, a acidez e o gás.', h: 800},
+    {id: 'ensina-1217', tipo: 'ensina', sabor: 'hibisco-anis', olho: 'Pequenos lotes', titulo: 'Especiarias e flores de longe, frutas daqui.', tam: 88, frase: 'Cardamomo, anis-estrelado, jasmim, hibisco, lavanda e alecrim, em Manaus.', h: 780},
+    {id: 'kit-1217', tipo: 'kit', sabor: 'maca-canela', ...KIT, titulo: 'Do site até a sua porta.', frase: 'Kits de 5 garrafas ou mais, com os sabores que você escolher.', garrafas: ['flor-fada-blueberry', 'hibisco-anis', 'maracuja']},
+  ],
 };
 
-const html = (f, comLink) => {
+const html =(f, comLink) => {
   const corpo = f.tipo === 'foto' ? foto(f) : f.tipo === 'abre' ? abre(f) : f.tipo === 'ensina' ? ensina(f) : kit(f, comLink);
   return `<!doctype html><html><head><meta charset="utf-8"><style>${fonts}${CSS}</style></head><body>${corpo}</body></html>`;
 };
