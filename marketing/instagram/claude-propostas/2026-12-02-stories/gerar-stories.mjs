@@ -244,6 +244,12 @@ const DIAS = {
     {id: 'ensina-1217', tipo: 'ensina', sabor: 'hibisco-anis', olho: 'Pequenos lotes', titulo: 'Especiarias e flores de longe, frutas daqui.', tam: 88, frase: 'Cardamomo, anis-estrelado, jasmim, hibisco, lavanda e alecrim, em Manaus.', h: 780},
     {id: 'kit-1217', tipo: 'kit', sabor: 'maca-canela', ...KIT, titulo: 'Do site até a sua porta.', frase: 'Kits de 5 garrafas ou mais, com os sabores que você escolher.', garrafas: ['flor-fada-blueberry', 'hibisco-anis', 'maracuja']},
   ],
+  '2026-12-18': [
+    // 14/12 (rodada do piloto): cena nova do Codex (Frutas Vermelhas na orla, corrida desfocada); parceiro Divina Terra (endereço do post 62); kit no site.
+    {id: 'abre-1218', tipo: 'abre', foto: 'cenas/abre-1218-frutas.png', desce: 0, margem: 145, sabor: 'frutas-vermelhas', olho: 'O que é kombucha', titulo: 'Muita gente acha que kombucha é suco.', tam: 76, frase: 'É chá fermentado por uma cultura viva. Um copo de 200 ml de Kombú tem cerca de 30 kcal, menos da metade do suco de laranja (Tabela TACO).'},
+    {id: 'parceiro-1218', tipo: 'ensina', sabor: 'manga-jasmim', partner: '@divinaterramanaus', olho: 'Onde provar', titulo: 'Divina Terra, no São Geraldo.', frase: 'Loja de produtos naturais e suplementos que vende a Kombú, na Av. Djalma Batista, 935.', h: 880},
+    {id: 'kit-1218', tipo: 'kit', sabor: 'lavanda-limao', ...KIT, olho: 'Kits no site', titulo: 'Uma Kombú para cada treino da semana.', tam: 92, frase: 'Monte o seu kit com cinco garrafas ou mais, com entrega em Manaus.', garrafas: ['hibisco-anis', 'goiaba', 'flor-fada-blueberry']},
+  ],
 };
 
 const html =(f, comLink) => {

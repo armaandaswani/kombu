@@ -1,0 +1,27 @@
+[
+ {
+  "id": "abre-1218",
+  "tipo": "abre",
+  "olho": "O que é kombucha",
+  "titulo": "Muita gente acha que kombucha é suco.",
+  "frase": "É chá fermentado por uma cultura viva. Um copo de 200 ml de Kombú tem cerca de 30 kcal, menos da metade do suco de laranja (Tabela TACO).",
+  "sabor": "frutas-vermelhas"
+ },
+ {
+  "id": "parceiro-1218",
+  "tipo": "ensina",
+  "olho": "Onde provar",
+  "titulo": "Divina Terra, no São Geraldo.",
+  "frase": "Loja de produtos naturais e suplementos que vende a Kombú, na Av. Djalma Batista, 935.",
+  "partner": "@divinaterramanaus",
+  "sabor": "manga-jasmim"
+ },
+ {
+  "id": "kit-1218",
+  "tipo": "kit",
+  "olho": "Kits no site",
+  "titulo": "Uma Kombú para cada treino da semana.",
+  "frase": "Monte o seu kit com cinco garrafas ou mais, com entrega em Manaus.",
+  "sabor": "lavanda-limao"
+ }
+]

@@ -2755,6 +2755,45 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "frames": [
+        {
+          "id": "abre-1218",
+          "type": "art",
+          "formato": "abre",
+          "title": "O que é kombucha Muita gente acha que kombucha é suco.",
+          "body": "É chá fermentado por uma cultura viva. Um copo de 200 ml de Kombú tem cerca de 30 kcal, menos da metade do suco de laranja (Tabela TACO).",
+          "flavor": "frutas-vermelhas",
+          "imageSource": "assets/stories-art/2026-12-18-abre-1218.jpg",
+          "image": "stories/2026-12-18/abre-1218.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "parceiro-1218",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Onde provar Divina Terra, no São Geraldo.",
+          "body": "Loja de produtos naturais e suplementos que vende a Kombú, na Av. Djalma Batista, 935.",
+          "flavor": "manga-jasmim",
+          "partner": "@divinaterramanaus",
+          "imageSource": "assets/stories-art/2026-12-18-parceiro-1218.jpg",
+          "image": "stories/2026-12-18/parceiro-1218.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1218",
+          "type": "art",
+          "formato": "kit",
+          "title": "Kits no site Uma Kombú para cada treino da semana.",
+          "body": "Monte o seu kit com cinco garrafas ou mais, com entrega em Manaus.",
+          "flavor": "lavanda-limao",
+          "imageSource": "assets/stories-art/2026-12-18-kit-1218.jpg",
+          "image": "stories/2026-12-18/kit-1218.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }
