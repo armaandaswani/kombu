@@ -250,6 +250,12 @@ const DIAS = {
     {id: 'parceiro-1218', tipo: 'ensina', sabor: 'manga-jasmim', partner: '@divinaterramanaus', olho: 'Onde provar', titulo: 'Divina Terra, no São Geraldo.', frase: 'Loja de produtos naturais e suplementos que vende a Kombú, na Av. Djalma Batista, 935.', h: 880},
     {id: 'kit-1218', tipo: 'kit', sabor: 'lavanda-limao', ...KIT, olho: 'Kits no site', titulo: 'Uma Kombú para cada treino da semana.', tam: 92, frase: 'Monte o seu kit com cinco garrafas ou mais, com entrega em Manaus.', garrafas: ['hibisco-anis', 'goiaba', 'flor-fada-blueberry']},
   ],
+  '2026-12-19': [
+    // 15/12 (rodada do piloto): cena do feed 19 (Goiaba no mármore), por que fica gelada; comparativo com o refrigerante de cola; kit no site. Sem parceiro (dia alternado, Divina Terra no 18).
+    {id: 'abre-1219', tipo: 'abre', post: '19-como-servir', n: 2, sabor: 'goiaba', olho: 'O que é kombucha', titulo: 'A Kombú fica gelada porque não tem conservante.', tam: 72, dado: 'Ela é um chá fermentado por uma cultura viva e fica entre 0 e 5\u00a0°C até o seu copo.'},
+    {id: 'ensina-1219', tipo: 'ensina', comparar: true, sabor: 'hibisco-anis', olho: 'Para quem treina', titulo: 'No mesmo copo, cerca de 55\u00a0kcal a menos que o refrigerante de cola.', tam: 76, fonte: 'Por copo de 200 ml. Fonte: tabelas nutricionais da Kombú e do fabricante do refrigerante.'},
+    {id: 'kit-1219', tipo: 'kit', sabor: 'flor-fada-blueberry', ...KIT, titulo: 'O primeiro kit de kombucha da sua casa.', tam: 92, frase: 'São cinco garrafas ou mais, que você monta no site e recebe em Manaus.', garrafas: ['rosas-cardamomo', 'manga-jasmim', 'uva']},
+  ],
 };
 
 const html =(f, comLink) => {

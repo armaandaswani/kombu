@@ -2794,6 +2794,44 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "frames": [
+        {
+          "id": "abre-1219",
+          "type": "art",
+          "formato": "abre",
+          "title": "O que é kombucha A Kombú fica gelada porque não tem conservante.",
+          "body": "Ela é um chá fermentado por uma cultura viva e fica entre 0 e 5 °C até o seu copo.",
+          "flavor": "goiaba",
+          "imageSource": "assets/stories-art/2026-12-19-abre-1219.jpg",
+          "image": "stories/2026-12-19/abre-1219.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "ensina-1219",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Para quem treina No mesmo copo, cerca de 55 kcal a menos que o refrigerante de cola.",
+          "body": "Por copo de 200 ml. Fonte: tabelas nutricionais da Kombú e do fabricante do refrigerante.",
+          "flavor": "hibisco-anis",
+          "imageSource": "assets/stories-art/2026-12-19-ensina-1219.jpg",
+          "image": "stories/2026-12-19/ensina-1219.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1219",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa O primeiro kit de kombucha da sua casa.",
+          "body": "São cinco garrafas ou mais, que você monta no site e recebe em Manaus.",
+          "flavor": "flor-fada-blueberry",
+          "imageSource": "assets/stories-art/2026-12-19-kit-1219.jpg",
+          "image": "stories/2026-12-19/kit-1219.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }

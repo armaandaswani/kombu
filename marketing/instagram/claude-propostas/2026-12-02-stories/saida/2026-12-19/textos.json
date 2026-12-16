@@ -1,0 +1,26 @@
+[
+ {
+  "id": "abre-1219",
+  "tipo": "abre",
+  "olho": "O que é kombucha",
+  "titulo": "A Kombú fica gelada porque não tem conservante.",
+  "dado": "Ela é um chá fermentado por uma cultura viva e fica entre 0 e 5 °C até o seu copo.",
+  "sabor": "goiaba"
+ },
+ {
+  "id": "ensina-1219",
+  "tipo": "ensina",
+  "olho": "Para quem treina",
+  "titulo": "No mesmo copo, cerca de 55 kcal a menos que o refrigerante de cola.",
+  "fonte": "Por copo de 200 ml. Fonte: tabelas nutricionais da Kombú e do fabricante do refrigerante.",
+  "sabor": "hibisco-anis"
+ },
+ {
+  "id": "kit-1219",
+  "tipo": "kit",
+  "olho": "Para provar em casa",
+  "titulo": "O primeiro kit de kombucha da sua casa.",
+  "frase": "São cinco garrafas ou mais, que você monta no site e recebe em Manaus.",
+  "sabor": "flor-fada-blueberry"
+ }
+]
