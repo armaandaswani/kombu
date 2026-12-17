@@ -2832,6 +2832,45 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "frames": [
+        {
+          "id": "abre-1220",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Em pequenos lotes A única kombucha artesanal premium de Manaus.",
+          "body": "Produzida localmente.",
+          "flavor": "maca-canela",
+          "imageSource": "assets/stories-art/2026-12-20-abre-1220.jpg",
+          "image": "stories/2026-12-20/abre-1220.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "parceiro-1220",
+          "type": "art",
+          "formato": "abre",
+          "title": "Onde provar Mesa Verde, no Adrianópolis.",
+          "body": "Av. Mário Ypiranga, 54. Domingo a sexta, 11h às 14h30.",
+          "flavor": "pera-alecrim",
+          "partner": "@mesa_verde_restaurante_vegano",
+          "imageSource": "assets/stories-art/2026-12-20-parceiro-1220.jpg",
+          "image": "stories/2026-12-20/parceiro-1220.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1220",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Uma Kombú para cada dia da semana.",
+          "body": "Monte o seu kit no site, com cinco garrafas ou mais, e receba em Manaus.",
+          "flavor": "imunidade",
+          "imageSource": "assets/stories-art/2026-12-20-kit-1220.jpg",
+          "image": "stories/2026-12-20/kit-1220.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }

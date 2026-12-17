@@ -256,6 +256,12 @@ const DIAS = {
     {id: 'ensina-1219', tipo: 'ensina', comparar: true, sabor: 'hibisco-anis', olho: 'Para quem treina', titulo: 'No mesmo copo, cerca de 55\u00a0kcal a menos que o refrigerante de cola.', tam: 76, fonte: 'Por copo de 200 ml. Fonte: tabelas nutricionais da Kombú e do fabricante do refrigerante.'},
     {id: 'kit-1219', tipo: 'kit', sabor: 'flor-fada-blueberry', ...KIT, titulo: 'O primeiro kit de kombucha da sua casa.', tam: 92, frase: 'São cinco garrafas ou mais, que você monta no site e recebe em Manaus.', garrafas: ['rosas-cardamomo', 'manga-jasmim', 'uva']},
   ],
+  '2026-12-20': [
+    // 16/12 (rodada do piloto): sem cena nova de foto (cota); a frase do dono de 02/12 abre o dia; parceiro que abre aos domingos (Mesa Verde, como no 13); kit no site.
+    {id: 'abre-1220', tipo: 'ensina', sabor: 'maca-canela', olho: 'Em pequenos lotes', titulo: 'A única kombucha artesanal premium de Manaus.', tam: 88, frase: 'Produzida localmente.', h: 840},
+    {id: 'parceiro-1220', tipo: 'abre', post: '31-mesa-verde', n: 1, desce: 90, sabor: 'pera-alecrim', partner: '@mesa_verde_restaurante_vegano', olho: 'Onde provar', titulo: 'Mesa Verde, no Adrianópolis.', dado: 'Av. Mário Ypiranga, 54. Domingo a sexta, 11h às 14h30.'},
+    {id: 'kit-1220', tipo: 'kit', sabor: 'imunidade', ...KIT, titulo: 'Uma Kombú para cada dia da semana.', tam: 92, frase: 'Monte o seu kit no site, com cinco garrafas ou mais, e receba em Manaus.', garrafas: ['uva', 'maracuja', 'rosas-cardamomo']},
+  ],
 };
 
 const html =(f, comLink) => {
