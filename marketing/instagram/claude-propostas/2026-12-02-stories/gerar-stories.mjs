@@ -262,6 +262,12 @@ const DIAS = {
     {id: 'parceiro-1220', tipo: 'abre', post: '31-mesa-verde', n: 1, desce: 90, sabor: 'pera-alecrim', partner: '@mesa_verde_restaurante_vegano', olho: 'Onde provar', titulo: 'Mesa Verde, no Adrianópolis.', dado: 'Av. Mário Ypiranga, 54. Domingo a sexta, 11h às 14h30.'},
     {id: 'kit-1220', tipo: 'kit', sabor: 'imunidade', ...KIT, titulo: 'Uma Kombú para cada dia da semana.', tam: 92, frase: 'Monte o seu kit no site, com cinco garrafas ou mais, e receba em Manaus.', garrafas: ['uva', 'maracuja', 'rosas-cardamomo']},
   ],
+  '2026-12-21': [
+    // 17/12 (rodada do piloto): sem cena nova de foto (cota); calorias com número (Maracujá tem tabela), parceiro que abre às segundas (Salgados Veganos), kit no site.
+    {id: 'abre-1221', tipo: 'ensina', sabor: 'maracuja', olho: 'Para quem treina', titulo: 'Um copo de Kombú tem cerca de 30 kcal.', tam: 90, frase: 'Valor das tabelas nutricionais da Kombú, por copo de 200 ml.', h: 780},
+    {id: 'parceiro-1221', tipo: 'abre', post: '30-salgados-veganos', n: 1, sabor: 'goiaba', partner: '@salgadosveganosmanaus', olho: 'Onde provar', titulo: 'Salgados Veganos Manaus, no Dom Pedro.', dado: 'R. Pedro Álvares Cabral, 5. Segunda a quarta, 9h às 16h30. Quinta a sábado, 9h às 21h30.'},
+    {id: 'kit-1221', tipo: 'kit', sabor: 'uva', ...KIT, titulo: 'Kombucha em casa, quando você quiser.', tam: 92, frase: 'Monte o kit no site, com cinco garrafas ou mais, e receba em Manaus.', garrafas: ['maracuja', 'goiaba', 'pera-alecrim']},
+  ],
 };
 
 const html =(f, comLink) => {

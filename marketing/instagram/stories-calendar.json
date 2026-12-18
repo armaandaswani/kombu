@@ -2871,6 +2871,45 @@
           "source": "claude-propostas/2026-12-02-stories"
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "frames": [
+        {
+          "id": "abre-1221",
+          "type": "art",
+          "formato": "ensina",
+          "title": "Para quem treina Um copo de Kombú tem cerca de 30 kcal.",
+          "body": "Valor das tabelas nutricionais da Kombú, por copo de 200 ml.",
+          "flavor": "maracuja",
+          "imageSource": "assets/stories-art/2026-12-21-abre-1221.jpg",
+          "image": "stories/2026-12-21/abre-1221.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "parceiro-1221",
+          "type": "art",
+          "formato": "abre",
+          "title": "Onde provar Salgados Veganos Manaus, no Dom Pedro.",
+          "body": "R. Pedro Álvares Cabral, 5. Segunda a quarta, 9h às 16h30. Quinta a sábado, 9h às 21h30.",
+          "flavor": "goiaba",
+          "partner": "@salgadosveganosmanaus",
+          "imageSource": "assets/stories-art/2026-12-21-parceiro-1221.jpg",
+          "image": "stories/2026-12-21/parceiro-1221.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        },
+        {
+          "id": "kit-1221",
+          "type": "art",
+          "formato": "kit",
+          "title": "Para provar em casa Kombucha em casa, quando você quiser.",
+          "body": "Monte o kit no site, com cinco garrafas ou mais, e receba em Manaus.",
+          "flavor": "uva",
+          "imageSource": "assets/stories-art/2026-12-21-kit-1221.jpg",
+          "image": "stories/2026-12-21/kit-1221.jpg",
+          "source": "claude-propostas/2026-12-02-stories"
+        }
+      ]
     }
   ]
 }
